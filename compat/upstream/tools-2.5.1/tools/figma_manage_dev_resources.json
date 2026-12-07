@@ -1,0 +1,69 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "List, add, edit or delete the dev resources on components: the links to their code, Storybook or docs that Dev Mode shows. Works in bulk (e.g. link every component figma_check_library_parity paired with code). add skips links that already exist; delete asks for confirmation.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "action": {
+        "enum": [
+          "list",
+          "add",
+          "edit",
+          "delete"
+        ],
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file without changing the active file.",
+        "type": "string"
+      },
+      "items": {
+        "description": "add / edit / delete: one entry per link.",
+        "items": {
+          "properties": {
+            "name": {
+              "description": "Label shown in Dev Mode, e.g. 'Storybook'.",
+              "type": "string"
+            },
+            "newUrl": {
+              "description": "edit: the replacement URL.",
+              "type": "string"
+            },
+            "nodeId": {
+              "type": "string"
+            },
+            "url": {
+              "description": "The link (for edit/delete: its current URL).",
+              "type": "string"
+            }
+          },
+          "required": [
+            "nodeId",
+            "url"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "type": "array"
+      },
+      "nodeIds": {
+        "description": "list: nodes to read (default: the selection).",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 200,
+        "type": "array"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
+  "name": "figma_manage_dev_resources"
+}

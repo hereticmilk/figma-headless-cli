@@ -1,0 +1,320 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Generate Code Connect files that map a Figma component or component set to your real code component, so Dev Mode and AI code generation use your components instead of invented markup. Reads the component's properties live from Figma (any plan, published or not) and the code component's props from its source (React: cva variants and defaults, TypeScript props, children, native element props; Web Components: custom-elements.json), then maps them: variants → enum props with value mapping (Size=Large → size=\"lg\", State=Disabled → disabled), booleans, text → string props or children, instance swaps and slots → node props or children, and nested instances that already have Code Connect. It never invents a prop the code doesn't declare. Returns the file content, a per-property mapping report and unmatched properties; fix those with propMap before writing. Writes .figma.ts template files only with write: true, only inside repoRoot, never over an existing file unless overwrite: true. Up to 25 components per call. Call this tool directly (figma_call can't run tools that write files). Next: figma_audit_code_connect, then a figma_publish_code_connect dry run. Cloud Mode: pass codeSource (and files for existing Code Connect); content is returned, nothing is written.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "codeSource": {
+        "description": "The code component's source text (single target), e.g. in Cloud Mode.",
+        "maxLength": 262144,
+        "type": "string"
+      },
+      "codeSourcePath": {
+        "description": "With codeSource: the repo-relative path, for // source= and the import.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "configPath": {
+        "description": "figma.config.json to use (repo-relative). Default: <project>/figma.config.json.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "configs": {
+        "anyOf": [
+          {
+            "const": "auto",
+            "type": "string"
+          },
+          {
+            "items": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        ],
+        "description": "Which figma.config.json files to index: \"auto\" finds up to 20 under repoRoot (skipping node_modules and .git), or list their repo-relative paths."
+      },
+      "contractsDir": {
+        "description": "Folder of *.contract.json component contracts with recorded mapping decisions (Local Mode).",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "defaultBranch": {
+        "maxLength": 128,
+        "pattern": "^[\\w./-]+$",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Route bridge reads to this open file.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "files": {
+        "description": "File contents when there's no repoRoot (Cloud Mode): Code Connect files and optionally figma.config.json files. Max 300 files, 256 KB each, 4 MB total.",
+        "items": {
+          "properties": {
+            "content": {
+              "maxLength": 262144,
+              "type": "string"
+            },
+            "path": {
+              "description": "Repo-relative path, e.g. src/figma/Button.figma.ts or figma.config.json",
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "type": "object"
+        },
+        "maxItems": 300,
+        "type": "array"
+      },
+      "format": {
+        "description": "\"template\" (.figma.ts, the maintained format) or \"react-parser\" (legacy figma.connect, CLI 1.x only). Default auto.",
+        "enum": [
+          "auto",
+          "template",
+          "react-parser"
+        ],
+        "type": "string"
+      },
+      "framework": {
+        "enum": [
+          "auto",
+          "react",
+          "web-components",
+          "other"
+        ],
+        "type": "string"
+      },
+      "includeContext": {
+        "description": "Include the Figma properties and layers per result. Default true for one target, false for more.",
+        "type": "boolean"
+      },
+      "label": {
+        "description": "Code Connect label: the Dev Mode tab, e.g. React, Web Components, SwiftUI.",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "language": {
+        "description": "Template language. Default ts when the project has a tsconfig.json.",
+        "enum": [
+          "ts",
+          "js"
+        ],
+        "type": "string"
+      },
+      "manifestJson": {
+        "description": "Custom Elements Manifest JSON text.",
+        "maxLength": 10485760,
+        "type": "string"
+      },
+      "manifestPath": {
+        "description": "custom-elements.json path (Local Mode). Default: the project's custom-elements.json.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "nestedInstances": {
+        "description": "Which nested instances to render inside the snippet. Default connected (those with Code Connect).",
+        "enum": [
+          "connected",
+          "exposed",
+          "none"
+        ],
+        "type": "string"
+      },
+      "omitDefaultValues": {
+        "description": "Leave out props whose value is the code default. Default true.",
+        "type": "boolean"
+      },
+      "overwrite": {
+        "description": "Replace existing files. Default false.",
+        "type": "boolean"
+      },
+      "project": {
+        "description": "Code Connect project folder inside repoRoot, where figma.config.json lives (the folder you'd run `figma connect` in). Default: repoRoot.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "repoUrl": {
+        "description": "Base https URL of the repository for // source= links (instead of the git remote).",
+        "maxLength": 512,
+        "pattern": "^https:\\/\\/",
+        "type": "string"
+      },
+      "sourceUrl": {
+        "description": "// source= as a repo URL (Dev Mode shows a link) or a repo-relative path. Default auto (repo URL when a git remote is found).",
+        "enum": [
+          "auto",
+          "repo",
+          "relative"
+        ],
+        "type": "string"
+      },
+      "targets": {
+        "description": "1–25 Figma components to generate Code Connect for.",
+        "items": {
+          "properties": {
+            "codeComponent": {
+              "description": "The code component. Omit to discover it from existing Code Connect, custom-elements.json or common component folders.",
+              "properties": {
+                "exportName": {
+                  "description": "Export to use when the file exports several components.",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_$][\\w$]*$",
+                  "type": "string"
+                },
+                "importFrom": {
+                  "description": "Module specifier for the import line Dev Mode shows, e.g. \"@acme/ui\".",
+                  "maxLength": 256,
+                  "pattern": "^[^\\s\"'`\\\\]+$",
+                  "type": "string"
+                },
+                "path": {
+                  "description": "Repo-relative path of the component source (.tsx/.jsx) or a custom-elements.json.",
+                  "maxLength": 1024,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "tagName": {
+                  "description": "Web components: the custom element tag, e.g. acme-button.",
+                  "maxLength": 128,
+                  "pattern": "^[a-z][a-z0-9]*-[a-z0-9-]*$",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "figmaUrl": {
+              "description": "Figma node URL with node-id, e.g. https://www.figma.com/design/<key>/<name>?node-id=42-100",
+              "maxLength": 2048,
+              "pattern": "^https:\\/\\/",
+              "type": "string"
+            },
+            "nodeId": {
+              "description": "Component set, component, variant, or an instance of one. Omit only with a single target to use the first selected node.",
+              "maxLength": 64,
+              "pattern": "^I?\\d+[:-]\\d+(;\\d+[:-]\\d+)*$",
+              "type": "string"
+            },
+            "outputPath": {
+              "description": "Repo-relative output path ending in .figma.ts or .figma.js (template) or .figma.tsx/.figma.jsx (react-parser). Default: next to the code component when include matches there.",
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "propMap": {
+              "description": "Overrides for the automatic mapping, per Figma property: codeProp, omit, or a value map.",
+              "items": {
+                "properties": {
+                  "codeProp": {
+                    "description": "Code prop to bind: an identifier, \"aria-invalid\", or \"children\".",
+                    "maxLength": 128,
+                    "pattern": "^(?:[A-Za-z_$][\\w$]*|aria-invalid|children)$",
+                    "type": "string"
+                  },
+                  "figmaProperty": {
+                    "description": "Figma property base name (without #id), case-sensitive.",
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "omit": {
+                    "description": "Leave this Figma property out of the template.",
+                    "type": "boolean"
+                  },
+                  "values": {
+                    "items": {
+                      "properties": {
+                        "code": {
+                          "anyOf": [
+                            {
+                              "maxLength": 256,
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            }
+                          ],
+                          "description": "Code value, e.g. \"lg\""
+                        },
+                        "figma": {
+                          "description": "Figma option, e.g. Large",
+                          "maxLength": 256,
+                          "type": "string"
+                        },
+                        "omit": {
+                          "description": "Leave the attribute out for this option.",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "figma"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 200,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "figmaProperty"
+                ],
+                "type": "object"
+              },
+              "maxItems": 100,
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "maxItems": 25,
+        "minItems": 1,
+        "type": "array"
+      },
+      "typesReference": {
+        "description": "auto adds a /// <reference types> line when the repo's @figma/code-connect ships the types.",
+        "enum": [
+          "auto",
+          "never"
+        ],
+        "type": "string"
+      },
+      "write": {
+        "description": "Write the files (Local Mode). Default false: content is only returned.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "targets"
+    ],
+    "type": "object"
+  },
+  "name": "figma_generate_code_connect"
+}

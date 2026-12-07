@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Update multiple variable values in one operation. Use instead of calling figma_update_variable repeatedly — up to 50x faster for bulk updates. Get variable/mode IDs from figma_get_variables first. Requires Desktop Bridge plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "updates": {
+        "description": "Array of updates to apply (1-100)",
+        "items": {
+          "properties": {
+            "modeId": {
+              "description": "Mode ID (e.g., '1:0')",
+              "type": "string"
+            },
+            "value": {
+              "description": "New value. COLOR: hex like '#FF0000'. FLOAT: number. STRING: text. BOOLEAN: true/false.",
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            },
+            "variableId": {
+              "description": "Variable ID (e.g., 'VariableID:123:456')",
+              "type": "string"
+            }
+          },
+          "required": [
+            "variableId",
+            "modeId",
+            "value"
+          ],
+          "type": "object"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "updates"
+    ],
+    "type": "object"
+  },
+  "name": "figma_batch_update_variables"
+}

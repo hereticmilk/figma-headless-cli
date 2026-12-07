@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Get full property definitions, variants, and visual specs for a SINGLE published library component using only its component key.\n\n**USE THIS when you have a component key** (the 40-char hex returned by figma_search_components, figma_get_library_components, or search_design_system) **and want to inspect what properties/variants it exposes** before instantiating it — without first needing the source library file's URL.\n\n**RESOLVES**: componentKey → file_key + node_id → componentPropertyDefinitions + variants + visualSpec.\n\n**WORKFLOW**:\n1. Pass the componentKey from search results\n2. Tool tries /v1/component_sets/{key} first (most common case — buttons, inputs with variants)\n3. On 404 falls back to /v1/components/{key} (standalone components)\n4. Fetches the parent COMPONENT_SET at depth=2 to read componentPropertyDefinitions and per-variant visual data\n5. For COMPONENT_SET keys, also fetches the source file's /components list to map each variant's node to its published variant key (needed for figma_instantiate_component)\n\n**REQUIRES** FIGMA_ACCESS_TOKEN with library_assets:read and files:read scopes.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "componentKey": {
+        "description": "The component key (40-char hex string from search results, e.g., '000000000000000000000000000000000000101c'). Works for both COMPONENT_SET and standalone COMPONENT keys.",
+        "minLength": 1,
+        "type": "string"
+      },
+      "format": {
+        "default": "full",
+        "description": "'full' returns properties + variants + visual specs. 'summary' returns properties + variant names only (no visualSpec). Auto-downgrades to 'summary' on large responses.",
+        "enum": [
+          "full",
+          "summary"
+        ],
+        "type": "string"
+      },
+      "includeVisualSpecs": {
+        "default": true,
+        "description": "Include per-variant visual specs (fills, strokes, padding, typography). Default true. Auto-stripped if response exceeds 500KB.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "componentKey"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_library_component_by_key"
+}

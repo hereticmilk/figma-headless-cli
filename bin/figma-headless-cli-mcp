@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+// MCP stdio server of figma-headless-cli (compat/src/mcp.ts). Usage: figma-headless-cli-mcp
+// It runs compat/src/mcp.ts (sources) when present, else dist/compat/src/mcp.js (the npm package).
+// Env: FIGMA_HEADLESS_CLI_CONFIG (user config), FIGMA_HEADLESS_CLI_HOME (second profile inside the state root),
+// FIGMA_TOOLSETS (as figma-console-mcp), FIGMA_HEADLESS_CLI_CALLER (journal name).
+// Side effects: starts the figma-headless-cli daemon on demand (headless Chrome on the profile).
+import fs from "node:fs";
+
+const src = new URL("../compat/src/mcp.ts", import.meta.url);
+const entry = fs.existsSync(src) ? src : new URL("../dist/compat/src/mcp.js", import.meta.url);
+const { serveMcp } = await import(entry.href);
+await serveMcp();

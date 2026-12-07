@@ -1,0 +1,312 @@
+{
+  "description": "One logical document, stated once in the neutral vocabulary of NormalizedNode and InspectInput. test/normalize-equivalence.test.mjs encodes it as an in-memory .fig RawFigFile and compares the result against the independently authored REST encoding of the same document in rest-response.json, so both adapters have to reach the same public surface for it. Every value below is already a public one: the two encodings state it in their own raw spellings and neither spelling appears here.",
+  "name": "Checkout",
+  "fileKey": "AbC123fileKey",
+  "originFileKey": "lk-origin-key",
+  "versionId": "1000000000000000130",
+  "archiveSha256": "9a3c7f14bd52e08641cf9b7d2a05e3168fb47c9012d5ea836b4179c0fe25d3ab",
+  "layers": [
+    {
+      "id": "0:0",
+      "type": "DOCUMENT",
+      "name": "Document",
+      "children": [
+        {
+          "id": "0:1",
+          "type": "PAGE",
+          "name": "Page 1",
+          "children": [
+            {
+              "id": "1:1",
+              "type": "FRAME",
+              "name": "Card",
+              "bounds": { "x": 24, "y": 32, "width": 280, "height": 200 },
+              "layout": {
+                "mode": "vertical",
+                "wrap": "no-wrap",
+                "itemSpacing": 12,
+                "counterAxisSpacing": null,
+                "padding": { "top": 16, "right": 20, "bottom": 16, "left": 20 },
+                "primaryAxisAlign": "space-between",
+                "counterAxisAlign": "center"
+              },
+              "sizing": { "horizontal": "fixed", "vertical": "fixed" },
+              "constraints": { "horizontal": "stretch", "vertical": "scale" },
+              "fills": [
+                { "kind": "solid", "color": { "r": 0, "g": 0.5, "b": 1, "a": 1 } },
+                {
+                  "kind": "gradient-linear",
+                  "opacity": 0.5,
+                  "gradientStops": [
+                    { "position": 0, "color": { "r": 1, "g": 0, "b": 0, "a": 1 } },
+                    { "position": 1, "color": { "r": 0, "g": 0, "b": 1, "a": 0 } }
+                  ],
+                  "gradientTransform": {
+                    "m00": 0,
+                    "m01": 1,
+                    "m02": 0,
+                    "m10": -1,
+                    "m11": 0,
+                    "m12": 1
+                  }
+                }
+              ],
+              "strokes": {
+                "paints": [
+                  { "kind": "solid", "color": { "r": 1, "g": 0, "b": 0, "a": 1 } }
+                ],
+                "weight": 2,
+                "individualWeights": { "top": 1, "right": 2, "bottom": 3, "left": 4 },
+                "align": "inside",
+                "dashPattern": [10, 5]
+              },
+              "cornerRadii": {
+                "topLeft": 8,
+                "topRight": 8,
+                "bottomRight": 8,
+                "bottomLeft": 8,
+                "smoothing": null
+              },
+              "effects": [
+                {
+                  "kind": "drop-shadow",
+                  "radius": 4,
+                  "spread": 1,
+                  "offset": { "x": 0, "y": 2 },
+                  "color": { "r": 0, "g": 0, "b": 0, "a": 0.25 },
+                  "blendMode": "normal"
+                }
+              ],
+              "blendMode": "multiply",
+              "opacity": 0.9,
+              "clipsContent": true,
+              "boundVariables": [
+                {
+                  "field": "layout",
+                  "property": "item-spacing",
+                  "localKey": "spacing-key",
+                  "remoteId": "VariableID:1:2",
+                  "comment": "The item spacing of this frame is bound to one variable, and the two sources identify that variable differently: the file states the library key it consumes, REST states a `VariableID:`. Reconciling those identifiers belongs to matching, so the divergence snapshot records the difference."
+                }
+              ],
+              "children": [
+                {
+                  "id": "1:2",
+                  "type": "TEXT",
+                  "name": "Total due",
+                  "bounds": { "x": 44, "y": 48, "width": 240, "height": 24 },
+                  "sizing": {
+                    "horizontal": "fill",
+                    "vertical": "hug",
+                    "align": "stretch"
+                  },
+                  "fills": [
+                    { "kind": "solid", "color": { "r": 0, "g": 0, "b": 0, "a": 1 } }
+                  ],
+                  "text": "Total due",
+                  "typography": {
+                    "fontFamily": "Inter",
+                    "fontStyle": "Semi Bold",
+                    "fontSize": 16,
+                    "fontWeight": 600,
+                    "lineHeight": { "unit": "pixels", "value": 24 },
+                    "letterSpacing": { "unit": "percent", "value": 5 },
+                    "textCase": "upper",
+                    "textDecoration": "underline",
+                    "alignHorizontal": "center",
+                    "alignVertical": "center",
+                    "autoResize": "height",
+                    "mixed": false
+                  }
+                },
+                {
+                  "id": "1:3",
+                  "type": "RECTANGLE",
+                  "name": "Thumbnail",
+                  "bounds": { "x": 44, "y": 84, "width": 240, "height": 60 },
+                  "sizing": {
+                    "horizontal": "fixed",
+                    "vertical": "fixed",
+                    "align": "stretch"
+                  },
+                  "fills": [
+                    {
+                      "kind": "image",
+                      "imageRef": "0000000000000000000000000000000000001005",
+                      "scaleMode": "fill"
+                    }
+                  ],
+                  "cornerRadii": {
+                    "topLeft": 8,
+                    "topRight": 4,
+                    "bottomRight": 4,
+                    "bottomLeft": 0,
+                    "smoothing": 0.6
+                  },
+                  "visible": false
+                },
+                {
+                  "id": "1:4",
+                  "type": "INSTANCE",
+                  "name": "Primary",
+                  "bounds": { "x": 44, "y": 156, "width": 240, "height": 40 },
+                  "layout": {
+                    "mode": "none",
+                    "wrap": "no-wrap",
+                    "itemSpacing": 0,
+                    "counterAxisSpacing": null,
+                    "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                    "primaryAxisAlign": "min",
+                    "counterAxisAlign": "min"
+                  },
+                  "sizing": { "horizontal": "fixed", "vertical": "fill", "grow": 1 },
+                  "fills": [],
+                  "mainComponent": "2:2",
+                  "componentProperties": [
+                    {
+                      "displayName": "Size",
+                      "type": "variant",
+                      "definitionId": "5:1",
+                      "value": "Large"
+                    },
+                    {
+                      "displayName": "Icon",
+                      "type": "boolean",
+                      "definitionId": "5:2",
+                      "value": false
+                    },
+                    {
+                      "displayName": "Label",
+                      "type": "text",
+                      "definitionId": "5:3",
+                      "value": "Buy"
+                    },
+                    {
+                      "displayName": "Start",
+                      "type": "instance-swap",
+                      "definitionId": "5:4",
+                      "valueNode": "3:1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2:1",
+              "type": "COMPONENT_SET",
+              "name": "Button",
+              "bounds": { "x": 360, "y": 32, "width": 200, "height": 120 },
+              "layout": {
+                "mode": "none",
+                "wrap": "no-wrap",
+                "itemSpacing": 0,
+                "counterAxisSpacing": null,
+                "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "primaryAxisAlign": "min",
+                "counterAxisAlign": "min"
+              },
+              "sizing": { "horizontal": "fixed", "vertical": "fixed" },
+              "definitionKey": "set-key",
+              "componentProperties": [
+                {
+                  "displayName": "Size",
+                  "type": "variant",
+                  "definitionId": "5:1",
+                  "value": "Large"
+                },
+                {
+                  "displayName": "Icon",
+                  "type": "boolean",
+                  "definitionId": "5:2",
+                  "value": true
+                },
+                {
+                  "displayName": "Label",
+                  "type": "text",
+                  "definitionId": "5:3",
+                  "value": "Click"
+                },
+                {
+                  "displayName": "Start",
+                  "type": "instance-swap",
+                  "definitionId": "5:4",
+                  "valueNode": "3:1"
+                }
+              ],
+              "children": [
+                {
+                  "id": "2:2",
+                  "type": "COMPONENT",
+                  "name": "Size=Large",
+                  "bounds": { "x": 376, "y": 48, "width": 168, "height": 40 },
+                  "layout": {
+                    "mode": "none",
+                    "wrap": "no-wrap",
+                    "itemSpacing": 0,
+                    "counterAxisSpacing": null,
+                    "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                    "primaryAxisAlign": "min",
+                    "counterAxisAlign": "min"
+                  },
+                  "sizing": { "horizontal": "fixed", "vertical": "fixed" },
+                  "definitionKey": "variant-large-key",
+                  "componentProperties": [
+                    {
+                      "displayName": "Size",
+                      "type": "variant",
+                      "definitionId": "5:1",
+                      "value": "Large"
+                    }
+                  ]
+                },
+                {
+                  "id": "2:3",
+                  "type": "COMPONENT",
+                  "name": "Size=Small",
+                  "bounds": { "x": 376, "y": 96, "width": 168, "height": 32 },
+                  "layout": {
+                    "mode": "none",
+                    "wrap": "no-wrap",
+                    "itemSpacing": 0,
+                    "counterAxisSpacing": null,
+                    "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                    "primaryAxisAlign": "min",
+                    "counterAxisAlign": "min"
+                  },
+                  "sizing": { "horizontal": "fixed", "vertical": "fixed" },
+                  "definitionKey": "variant-small-key",
+                  "componentProperties": [
+                    {
+                      "displayName": "Size",
+                      "type": "variant",
+                      "definitionId": "5:1",
+                      "value": "Small"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "3:1",
+              "type": "COMPONENT",
+              "name": "Icon",
+              "bounds": { "x": 600, "y": 32, "width": 24, "height": 24 },
+              "layout": {
+                "mode": "none",
+                "wrap": "no-wrap",
+                "itemSpacing": 0,
+                "counterAxisSpacing": null,
+                "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+                "primaryAxisAlign": "min",
+                "counterAxisAlign": "min"
+              },
+              "sizing": { "horizontal": "fixed", "vertical": "fixed" },
+              "definitionKey": "icon-key",
+              "componentProperties": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

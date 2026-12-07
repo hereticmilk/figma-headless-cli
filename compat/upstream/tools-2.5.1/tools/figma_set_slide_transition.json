@@ -1,0 +1,76 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set the transition effect for a slide (style, duration, easing curve). Triggers on click by default.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "curve": {
+        "default": "EASE_IN_AND_OUT",
+        "description": "Easing curve",
+        "enum": [
+          "LINEAR",
+          "EASE_IN",
+          "EASE_OUT",
+          "EASE_IN_AND_OUT",
+          "GENTLE",
+          "QUICK",
+          "BOUNCY",
+          "SLOW"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "default": 0.4,
+        "description": "Duration in seconds (0.01 to 10)",
+        "maximum": 10,
+        "minimum": 0.01,
+        "type": "number"
+      },
+      "slideId": {
+        "description": "The node ID of the slide",
+        "maxLength": 50,
+        "type": "string"
+      },
+      "style": {
+        "description": "Transition style",
+        "enum": [
+          "NONE",
+          "DISSOLVE",
+          "SLIDE_FROM_LEFT",
+          "SLIDE_FROM_RIGHT",
+          "SLIDE_FROM_TOP",
+          "SLIDE_FROM_BOTTOM",
+          "PUSH_FROM_LEFT",
+          "PUSH_FROM_RIGHT",
+          "PUSH_FROM_TOP",
+          "PUSH_FROM_BOTTOM",
+          "MOVE_FROM_LEFT",
+          "MOVE_FROM_RIGHT",
+          "MOVE_FROM_TOP",
+          "MOVE_FROM_BOTTOM",
+          "SLIDE_OUT_TO_LEFT",
+          "SLIDE_OUT_TO_RIGHT",
+          "SLIDE_OUT_TO_TOP",
+          "SLIDE_OUT_TO_BOTTOM",
+          "MOVE_OUT_TO_LEFT",
+          "MOVE_OUT_TO_RIGHT",
+          "MOVE_OUT_TO_TOP",
+          "MOVE_OUT_TO_BOTTOM",
+          "SMART_ANIMATE"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "slideId",
+      "style"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_slide_transition"
+}

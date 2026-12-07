@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Run JavaScript in the Figma plugin context (full figma API) for anything other tools don't cover. Can modify the document.\n- Instances: change content with figma_set_instance_properties; editing text inside an instance fails silently.\n- Check resultAnalysis.warning for silent failures (empty or null results).\n- Before creating, screenshot the page and pick clear space; build inside a named Section or Frame, never overlapping existing work. Screenshot after.\n- Reuse an existing page with the same name instead of creating another. On failure, remove partial artifacts (node.remove()) before retrying.\n- fileKey runs it in another open file without changing the active one (Local Mode).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "code": {
+        "description": "Code with the 'figma' global; return a value, e.g. 'return figma.currentPage.selection.length;'",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "timeout": {
+        "default": 5000,
+        "description": "Timeout in ms (default 5000, max 300000).",
+        "type": "number"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "type": "object"
+  },
+  "name": "figma_execute"
+}

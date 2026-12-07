@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Export an image of the current Figma page or specific node. Uses the Desktop Bridge plugin (exportAsync) when connected — works on any plan, no REST token needed, reflects current runtime state. Falls back to the Figma REST API when the bridge is unavailable or for PDF format. Use for visual validation after design changes — check alignment, spacing, proportions. Pass nodeId to target specific elements. For components, prefer figma_get_component_image. For files to use in code, use figma_export_assets.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "format": {
+        "default": "png",
+        "description": "Image format (default: png)",
+        "enum": [
+          "png",
+          "jpg",
+          "svg",
+          "pdf"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Optional node ID to screenshot (e.g., '123:456'). If omitted, uses the node-id from the Desktop Bridge plugin's reported file URL when present. To screenshot what the user is currently looking at on the canvas, prefer figma_capture_screenshot (uses the plugin's exportAsync and reflects the current state).",
+        "type": "string"
+      },
+      "scale": {
+        "default": 2,
+        "description": "Image scale factor (0.01-4, default: 2 for high quality)",
+        "maximum": 4,
+        "minimum": 0.01,
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_take_screenshot"
+}

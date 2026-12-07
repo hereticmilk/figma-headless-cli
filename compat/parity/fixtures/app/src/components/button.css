@@ -1,0 +1,9 @@
+:root {
+  --color-primary: #1463ff;
+  --space-md: 8px;
+}
+.btn {
+  background: var(--color-primary);
+  padding: var(--space-md);
+  border-radius: 6px;
+}

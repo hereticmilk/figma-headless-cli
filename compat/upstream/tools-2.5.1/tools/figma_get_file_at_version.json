@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Fetch a Figma file (or specific nodes) as it existed at a past version_id. Thin snapshot tool — same shape as figma_get_file_data but bound to a historical version. Use figma_get_file_versions to discover version IDs. Combine with depth and node_ids to keep payloads small. Required scope: file_content:read (already standard).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "depth": {
+        "description": "How deep into the document tree to recurse. Lower is cheaper. Default: full depth (no limit).",
+        "maximum": 10,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "node_ids": {
+        "description": "Optional: snapshot only these node IDs instead of the full file. Reduces payload significantly for targeted inspection.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "version_id": {
+        "description": "The version ID to snapshot (from figma_get_file_versions).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "version_id"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_file_at_version"
+}

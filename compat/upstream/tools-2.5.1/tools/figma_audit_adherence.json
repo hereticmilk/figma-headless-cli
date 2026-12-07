@@ -1,0 +1,53 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Check a built frame against the design system: hand-built look-alikes of components and new components (errors), hand-drawn vectors, values not bound to variables or styles, instance style overrides, and GAP notes (must explain themselves; a note for a component the system has is an error). Returns componentCoverage, tokenCoverage, a 0–100 score and pass/fail (minScore default 90; any error fails). libraryFileKeys also fails instances from other libraries.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "allowLocal": {
+        "description": "With libraryFileKeys: also allow components defined in this file. Default true.",
+        "type": "boolean"
+      },
+      "fileKey": {
+        "description": "Run against this connected file instead of the active one.",
+        "type": "string"
+      },
+      "libraryFileKeys": {
+        "description": "If set, instances must come from these published libraries (or the file itself if allowLocal); anything else is off-system.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxFindings": {
+        "description": "Findings returned (sorted by severity). Default 100.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxNodes": {
+        "description": "Walk limit. Default 5000.",
+        "maximum": 20000,
+        "minimum": 50,
+        "type": "integer"
+      },
+      "minScore": {
+        "description": "Pass threshold for the 0–100 score. Default 90.",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+      },
+      "nodeId": {
+        "description": "Root of the composition to audit. Defaults to the single selected node.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_audit_adherence"
+}

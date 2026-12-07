@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set the description text on a component, component set, or style. Descriptions appear in Dev Mode and help document design intent. Supports plain text and markdown formatting.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "description": {
+        "description": "The plain text description to set",
+        "type": "string"
+      },
+      "descriptionMarkdown": {
+        "description": "Optional rich text description using markdown formatting",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "The node ID of the component or style to update (e.g., '123:456')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "description"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_description"
+}

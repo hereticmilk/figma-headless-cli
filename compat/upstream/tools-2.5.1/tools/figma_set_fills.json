@@ -1,0 +1,53 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set the fill colors on a node. Accepts hex or CSS colors, including oklch() and color(display-p3 …). To bind a fill to a design token / color variable, pass that fill's variableId — the variable drives the color and this works on any Figma plan via the bridge (no raw figma_execute needed).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fills": {
+        "description": "Array of fill objects",
+        "items": {
+          "properties": {
+            "color": {
+              "description": "Hex ('#FF0000', '#FF000080') or any CSS color: rgb(), hsl(), oklch(), oklab(), lab(), lch() or color(display-p3 …). Fully opaque wide-gamut colors keep their source color space in Figma. Optional when variableId is provided.",
+              "type": "string"
+            },
+            "opacity": {
+              "description": "Opacity 0-1 (default: 1)",
+              "type": "number"
+            },
+            "type": {
+              "const": "SOLID",
+              "description": "Fill type (currently only SOLID supported)",
+              "type": "string"
+            },
+            "variableId": {
+              "description": "Bind this fill's color to a Figma variable by id (e.g. 'VariableID:1:23' from figma_get_variables). When set, the variable drives the color. Import library variables first via figma_import_library_variable.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "nodeId": {
+        "description": "The node ID to modify",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "fills"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_fills"
+}

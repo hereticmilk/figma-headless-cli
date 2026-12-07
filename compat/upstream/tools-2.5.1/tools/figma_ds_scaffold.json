@@ -1,0 +1,77 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Generate the design-system package skeleton at outDir from a completed analysis + token extraction: package.json (app framework as peer deps), src/components layout, token files via the shared formatter engine, a framework-neutral token-showcase MDX docs page (the bird's-eye view), and a README with the workflow. Storybook itself is NOT installed by this tool — after scaffolding, run `npm create storybook@latest` inside outDir (the CLI auto-detects the framework and installs the current Storybook version). Additive by default: existing files are skipped unless force. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "dtcgDialect": {
+        "default": "legacy",
+        "description": "DTCG dialect for dtcg/json outputs.",
+        "enum": [
+          "2025",
+          "legacy"
+        ],
+        "type": "string"
+      },
+      "force": {
+        "default": false,
+        "description": "Overwrite existing scaffold files (token files always refresh).",
+        "type": "boolean"
+      },
+      "formats": {
+        "default": [
+          "dtcg",
+          "css-vars"
+        ],
+        "description": "Token formats to (re)generate under tokens/.",
+        "items": {
+          "enum": [
+            "dtcg",
+            "css-vars",
+            "tailwind-v4",
+            "tailwind-v3",
+            "scss",
+            "ts-module",
+            "json-nested",
+            "json-flat",
+            "tokens-studio",
+            "style-dictionary-v3"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "framework": {
+        "description": "Override the scaffold framework. Default: the first framework detected by figma_ds_analyze. Note: Storybook has no .astro renderer — 'astro' scaffolds a react-vite workshop whose stories mirror the component markup.",
+        "enum": [
+          "react",
+          "next",
+          "astro",
+          "angular",
+          "web-components",
+          "vue",
+          "svelte"
+        ],
+        "type": "string"
+      },
+      "outDir": {
+        "description": "The outDir used in figma_ds_analyze / figma_ds_extract_tokens.",
+        "type": "string"
+      },
+      "packageName": {
+        "description": "npm package name for the design system (e.g. '@acme/design-system'). Default: '@extracted/design-system'.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "outDir"
+    ],
+    "type": "object"
+  },
+  "name": "figma_ds_scaffold"
+}

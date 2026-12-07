@@ -1,0 +1,4157 @@
+openapi: 3.1.0
+info:
+  title: figma-headless-cli
+  version: 0.2.0
+  description: 'CLI and local daemon that drive Figma in headless Chrome. The CLI prints the response body as JSON on stdout. Daemon: 127.0.0.1 only, bearer token from <tool home>/daemon.json (mode 0600; tool home = the state root of the user config, default ~/.figma-headless-cli). Request headers: X-Figma-Headless-Cli-Caller: <name> (written into the journal of write and gate calls); X-Figma-Headless-Cli-Wait: no (a call on a busy file gets BUSY at once instead of a queue place). Calls for one file run in a queue; calls for different files run at the same time.'
+tags:
+  - name: snapshot
+  - name: screenshot
+  - name: auth
+  - name: session
+  - name: file
+  - name: plugin
+  - name: variables
+  - name: nodes
+  - name: bindings
+  - name: components
+  - name: branch
+  - name: library
+  - name: version
+paths:
+  /auth/login:
+    post:
+      operationId: auth.login
+      summary: Sign in to Figma in a Chrome window.
+      description: 'CLI only (not in the daemon): opens a VISIBLE Chrome window at https://www.figma.com/login with the profile and waits until the owner is logged in. Stops the daemon first (one browser per profile).'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          loggedIn:
+                            type: boolean
+                            enum:
+                              - true
+                          waitedMs:
+                            type: integer
+                            format: int32
+                        required:
+                          - loggedIn
+                          - waitedMs
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - auth
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthLoginInput'
+      x-figma-headless-cli-daemon: false
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /auth/status:
+    post:
+      operationId: auth.status
+      summary: Check whether the saved profile is signed in.
+      description: 'Says if the saved profile is logged in. Output has no e-mail. The body is optional: no body is the same as {}.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          loggedIn:
+                            type: boolean
+                          handle:
+                            type: string
+                            description: Figma user handle if the interface shows it. Never an e-mail.
+                          finalPath:
+                            type: string
+                            description: Path of the page after redirects, for example /files/recent or /login.
+                          toolHome:
+                            type: string
+                            description: Tool home of the daemon (the profile is in <toolHome>/profile).
+                          configFile:
+                            anyOf:
+                              - type: string
+                              - type: 'null'
+                            description: Real path of the user config file; null when the defaults apply.
+                        required:
+                          - loggedIn
+                          - finalPath
+                          - toolHome
+                          - configFile
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - auth
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadInput'
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /bindings/audit:
+    post:
+      operationId: bindings.audit
+      summary: Find hidden and broken variable bindings.
+      description: 'Variable bindings that the Figma UI does not show or that point to a dead target: invisible paints and effects, stroke weights without a visible stroke, layout fields that the layout mode does not use, hidden layers, missing variables, remote variables of a library that the file does not enable, variables of other than the current collections. Each finding has its location (own, in-instance, in-instance-override). Read only.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          findings:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/BindingFinding'
+                          counts:
+                            type: object
+                            additionalProperties:
+                              type: integer
+                              format: int32
+                            description: Number of findings per kind, and per location as location:<name>.
+                          bindings:
+                            type: integer
+                            format: int32
+                            description: Bindings read.
+                          nodes:
+                            type: integer
+                            format: int32
+                          pages:
+                            type: array
+                            items:
+                              type: string
+                          pageIds:
+                            type: array
+                            items:
+                              anyOf:
+                                - type: string
+                                - type: 'null'
+                            description: Ids of the scanned pages, in the order of pages (null when the root is not on a page).
+                          truncated:
+                            type: boolean
+                          timedOut:
+                            type: boolean
+                          notes:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - findings
+                          - counts
+                          - bindings
+                          - nodes
+                          - pages
+                          - pageIds
+                          - truncated
+                          - timedOut
+                          - notes
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - bindings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                pageName:
+                  type: string
+                rootId:
+                  $ref: '#/components/schemas/NodeId'
+                currentCollections:
+                  type: array
+                  items:
+                    type: string
+                  description: Names, keys or ids of the current collections; a binding to another collection gets the kind old-collection.
+                budgetSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  maximum: 100
+                  description: 'Time budget of the scan in seconds (at most 100: a script stops after 120 s); over it the answer has timedOut true.'
+                  default: 90
+                kinds:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/BindingKind'
+                  description: Only these kinds; default all.
+                limit:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: At most this many findings in the answer; counts are complete.
+                  default: 5000
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /bindings/clean:
+    post:
+      operationId: bindings.clean
+      summary: Remove hidden or dead variable bindings of the supported kinds.
+      description: 'Removes variable bindings of the selected kinds (supported: missing-variable, invisible-paint, invisible-effect, no-visible-stroke, inactive-layout, hidden-layer; default: all but hidden-layer; remote-not-enabled and old-collection are not removed) on nodes that are not inside an instance; the current raw value stays. Without write: a dry run that returns the plan (items) and its planHash. With write (and the WriteInput fields, pageName or rootId, and planHash of the dry run): the plan is read again; another hash gives CONFIRM_INVALID and nothing is written; else a version is saved before the first write of the batch and each item is checked against its variable id before the unbind.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      dryRun:
+                        type: boolean
+                      kinds:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CleanBindingKind'
+                      planHash:
+                        type: string
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/CleanItem'
+                      skipped:
+                        type: object
+                        additionalProperties:
+                          type: integer
+                          format: int32
+                        description: Findings not in the plan, per reason.
+                      nodes:
+                        type: integer
+                        format: int32
+                      notes:
+                        type: array
+                        items:
+                          type: string
+                      unbound:
+                        type: integer
+                        format: int32
+                      already:
+                        type: integer
+                        format: int32
+                        description: 'Node fields that had no binding any more. A fill, stroke or effect item without its binding is a failure (the list can have changed its order since the plan): run the dry-run again.'
+                      failed:
+                        type: integer
+                        format: int32
+                      problems:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Problem'
+                      localChanges:
+                        type: integer
+                        format: int32
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                    required:
+                      - dryRun
+                      - kinds
+                      - planHash
+                      - items
+                      - skipped
+                      - nodes
+                      - notes
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - bindings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                pageName:
+                  type: string
+                rootId:
+                  $ref: '#/components/schemas/NodeId'
+                currentCollections:
+                  type: array
+                  items:
+                    type: string
+                  description: Names, keys or ids of the current collections; a binding to another collection gets the kind old-collection.
+                budgetSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  maximum: 100
+                  description: 'Time budget of the scan in seconds (at most 100: a script stops after 120 s); over it the answer has timedOut true.'
+                  default: 90
+                kinds:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CleanBindingKind'
+                write:
+                  type: boolean
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                workFile:
+                  type: boolean
+                planHash:
+                  type: string
+                  description: planHash of the dry run; required with write.
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: by-flag
+  /branch/changes:
+    post:
+      operationId: branch.changes
+      summary: Read the changes of a branch.
+      description: "Reads the 'Branch review' screen: what changed against the main file. Never clicks an action."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          file:
+                            $ref: '#/components/schemas/FileInfo'
+                          listAvailable:
+                            type: boolean
+                          items:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ChangeItem'
+                          screenshot:
+                            type: string
+                          fragile:
+                            type: boolean
+                          notes:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - file
+                          - listAvailable
+                          - items
+                          - screenshot
+                          - fragile
+                          - notes
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /branch/create:
+    post:
+      operationId: branch.create
+      summary: Create a branch.
+      description: 'Creates a branch of the file through the interface (development: only the scratch file).'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      branchKey:
+                        $ref: '#/components/schemas/FigmaKey'
+                      url:
+                        $ref: '#/components/schemas/FigmaUrl'
+                      fragile:
+                        type: boolean
+                      notes:
+                        type: array
+                        items:
+                          type: string
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                    required:
+                      - branchKey
+                      - url
+                      - fragile
+                      - notes
+                      - journal
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                write:
+                  type: boolean
+                  enum:
+                    - true
+                  description: 'Must be true: the caller states the intent to write.'
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                  description: Must equal figma.fileKey of the open file.
+                label:
+                  type: string
+                  minLength: 3
+                  description: Short reason for the journal.
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file of the user config (workFiles, and their canonical branches) and is refused for any other file (USAGE). A version is saved before the first write of each batch (label).
+                name:
+                  type: string
+              required:
+                - url
+                - write
+                - expectFileKey
+                - label
+                - name
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: write
+  /branch/list:
+    post:
+      operationId: branch.list
+      summary: List the branches of a file.
+      description: Branches of a file, from the 'Branches' dialog (button '<n> branches'). Opening the dialog is read only.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          branches:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                detail:
+                                  type: string
+                              required:
+                                - name
+                              unevaluatedProperties:
+                                not: {}
+                          fragile:
+                            type: boolean
+                          notes:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - branches
+                          - fragile
+                          - notes
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /branch/merge:
+    post:
+      operationId: branch.merge
+      summary: Merge a branch into the main file.
+      description: "Merges the branch into the main file (Figma archives the branch: destructive, ownerWord). Open the branch URL. Plan: content digests of the branch and of the main file (Plugin API), the review list and conflicts; not possible with conflicts, an update prompt, or equal digests. Confirm: same facts again, a version of the main file, 'Merge branch' (and a later second 'Merge' dialog), then done only when the main file has the digest of the branch and the branch is no longer active. With a token (restMode auto with FIGMA_ACCESS_TOKEN, or token): REST no longer lists the branch as active. Without a token (restMode no-token, or auto without FIGMA_ACCESS_TOKEN): the 'Branches' dialog of the main file no longer lists the branch name; if the plan did not list it exactly once, the result is unverified (done false). restMode token without FIGMA_ACCESS_TOKEN gives NEEDS_TOKEN. See docs/NO-TOKEN.md."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    anyOf:
+                      - $ref: '#/components/schemas/GatePlan'
+                      - $ref: '#/components/schemas/GateDone'
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                plan:
+                  type: boolean
+                confirm:
+                  type: string
+                  description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+                ownerWord:
+                  type: string
+                  description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                  minLength: 3
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+              required:
+                - url
+                - expectFileKey
+                - label
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-destructive: true
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: gate
+  /components/get:
+    post:
+      operationId: components.get
+      summary: Read one component and its properties.
+      description: One component or set by id, with its property definitions.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          id:
+                            $ref: '#/components/schemas/NodeId'
+                          name:
+                            type: string
+                          type:
+                            type: string
+                            enum:
+                              - COMPONENT
+                              - COMPONENT_SET
+                          key:
+                            type: string
+                          pageName:
+                            type: string
+                          variantCount:
+                            type: integer
+                            format: int32
+                          properties:
+                            type: object
+                            additionalProperties: {}
+                          variants:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - id
+                          - name
+                          - type
+                          - properties
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - components
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                id:
+                  $ref: '#/components/schemas/NodeId'
+              required:
+                - url
+                - id
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /components/list:
+    post:
+      operationId: components.list
+      summary: List the local components.
+      description: Local components and component sets.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          components:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/ComponentSummary'
+                          truncated:
+                            type: boolean
+                        required:
+                          - components
+                          - truncated
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - components
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                name:
+                  type: string
+                limit:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  default: 1000
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /file/create:
+    post:
+      operationId: file.create
+      summary: Create a design file.
+      description: 'Creates a new design file through the interface and renames it. Drafts: only the names of the config field draftsFileNames. The test folder of the config (testFolder): names that match testFileNamePattern (created in Drafts, moved, the folder proved by REST or the editor sidebar). editorType figjam and slides give NOT_SUPPORTED before any page load: figma-headless-cli covers Figma Design files only. restMode token without FIGMA_ACCESS_TOKEN gives NEEDS_TOKEN, and a REST error of the metadata check on a permitted file of the config gives USAGE, before any page load. With blockWorkFiles true it gives USAGE before any page load (a file card opens its file before the key is known). Returns the existing file if the place already has one with the name.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      created:
+                        type: boolean
+                      fileKey:
+                        $ref: '#/components/schemas/FigmaKey'
+                      fileName:
+                        type: string
+                      url:
+                        $ref: '#/components/schemas/FigmaUrl'
+                      fragile:
+                        type: boolean
+                      notes:
+                        type: array
+                        items:
+                          type: string
+                    required:
+                      - created
+                      - fileKey
+                      - fileName
+                      - url
+                      - fragile
+                      - notes
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                label:
+                  type: string
+                  minLength: 3
+                write:
+                  type: boolean
+                  enum:
+                    - true
+                editorType:
+                  type: string
+                  enum:
+                    - design
+                    - figjam
+                    - slides
+                  default: design
+              required:
+                - name
+                - label
+                - write
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: write
+  /file/info:
+    post:
+      operationId: file.info
+      summary: Read the facts of a file.
+      description: File facts through the Plugin API.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          fileKey:
+                            $ref: '#/components/schemas/FigmaKey'
+                          branchKey:
+                            $ref: '#/components/schemas/FigmaKey'
+                            description: Set when the URL or the final URL names a branch.
+                          isBranch:
+                            type: boolean
+                            description: True when Figma shows the file as a branch.
+                          fileName:
+                            type: string
+                          editorType:
+                            $ref: '#/components/schemas/EditorType'
+                          loadMs:
+                            type: integer
+                            format: int32
+                            description: ms from navigation start to editor ready; 0 when the daemon had the file open.
+                          finalUrl:
+                            $ref: '#/components/schemas/FigmaUrl'
+                            description: URL after redirects, without the query string.
+                          pageCount:
+                            type: integer
+                            format: int32
+                          pageFileKey:
+                            type: string
+                        required:
+                          - fileKey
+                          - isBranch
+                          - fileName
+                          - editorType
+                          - loadMs
+                          - finalUrl
+                          - pageCount
+                          - pageFileKey
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /file/open:
+    post:
+      operationId: file.open
+      summary: Open a file and wait for the editor.
+      description: Opens the file in the daemon (one tab per file) and waits until the editor is ready.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        $ref: '#/components/schemas/FileInfo'
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /file/pages:
+    post:
+      operationId: file.pages
+      summary: List the pages of a file.
+      description: List of pages.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          pages:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/Page'
+                        required:
+                          - pages
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /file/reload:
+    post:
+      operationId: file.reload
+      summary: Reload a file from the server.
+      description: Reloads the tab of the file in the daemon (fresh state from the server).
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        $ref: '#/components/schemas/FileInfo'
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /library/accept-updates:
+    post:
+      operationId: library.acceptUpdates
+      summary: Accept all waiting library updates.
+      description: "Accepts all waiting library updates in the file. Needs FIGMA_ACCESS_TOKEN and restMode auto or token: without a token, and in restMode no-token also with a token, the plan gives NEEDS_TOKEN (only the REST publish time binds the plan to one library revision). Plan: the update list ('Review library updates', with 'Show updates for all pages' on), the remote assets of the file with digests, the REST publish time of each remote component and style, the file digest; not possible when an item names no remote asset or two components or styles. Confirm: same facts again (also after the version save), 'Update all', then done only when each remote asset that an item names is still in the file and changed."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    anyOf:
+                      - $ref: '#/components/schemas/GatePlan'
+                      - $ref: '#/components/schemas/GateDone'
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                plan:
+                  type: boolean
+                confirm:
+                  type: string
+                  description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+                ownerWord:
+                  type: string
+                  description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                  minLength: 3
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+              required:
+                - url
+                - expectFileKey
+                - label
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: gate
+  /library/publish:
+    post:
+      operationId: library.publish
+      summary: Publish the library of a file.
+      description: "Publishes the library of the file. With a token (restMode auto with FIGMA_ACCESS_TOKEN, or token): published components and styles that are no longer in the file are items with change 'removed'; verify: no longer listed by REST. In both modes (with a token and without a token) the plan also holds the full text of the publish dialog (its change list, also deleted assets; a deleted published variable is only there, also with a token), the confirm needs ownerWord (destructive: a removal of published assets can not be excluded), except with the config setting unattendedPublish (or FIGMA_HEADLESS_CLI_UNATTENDED_PUBLISH) on a file that is not a work file: then the plan code alone confirms (docs/configuration.md), and the result also needs the publish dialog opened again without changes, else done false (verify.status unverified when the dialog is not readable). restMode token without FIGMA_ACCESS_TOKEN gives NEEDS_TOKEN. See docs/NO-TOKEN.md. Plan: each local component, component set, style, variable collection and variable with its publish status (Plugin API getPublishStatusAsync) and content digest; items = the assets with status UNPUBLISHED or CHANGED that are not hidden. Confirm: same assets again (any difference: CONFIRM_INVALID), a version, 'Publish', then done only when each planned asset has the status CURRENT."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    anyOf:
+                      - $ref: '#/components/schemas/GatePlan'
+                      - $ref: '#/components/schemas/GateDone'
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                plan:
+                  type: boolean
+                confirm:
+                  type: string
+                  description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+                ownerWord:
+                  type: string
+                  description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                  minLength: 3
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+                description:
+                  type: string
+              required:
+                - url
+                - expectFileKey
+                - label
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-destructive: true
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: gate
+  /library/status:
+    post:
+      operationId: library.status
+      summary: Show the libraries of a file and waiting updates.
+      description: Libraries that the file uses (Plugin API) and whether updates wait (interface button).
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          libraries:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/LibraryInfo'
+                            description: 'Variable libraries that the file uses (Plugin API: teamLibrary + remote variables).'
+                          remoteComponentInstances:
+                            type: integer
+                            format: int32
+                            description: Instances whose main component is remote. The Plugin API does not name their library.
+                          updatesAvailable:
+                            type: boolean
+                            description: "From the interface: the button 'Review library updates' (no Plugin API for library updates)."
+                          truncated:
+                            type: boolean
+                            description: True when nodes were not all scanned (limit).
+                          fragile:
+                            type: boolean
+                          notes:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - libraries
+                          - remoteComponentInstances
+                          - truncated
+                          - fragile
+                          - notes
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /library/unpublish:
+    post:
+      operationId: library.unpublish
+      summary: Unpublish the library of a file.
+      description: "Unpublishes the library of the file (destructive, ownerWord). With a token (restMode auto with FIGMA_ACCESS_TOKEN, or token): published components and styles that are no longer in the file are items too, and REST must list none of the published keys after the click. Without a token (restMode no-token, or auto without FIGMA_ACCESS_TOKEN): the items are the published local assets; published assets that are deleted in the file are only in the REST list, so the result is always unverified (done false, after the check of the local assets); a file with no published local asset gives NEEDS_TOKEN at the plan. restMode token without FIGMA_ACCESS_TOKEN gives NEEDS_TOKEN. See docs/NO-TOKEN.md. Plan: all local assets with publish status and digest (items = the published ones); the interface path Assets > Libraries > This file > the file card > 'Unpublish' (opener) > dialog 'Remove from library?'. Confirm: same assets again, a version, 'Remove', then done only when each asset that was published has the status UNPUBLISHED."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    anyOf:
+                      - $ref: '#/components/schemas/GatePlan'
+                      - $ref: '#/components/schemas/GateDone'
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - library
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                plan:
+                  type: boolean
+                confirm:
+                  type: string
+                  description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+                ownerWord:
+                  type: string
+                  description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                  minLength: 3
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+              required:
+                - url
+                - expectFileKey
+                - label
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-destructive: true
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: gate
+  /nodes/find:
+    post:
+      operationId: nodes.find
+      summary: Find nodes by name and type.
+      description: Nodes by name (substring) and type, on all pages or one page.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          nodes:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/NodeSummary'
+                          truncated:
+                            type: boolean
+                        required:
+                          - nodes
+                          - truncated
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                name:
+                  type: string
+                type:
+                  type: string
+                pageName:
+                  type: string
+                limit:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  default: 100
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /nodes/get:
+    post:
+      operationId: nodes.get
+      summary: Read nodes by id.
+      description: Nodes by id.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          nodes:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/NodeSummary'
+                          missing:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/NodeId'
+                        required:
+                          - nodes
+                          - missing
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                ids:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/NodeId'
+              required:
+                - url
+                - ids
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /nodes/rebind:
+    post:
+      operationId: nodes.rebind
+      summary: Bind node fields to variables.
+      description: 'Batch: binds a node field to a variable (setBoundVariable; fills/strokes through the paint helper).'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      localChanges:
+                        type: integer
+                        format: int32
+                        description: Edit frames that the page sent to Figma's multiplayer server during the write (src/editgate.ts).
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                      written:
+                        type: integer
+                        format: int32
+                      already:
+                        type: integer
+                        format: int32
+                      failed:
+                        type: integer
+                        format: int32
+                      problems:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Problem'
+                    required:
+                      - localChanges
+                      - journal
+                      - written
+                      - already
+                      - failed
+                      - problems
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                write:
+                  type: boolean
+                  enum:
+                    - true
+                  description: 'Must be true: the caller states the intent to write.'
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                  description: Must equal figma.fileKey of the open file.
+                label:
+                  type: string
+                  minLength: 3
+                  description: Short reason for the journal.
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file of the user config (workFiles, and their canonical branches) and is refused for any other file (USAGE). A version is saved before the first write of each batch (label).
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/RebindItem'
+              required:
+                - url
+                - write
+                - expectFileKey
+                - label
+                - items
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: write
+  /nodes/tree:
+    post:
+      operationId: nodes.tree
+      summary: Read the tree under a node.
+      description: Tree under a node (or a page) to a depth.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          root:
+                            $ref: '#/components/schemas/TreeNode'
+                          nodeCount:
+                            type: integer
+                            format: int32
+                        required:
+                          - root
+                          - nodeCount
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                rootId:
+                  $ref: '#/components/schemas/NodeId'
+                depth:
+                  type: integer
+                  format: int32
+                  minimum: 0
+                  default: 2
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /plugin/eval:
+    post:
+      operationId: plugin.eval
+      summary: Run a Plugin API script.
+      description: 'Runs a Plugin API script (body of an async function, `figma` in scope, `return` JSON). class read: membrane + edit gate; the tab closes after the read. READ_VIOLATION has two outcomes: details.undone true = edit frames or REST writes were held and dropped, nothing was sent; details.undone false with details.sentMultiplayer > 0 = frames went out around the guard: nothing is undone automatically, check the file and restore a version. class write: needs WriteInput fields; the write membrane refuses destructive remove() (DESTRUCTIVE_REJECTED in the script error).'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      reachedVia:
+                        type: string
+                        enum:
+                          - main-world
+                          - frame
+                      frameUrl:
+                        type: string
+                      result: {}
+                      evalMs:
+                        type: integer
+                        format: int32
+                      class:
+                        type: string
+                        enum:
+                          - read
+                          - write
+                      localChanges:
+                        type: integer
+                        format: int32
+                        description: Edit frames sent to the multiplayer server during the script; always 0 for class read.
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                    required:
+                      - reachedVia
+                      - result
+                      - evalMs
+                      - class
+                      - localChanges
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - plugin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                code:
+                  type: string
+                  description: 'JavaScript: body of an async function.'
+                class:
+                  type: string
+                  enum:
+                    - read
+                    - write
+                  default: read
+                write:
+                  type: boolean
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                workFile:
+                  type: boolean
+                  description: 'class write on a work file: must be true.'
+              required:
+                - url
+                - code
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: by-flag
+  /screenshot:
+    post:
+      operationId: screenshot
+      summary: Export a node as PNG, or capture the visible area of the editor.
+      description: 'PNG. With nodeId: exportAsync of the node in the page at a scale. Without nodeId: the viewport of the page (page=true).'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          path:
+                            type: string
+                          bytes:
+                            type: integer
+                            format: int32
+                          widthPx:
+                            type: integer
+                            format: int32
+                          heightPx:
+                            type: integer
+                            format: int32
+                          via:
+                            type: string
+                            enum:
+                              - exportAsync
+                              - viewport
+                          file:
+                            $ref: '#/components/schemas/FileInfo'
+                        required:
+                          - path
+                          - bytes
+                          - widthPx
+                          - heightPx
+                          - via
+                          - file
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - screenshot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                out:
+                  type: string
+                  description: 'Output PNG path. Default: <tool home>/shots/<key>-<time>.png.'
+                nodeId:
+                  $ref: '#/components/schemas/NodeId'
+                scale:
+                  type: number
+                  format: double
+                  minimum: 0.1
+                  maximum: 4
+                  default: 1
+                page:
+                  type: boolean
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /session/status:
+    post:
+      operationId: session.status
+      summary: Show the state of the daemon.
+      description: 'State of the daemon: open files, memory, idle time.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      running:
+                        type: boolean
+                      pid:
+                        type: integer
+                        format: int32
+                      startedAt:
+                        type: string
+                        format: date-time
+                      idleStopSec:
+                        type: integer
+                        format: int32
+                      tabs:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/SessionTab'
+                      rssMiB:
+                        type: number
+                        format: double
+                        description: Resident memory of the browser process tree in MiB.
+                      restSource:
+                        type: string
+                        enum:
+                          - token
+                          - page
+                          - none
+                        description: 'Where the REST data comes from: token (FIGMA_ACCESS_TOKEN), page (no token), none (restMode token without a token).'
+                    required:
+                      - running
+                      - tabs
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - session
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: session
+  /session/stop:
+    post:
+      operationId: session.stop
+      summary: Stop the daemon and its browser.
+      description: Stops the daemon and its browser.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      stopped:
+                        type: boolean
+                    required:
+                      - stopped
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - session
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: session
+  /snapshot/save:
+    post:
+      operationId: snapshot.save
+      summary: Save a snapshot of pages for a later diff.
+      description: "Saves a snapshot: exports the pages that hold the scope ids (exportAsync JSON_REST_V1, read class) and keeps them in the tool home. Default scope: the current page. A ?version-id= page shows the live document, so a snapshot is the way to keep a 'before'."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        $ref: '#/components/schemas/SnapshotInfo'
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - snapshot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                ids:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/NodeId'
+                  description: 'Page or node ids (CLI --ids). Default: the current page.'
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /variables/collections:
+    post:
+      operationId: variables.collections
+      summary: List the local variable collections.
+      description: Local variable collections.
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          collections:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/VariableCollection'
+                        required:
+                          - collections
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - variables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /variables/get:
+    post:
+      operationId: variables.get
+      summary: Read one variable.
+      description: One variable by id or by name (with collection when the name is not unique).
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        $ref: '#/components/schemas/Variable'
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - variables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                idOrName:
+                  type: string
+                collection:
+                  type: string
+              required:
+                - url
+                - idOrName
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /variables/list:
+    post:
+      operationId: variables.list
+      summary: List the local variables.
+      description: Local variables, optionally of one collection (id or name).
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          variables:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/Variable'
+                          total:
+                            type: integer
+                            format: int32
+                        required:
+                          - variables
+                          - total
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - variables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                collection:
+                  type: string
+                limit:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  default: 10000
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /variables/set-values:
+    post:
+      operationId: variables.setValues
+      summary: Set the values of variables.
+      description: 'Batch: sets values of local variables. Idempotent; reads back each value.'
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      localChanges:
+                        type: integer
+                        format: int32
+                        description: Edit frames that the page sent to Figma's multiplayer server during the write (src/editgate.ts).
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                      written:
+                        type: integer
+                        format: int32
+                      already:
+                        type: integer
+                        format: int32
+                      conflict:
+                        type: integer
+                        format: int32
+                      failed:
+                        type: integer
+                        format: int32
+                      problems:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Problem'
+                        description: 'Up to 50 problems: index and reason.'
+                    required:
+                      - localChanges
+                      - journal
+                      - written
+                      - already
+                      - conflict
+                      - failed
+                      - problems
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - variables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                write:
+                  type: boolean
+                  enum:
+                    - true
+                  description: 'Must be true: the caller states the intent to write.'
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                  description: Must equal figma.fileKey of the open file.
+                label:
+                  type: string
+                  minLength: 3
+                  description: Short reason for the journal.
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file of the user config (workFiles, and their canonical branches) and is refused for any other file (USAGE). A version is saved before the first write of each batch (label).
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/SetValueItem'
+                  description: 'Each item: variable (id or name), collection (when by name), mode (id or name), and value or alias.'
+              required:
+                - url
+                - write
+                - expectFileKey
+                - label
+                - items
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: write
+  /version/list:
+    post:
+      operationId: version.list
+      summary: List the versions of a file.
+      description: "Version history: with a REST token the REST list (version ids); without a token, or when REST fails, the interface panel ('Show version history', no ids)."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - type: object
+                    required:
+                      - ok
+                      - command
+                      - data
+                      - meta
+                    properties:
+                      ok:
+                        type: boolean
+                        enum:
+                          - true
+                      command:
+                        type: string
+                        description: Command id, for example file.open.
+                      data:
+                        type: object
+                        properties:
+                          versions:
+                            type: array
+                            items:
+                              $ref: '#/components/schemas/VersionEntry'
+                          fragile:
+                            type: boolean
+                          notes:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - versions
+                          - fragile
+                          - notes
+                        unevaluatedProperties:
+                          not: {}
+                      meta:
+                        $ref: '#/components/schemas/RunMeta'
+                    unevaluatedProperties:
+                      not: {}
+                    description: Success envelope.
+                  - $ref: '#/components/schemas/OkCompact'
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raw:
+                  type: boolean
+                  default: false
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                limit:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  default: 50
+              required:
+                - url
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: read
+  /version/restore:
+    post:
+      operationId: version.restore
+      summary: Restore a version.
+      description: "Restores a version. With a token (restMode auto with FIGMA_ACCESS_TOKEN, or token): Plan: exactly one version with the label in the full REST version list (its id) and in the panel; the REST document digest of that version. Confirm: same id, row and digest again, a version, 'Restore this version', then done only when the REST document of the file equals the document of the version and, when figma-headless-cli journaled a variable digest for that version, the local variables equal it (verify.variables: proved, differs, or 'not compared' for a version that figma-headless-cli did not save) and, when journaled, the variable ids too (verify.variableIds). The plan also binds the current file state (REST and Plugin API digests, and the digest of the variables with ids). Without a token (restMode no-token, or auto without FIGMA_ACCESS_TOKEN): the version is the one panel row with the exact title. When the journal of figma-headless-cli has exactly one version id with this exact title for the target file (version saves of this file only), the row must also show the editor of this profile and a time that fits that save (else GATE_REJECTED at the plan, CONFIRM_INVALID at the confirm, before the click). The result is verified only when that journal line also has a document digest (written when figma-headless-cli saved the version without a token) in digest format 3 or in format 2 of earlier builds; else done is false (unverified). A format 2 digest can differ from format 3 when the file has same-name collections, variables or styles: there a result that does not match is unverified (done false), also after an exact restore. With no such version id, or more than one, there is no identity guard: the restore runs on the title match only, and the result is unverified (done false). restMode token without FIGMA_ACCESS_TOKEN gives NEEDS_TOKEN. See docs/NO-TOKEN.md."
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    anyOf:
+                      - $ref: '#/components/schemas/GatePlan'
+                      - $ref: '#/components/schemas/GateDone'
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                plan:
+                  type: boolean
+                confirm:
+                  type: string
+                  description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+                ownerWord:
+                  type: string
+                  description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                label:
+                  type: string
+                  minLength: 3
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+                version:
+                  type: string
+                  description: Exact label of the version. The label must name exactly one version in the REST version list and in the panel; an ambiguous label is refused.
+              required:
+                - url
+                - expectFileKey
+                - label
+                - version
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-fragile: true
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: gate
+  /version/save:
+    post:
+      operationId: version.save
+      summary: Save a named version.
+      description: Saves a named version (figma.saveVersionHistoryAsync).
+      parameters: []
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - command
+                  - data
+                  - meta
+                properties:
+                  ok:
+                    type: boolean
+                    enum:
+                      - true
+                  command:
+                    type: string
+                    description: Command id, for example file.open.
+                  data:
+                    type: object
+                    properties:
+                      versionId:
+                        type: string
+                      journal:
+                        $ref: '#/components/schemas/JournalRef'
+                      snapshot:
+                        $ref: '#/components/schemas/SnapshotInfo'
+                    required:
+                      - versionId
+                      - journal
+                    unevaluatedProperties:
+                      not: {}
+                  meta:
+                    $ref: '#/components/schemas/RunMeta'
+                unevaluatedProperties:
+                  not: {}
+                description: Success envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CliError'
+      tags:
+        - version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  $ref: '#/components/schemas/FigmaUrl'
+                timeoutSec:
+                  type: integer
+                  format: int32
+                  minimum: 1
+                  description: Time limit for the editor to become ready, in seconds.
+                  default: 90
+                write:
+                  type: boolean
+                  enum:
+                    - true
+                  description: 'Must be true: the caller states the intent to write.'
+                expectFileKey:
+                  $ref: '#/components/schemas/FigmaKey'
+                  description: Must equal figma.fileKey of the open file.
+                label:
+                  type: string
+                  minLength: 3
+                  description: Short reason for the journal.
+                workFile:
+                  type: boolean
+                  description: Must be true for a work file of the user config (workFiles, and their canonical branches) and is refused for any other file (USAGE). A version is saved before the first write of each batch (label).
+                title:
+                  type: string
+                description:
+                  type: string
+                snapshot:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/NodeId'
+                  description: Also save a snapshot of this scope right after the version (page or node ids; [] = the current page; CLI --snapshot page|<ids>).
+              required:
+                - url
+                - write
+                - expectFileKey
+                - label
+                - title
+              unevaluatedProperties:
+                not: {}
+      x-figma-headless-cli-implemented: true
+      x-figma-headless-cli-class: write
+security:
+  - BearerAuth: []
+components:
+  schemas:
+    AuthLoginInput:
+      type: object
+      properties:
+        raw:
+          type: boolean
+          default: false
+        timeoutSec:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Time limit for the login, in seconds.
+          default: 300
+      unevaluatedProperties:
+        not: {}
+      description: Input of auth.login (all fields optional; no body is the same as {}).
+    BindingFinding:
+      type: object
+      required:
+        - nodeId
+        - nodeName
+        - nodeType
+        - page
+        - field
+        - variableId
+        - kinds
+        - location
+      properties:
+        nodeId:
+          $ref: '#/components/schemas/NodeId'
+        nodeName:
+          type: string
+        nodeType:
+          type: string
+        page:
+          type: string
+        field:
+          type: string
+          description: fills, strokes, effects, textRangeFills, componentProperties, layoutGrids, or a node field such as paddingLeft.
+        index:
+          type: integer
+          format: int32
+          description: Index in fills, strokes or effects; for textRangeFills the index of the styled text segment (getStyledTextSegments).
+        sub:
+          type: string
+          description: Effect field (color, radius, spread, offsetX, offsetY) or component property name.
+        variableId:
+          type: string
+        variableName:
+          type: string
+        collection:
+          type: string
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/BindingKind'
+        location:
+          type: string
+          enum:
+            - own
+            - in-instance
+            - in-instance-override
+          description: 'own: not inside an instance; in-instance: inherited from the main component; in-instance-override: a direct override.'
+        paintType:
+          type: string
+          description: Paint type for fills and strokes; only SOLID paints are cleaned.
+        paintListHasPattern:
+          type: boolean
+          description: True when the fills or strokes list of the paint also holds a PATTERN paint; bindings.clean leaves such a list alone.
+      unevaluatedProperties:
+        not: {}
+    BindingKind:
+      type: string
+      enum:
+        - missing-variable
+        - remote-not-enabled
+        - old-collection
+        - invisible-paint
+        - invisible-effect
+        - no-visible-stroke
+        - inactive-layout
+        - hidden-layer
+      description: Kind of a variable binding that the Figma UI does not show or that points to a dead target.
+    BindingScope:
+      type: object
+      properties:
+        pageName:
+          type: string
+        rootId:
+          $ref: '#/components/schemas/NodeId'
+        currentCollections:
+          type: array
+          items:
+            type: string
+          description: Names, keys or ids of the current collections; a binding to another collection gets the kind old-collection.
+        budgetSec:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 100
+          description: 'Time budget of the scan in seconds (at most 100: a script stops after 120 s); over it the answer has timedOut true.'
+          default: 90
+      unevaluatedProperties:
+        not: {}
+      description: 'Scope of a bindings scan: one page (pageName; USAGE when two pages have that name), one subtree (rootId; a page id is a root), or all pages. pageName and rootId together give USAGE.'
+    BrowserChannel:
+      type: string
+      enum:
+        - chrome
+        - chromium
+    ChangeItem:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: Name of the item as the interface shows it.
+        kind:
+          type: string
+          description: Kind or group as the interface shows it.
+        change:
+          type: string
+          description: Change as the interface shows it, for example Added, Edited, Removed.
+      unevaluatedProperties:
+        not: {}
+    CleanBindingKind:
+      type: string
+      enum:
+        - missing-variable
+        - invisible-paint
+        - invisible-effect
+        - no-visible-stroke
+        - inactive-layout
+        - hidden-layer
+      description: Kind that bindings.clean unbinds (src/bindings.ts CLEANABLE_KINDS). bindings.audit also reports remote-not-enabled and old-collection; bindings.clean does not remove them.
+    CleanItem:
+      type: object
+      required:
+        - nodeId
+        - field
+        - variableId
+        - kinds
+      properties:
+        nodeId:
+          $ref: '#/components/schemas/NodeId'
+        field:
+          type: string
+        index:
+          type: integer
+          format: int32
+        sub:
+          type: string
+        variableId:
+          type: string
+        kinds:
+          type: array
+          items:
+            $ref: '#/components/schemas/BindingKind'
+      unevaluatedProperties:
+        not: {}
+    CliError:
+      type: object
+      required:
+        - ok
+        - command
+        - error
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - false
+        command:
+          type: string
+        error:
+          type: object
+          properties:
+            code:
+              $ref: '#/components/schemas/ErrorCode'
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: {}
+              description: Machine-readable evidence. No secrets, no URL queries.
+          required:
+            - code
+            - message
+          unevaluatedProperties:
+            not: {}
+        meta:
+          $ref: '#/components/schemas/RunMeta'
+      unevaluatedProperties:
+        not: {}
+      description: Error envelope. Exit code 1 (2 for USAGE).
+    CompactRunMeta:
+      type: object
+      required:
+        - durationMs
+        - browser
+        - format
+      properties:
+        durationMs:
+          type: integer
+          format: int32
+          description: Wall time of the command in ms.
+        browser:
+          type: object
+          properties:
+            channel:
+              $ref: '#/components/schemas/BrowserChannel'
+            headless:
+              type: boolean
+            version:
+              type: string
+              description: Browser version string, for example 158.0.8127.91.
+          required:
+            - channel
+            - headless
+          unevaluatedProperties:
+            not: {}
+        peakRssMiB:
+          type: number
+          format: double
+          description: 'Peak resident memory of the browser process tree in MiB, sampled each 500 ms (auth login only; daemon answers do not have it: session status gives the current memory).'
+        daemon:
+          type: boolean
+          description: True when the command ran in the daemon.
+        warm:
+          type: boolean
+          description: True when the daemon already had the file open (no load).
+        multiplayerFrames:
+          type: integer
+          format: int32
+          description: "Multiplayer frames that the page sent during the command. For a named read: frames from Figma's own engine (seen 2026-12-03: getMainComponentAsync on instances sends node changes); the script itself writes nothing (membrane)."
+        queuedMs:
+          type: integer
+          format: int32
+          description: ms that the call waited in the queue of its file (another call for the same file was running).
+        format:
+          type: string
+          enum:
+            - compact
+      unevaluatedProperties:
+        not: {}
+      description: 'RunMeta of a compact read: format is compact.'
+    ComponentSummary:
+      type: object
+      required:
+        - id
+        - name
+        - type
+      properties:
+        id:
+          $ref: '#/components/schemas/NodeId'
+        name:
+          type: string
+        type:
+          type: string
+          enum:
+            - COMPONENT
+            - COMPONENT_SET
+        key:
+          type: string
+        pageName:
+          type: string
+        variantCount:
+          type: integer
+          format: int32
+      unevaluatedProperties:
+        not: {}
+    EditorType:
+      type: string
+      enum:
+        - design
+        - board
+        - slides
+        - site
+        - make
+        - proto
+        - other
+    ErrorCode:
+      type: string
+      enum:
+        - USAGE
+        - URL_REJECTED
+        - NOT_LOGGED_IN
+        - LOGIN_TIMEOUT
+        - BROWSER_LAUNCH_FAILED
+        - PROFILE_LOCKED
+        - NAVIGATION_FAILED
+        - EDITOR_TIMEOUT
+        - PLUGIN_API_UNAVAILABLE
+        - WRITE_REJECTED
+        - CLICK_REJECTED
+        - GATE_REJECTED
+        - NOT_IMPLEMENTED
+        - SCRIPT_ERROR
+        - READ_VIOLATION
+        - DENIED_FILE
+        - CONFIRM_REQUIRED
+        - CONFIRM_INVALID
+        - DAEMON_UNAVAILABLE
+        - NOT_FOUND
+        - UI_CHANGED
+        - BUSY
+        - VERSION_FAILED
+        - INTERNAL
+        - CONFIG_INVALID
+        - CONFIG_MISMATCH
+        - NEEDS_TOKEN
+        - NOT_SUPPORTED
+        - TOOL_ERROR
+    FigmaKey:
+      type: string
+      pattern: ^[A-Za-z0-9]{10,64}$
+      description: Figma file key or branch key.
+    FigmaUrl:
+      type: string
+      pattern: ^https://www\.figma\.com/
+      description: A https://www.figma.com/ URL. The CLI rejects other hosts and other schemes.
+    FileInfo:
+      type: object
+      required:
+        - fileKey
+        - isBranch
+        - fileName
+        - editorType
+        - loadMs
+        - finalUrl
+      properties:
+        fileKey:
+          $ref: '#/components/schemas/FigmaKey'
+        branchKey:
+          $ref: '#/components/schemas/FigmaKey'
+          description: Set when the URL or the final URL names a branch.
+        isBranch:
+          type: boolean
+          description: True when Figma shows the file as a branch.
+        fileName:
+          type: string
+        editorType:
+          $ref: '#/components/schemas/EditorType'
+        loadMs:
+          type: integer
+          format: int32
+          description: ms from navigation start to editor ready; 0 when the daemon had the file open.
+        finalUrl:
+          $ref: '#/components/schemas/FigmaUrl'
+          description: URL after redirects, without the query string.
+      unevaluatedProperties:
+        not: {}
+    GateDone:
+      type: object
+      required:
+        - step
+        - action
+        - fileKey
+        - done
+        - fragile
+        - notes
+        - journal
+      properties:
+        step:
+          type: string
+          enum:
+            - confirm
+        action:
+          type: string
+        fileKey:
+          $ref: '#/components/schemas/FigmaKey'
+        done:
+          type: boolean
+          description: 'True only when the result was verified from the file after the click (not from the interface text); see verify and notes. False: the click was done but the result is not proved: read the file before any retry.'
+        verify:
+          type: object
+          additionalProperties: {}
+          description: Facts of the result check (for example the digests or the assets that are not yet in the expected state).
+        opId:
+          type: string
+          description: Journal operation id of the confirm (same as in the journal lines).
+        screenshot:
+          type: string
+          description: PNG after the confirm. Absent if the screenshot failed (see notes); the confirm result stays valid.
+        fragile:
+          type: boolean
+        notes:
+          type: array
+          items:
+            type: string
+        journal:
+          $ref: '#/components/schemas/JournalRef'
+      unevaluatedProperties:
+        not: {}
+      description: Result of the confirm step of a gate operation.
+    GateInput:
+      type: object
+      required:
+        - expectFileKey
+        - label
+      properties:
+        plan:
+          type: boolean
+        confirm:
+          type: string
+          description: One-time code from the plan step, bound to file, action and parameters, valid 15 minutes.
+        ownerWord:
+          type: string
+          description: "Destructive gates only (x-figma-headless-cli-destructive: owner approval): the owner's words for this case, as given in the chat. The journal keeps them. Without them the confirm gives CONFIRM_REQUIRED and the code stays valid."
+        expectFileKey:
+          $ref: '#/components/schemas/FigmaKey'
+        label:
+          type: string
+          minLength: 3
+        workFile:
+          type: boolean
+          description: Must be true for a work file; refused for any other file (USAGE). On a work file every confirm needs ownerWord, also for a gate that is not destructive.
+      unevaluatedProperties:
+        not: {}
+      description: 'Gate class: two steps. Give exactly one of plan=true or confirm=<code from the plan>; with none or both the answer is CONFIRM_REQUIRED (both are optional in the schema because the body is shared; the rule is enforced by the server).'
+    GatePlan:
+      type: object
+      required:
+        - step
+        - action
+        - fileKey
+        - fileName
+        - confirmCode
+        - expiresAt
+        - summary
+        - items
+        - screenshot
+        - fragile
+        - notes
+        - journal
+      properties:
+        step:
+          type: string
+          enum:
+            - plan
+        action:
+          type: string
+        fileKey:
+          $ref: '#/components/schemas/FigmaKey'
+        fileName:
+          type: string
+        confirmCode:
+          type: string
+          description: One-time code for the confirm step.
+        expiresAt:
+          type: string
+          format: date-time
+        summary:
+          type: string
+          description: What will happen, in words of the interface.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChangeItem'
+        counts:
+          type: object
+          additionalProperties:
+            type: integer
+            format: int32
+        bindHash:
+          type: string
+          description: 'sha256 of the plan facts that the code is bound to: the change list and facts from the file (content digests through the Plugin API, publish status of each asset, REST version id). The confirm reads them again and refuses (CONFIRM_INVALID) if the hash differs.'
+        screenshot:
+          type: string
+          description: PNG of the screen at the confirm control.
+        fragile:
+          type: boolean
+        notes:
+          type: array
+          items:
+            type: string
+        journal:
+          $ref: '#/components/schemas/JournalRef'
+        unverified:
+          type: array
+          items:
+            type: string
+          description: 'Checks of the result that can not run now (no REST token). The confirm then gives done: false with verify.status unverified.'
+      unevaluatedProperties:
+        not: {}
+      description: Result of the plan step of a gate operation. Nothing was confirmed.
+    JournalRef:
+      type: object
+      required:
+        - file
+      properties:
+        file:
+          type: string
+          description: Journal file (<journalDir>/<date>.jsonl, default <home>/journal/<date>.jsonl).
+        versionId:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: 'For a write: the version of the current batch, saved before the first write of this batch (file and label) in this daemon session; a new label saves a new version. For a gate confirm: the version saved just before this confirm (one for each confirm, also with the same label).'
+      unevaluatedProperties:
+        not: {}
+    LibraryInfo:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        variablesUsed:
+          type: integer
+          format: int32
+          description: Remote variables of this library used in the file (bound to nodes or aliased by local variables).
+        updates:
+          type: integer
+          format: int32
+          description: Updates waiting for this file, as the interface shows them.
+      unevaluatedProperties:
+        not: {}
+    NodeId:
+      type: string
+      pattern: ^[0-9I;:-]+$
+      description: Figma node id, for example 2165:93.
+    NodeSummary:
+      type: object
+      required:
+        - id
+        - name
+        - type
+      properties:
+        id:
+          $ref: '#/components/schemas/NodeId'
+        name:
+          type: string
+        type:
+          type: string
+        parentId:
+          anyOf:
+            - $ref: '#/components/schemas/NodeId'
+            - type: 'null'
+        boundVariables:
+          type: object
+          additionalProperties: {}
+          description: 'Bound variables: field -> variable id (or list of ids).'
+        props:
+          type: object
+          additionalProperties: {}
+      unevaluatedProperties:
+        not: {}
+    OkCompact:
+      type: object
+      required:
+        - ok
+        - command
+        - data
+        - meta
+      properties:
+        ok:
+          type: boolean
+          enum:
+            - true
+        command:
+          type: string
+        data:
+          description: Compact value of the raw data (docs/COMPACT.md).
+        dict:
+          type: object
+          additionalProperties: {}
+          description: 'Repeated values: each occurrence in data is the string "§<n>".'
+        meta:
+          $ref: '#/components/schemas/CompactRunMeta'
+      unevaluatedProperties:
+        not: {}
+      description: 'Success envelope of a read operation in the compact form (default): data is the compact value of the raw data, dict the repeated values ("§<n>"); meta.format is compact. expandCompact(data, dict) of src/compact.ts gives the raw data without the documented noise (docs/COMPACT.md).'
+    OperationClass:
+      type: string
+      enum:
+        - read
+        - write
+        - gate
+        - session
+    Page:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          $ref: '#/components/schemas/NodeId'
+        name:
+          type: string
+      unevaluatedProperties:
+        not: {}
+    Problem:
+      type: object
+      required:
+        - index
+        - reason
+      properties:
+        index:
+          type: integer
+          format: int32
+        reason:
+          type: string
+      unevaluatedProperties:
+        not: {}
+    ReadInput:
+      type: object
+      properties:
+        raw:
+          type: boolean
+          default: false
+      unevaluatedProperties:
+        not: {}
+      description: 'Input of every read operation: true gives the raw output (meta.format raw). Default: the compact output (docs/COMPACT.md).'
+    RebindItem:
+      type: object
+      required:
+        - nodeId
+        - field
+        - variable
+      properties:
+        nodeId:
+          $ref: '#/components/schemas/NodeId'
+        field:
+          type: string
+          description: Bindable field, for example width, cornerRadius, itemSpacing, opacity, fills, strokes.
+        variable:
+          type: string
+          description: Variable id or name.
+        collection:
+          type: string
+      unevaluatedProperties:
+        not: {}
+    RunMeta:
+      type: object
+      required:
+        - durationMs
+        - browser
+      properties:
+        durationMs:
+          type: integer
+          format: int32
+          description: Wall time of the command in ms.
+        browser:
+          type: object
+          properties:
+            channel:
+              $ref: '#/components/schemas/BrowserChannel'
+            headless:
+              type: boolean
+            version:
+              type: string
+              description: Browser version string, for example 158.0.8127.91.
+          required:
+            - channel
+            - headless
+          unevaluatedProperties:
+            not: {}
+        peakRssMiB:
+          type: number
+          format: double
+          description: 'Peak resident memory of the browser process tree in MiB, sampled each 500 ms (auth login only; daemon answers do not have it: session status gives the current memory).'
+        daemon:
+          type: boolean
+          description: True when the command ran in the daemon.
+        warm:
+          type: boolean
+          description: True when the daemon already had the file open (no load).
+        multiplayerFrames:
+          type: integer
+          format: int32
+          description: "Multiplayer frames that the page sent during the command. For a named read: frames from Figma's own engine (seen 2026-12-03: getMainComponentAsync on instances sends node changes); the script itself writes nothing (membrane)."
+        queuedMs:
+          type: integer
+          format: int32
+          description: ms that the call waited in the queue of its file (another call for the same file was running).
+        format:
+          type: string
+          enum:
+            - raw
+            - compact
+          description: 'Read operations: compact (default; data and dict follow docs/COMPACT.md) or raw (input raw: true). Absent for the other classes.'
+      unevaluatedProperties:
+        not: {}
+      description: Facts about the run. No personal data.
+    SessionTab:
+      type: object
+      required:
+        - fileKey
+        - fileName
+        - openedAt
+        - lastUsedAt
+        - queued
+      properties:
+        fileKey:
+          $ref: '#/components/schemas/FigmaKey'
+        fileName:
+          type: string
+        openedAt:
+          type: string
+          format: date-time
+        lastUsedAt:
+          type: string
+          format: date-time
+        queued:
+          type: integer
+          format: int32
+      unevaluatedProperties:
+        not: {}
+    SetValueItem:
+      type: object
+      required:
+        - variable
+        - mode
+      properties:
+        variable:
+          type: string
+          description: Variable id or name.
+        collection:
+          type: string
+          description: Collection id or name (when the variable is given by name).
+        mode:
+          type: string
+          description: Mode id or name.
+        value:
+          description: 'Value: boolean, number, string, or color {r,g,b,a} with 0..1 channels.'
+        alias:
+          type: string
+          description: 'Alias target: variable id or name (instead of value).'
+      unevaluatedProperties:
+        not: {}
+    SnapshotInfo:
+      type: object
+      required:
+        - snapshotId
+        - savedAt
+        - fileKey
+        - fileName
+        - url
+        - versionId
+        - scope
+      properties:
+        snapshotId:
+          type: string
+          pattern: ^snap-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$
+        savedAt:
+          type: string
+          format: date-time
+        fileKey:
+          type: string
+          description: figma.fileKey of the page (the branch key in a branch).
+        fileName:
+          type: string
+        url:
+          type: string
+          description: Bare URL of the file or branch.
+        versionId:
+          anyOf:
+            - type: string
+            - type: 'null'
+          description: The version that version.save saved just before the snapshot; null for snapshot.save.
+        scope:
+          type: object
+          properties:
+            ids:
+              type: array
+              items:
+                type: string
+            pageIds:
+              type: array
+              items:
+                type: string
+            nodeIds:
+              type: array
+              items:
+                type: string
+          required:
+            - ids
+            - pageIds
+            - nodeIds
+          unevaluatedProperties:
+            not: {}
+          description: 'ids: the scope as given (page or node ids; the current page for []); a diff is limited to their subtrees. pageIds: the pages read, in document order. nodeIds: the ids that are nodes.'
+      unevaluatedProperties:
+        not: {}
+      description: 'A snapshot: the figdiff source of a scope of a file, kept in <tool home>/snapshots/<snapshotId>.json. figma_cli_diff and figma_cli_changelog take the id as a source.'
+    TreeNode:
+      type: object
+      required:
+        - id
+        - name
+        - type
+      properties:
+        id:
+          $ref: '#/components/schemas/NodeId'
+        name:
+          type: string
+        type:
+          type: string
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/TreeNode'
+      unevaluatedProperties:
+        not: {}
+    UrlInput:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          $ref: '#/components/schemas/FigmaUrl'
+        timeoutSec:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Time limit for the editor to become ready, in seconds.
+          default: 90
+      unevaluatedProperties:
+        not: {}
+    Variable:
+      type: object
+      required:
+        - id
+        - name
+        - resolvedType
+        - collectionId
+        - valuesByMode
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        resolvedType:
+          type: string
+          enum:
+            - BOOLEAN
+            - COLOR
+            - FLOAT
+            - STRING
+        collectionId:
+          type: string
+        valuesByMode:
+          type: object
+          additionalProperties: {}
+          description: 'Mode id -> value or alias {type: VARIABLE_ALIAS, id}.'
+        scopes:
+          type: array
+          items:
+            type: string
+      unevaluatedProperties:
+        not: {}
+    VariableCollection:
+      type: object
+      required:
+        - id
+        - name
+        - modes
+        - variableCount
+        - remote
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        modes:
+          type: array
+          items:
+            type: object
+            properties:
+              modeId:
+                type: string
+              name:
+                type: string
+            required:
+              - modeId
+              - name
+            unevaluatedProperties:
+              not: {}
+        defaultModeId:
+          type: string
+        variableCount:
+          type: integer
+          format: int32
+        remote:
+          type: boolean
+      unevaluatedProperties:
+        not: {}
+    VersionEntry:
+      type: object
+      required:
+        - label
+      properties:
+        id:
+          type: string
+          description: The REST version id. Only with a REST token (the list then comes from the REST API); the panel shows no ids.
+        label:
+          type: string
+          description: The title of the version. Empty for an unnamed version of the REST list.
+        description:
+          type: string
+        when:
+          type: string
+          description: "Panel only: as the interface shows it, for example '2 hours ago'."
+        createdAt:
+          type: string
+          description: 'REST only: the time of the version (ISO 8601).'
+      unevaluatedProperties:
+        not: {}
+    WriteInput:
+      type: object
+      required:
+        - write
+        - expectFileKey
+        - label
+      properties:
+        write:
+          type: boolean
+          enum:
+            - true
+          description: 'Must be true: the caller states the intent to write.'
+        expectFileKey:
+          $ref: '#/components/schemas/FigmaKey'
+          description: Must equal figma.fileKey of the open file.
+        label:
+          type: string
+          minLength: 3
+          description: Short reason for the journal.
+        workFile:
+          type: boolean
+          description: Must be true for a work file of the user config (workFiles, and their canonical branches) and is refused for any other file (USAGE). A version is saved before the first write of each batch (label).
+      unevaluatedProperties:
+        not: {}
+      description: Required for the write class.
+    WriteResult:
+      type: object
+      required:
+        - localChanges
+        - journal
+      properties:
+        localChanges:
+          type: integer
+          format: int32
+          description: Edit frames that the page sent to Figma's multiplayer server during the write (src/editgate.ts).
+        journal:
+          $ref: '#/components/schemas/JournalRef'
+      unevaluatedProperties:
+        not: {}
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: Bearer

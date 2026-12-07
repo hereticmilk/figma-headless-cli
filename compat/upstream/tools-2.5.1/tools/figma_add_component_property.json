@@ -1,0 +1,75 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Add a new component property to a component or component set. Properties enable dynamic content and behavior in component instances. Supported types: BOOLEAN (toggle), TEXT (string), INSTANCE_SWAP (component swap), VARIANT (variant selection), SLOT (freeform slot — prefer figma_create_slot for new slots).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "defaultValue": {
+        "description": "Default value. Required for TEXT (string), INSTANCE_SWAP (component id), and VARIANT (a non-empty variant option name — Figma rejects empty). Optional for BOOLEAN (defaults false). Omit for SLOT.",
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      },
+      "description": {
+        "description": "Property description (SLOT properties only)",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "The component or component set node ID",
+        "type": "string"
+      },
+      "preferredValues": {
+        "description": "Preferred components (INSTANCE_SWAP and SLOT only)",
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "COMPONENT",
+                "COMPONENT_SET"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "propertyName": {
+        "description": "Name for the new property (e.g., 'Show Icon', 'Button Label', 'Content')",
+        "type": "string"
+      },
+      "type": {
+        "description": "Property type: BOOLEAN for toggles, TEXT for strings, INSTANCE_SWAP for component swaps, VARIANT for variant selection, SLOT for freeform slot areas",
+        "enum": [
+          "BOOLEAN",
+          "TEXT",
+          "INSTANCE_SWAP",
+          "VARIANT",
+          "SLOT"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "propertyName",
+      "type"
+    ],
+    "type": "object"
+  },
+  "name": "figma_add_component_property"
+}

@@ -1,0 +1,143 @@
+{
+  "provenance": {
+    "description": "Reduced offline REST observations of explicitly inherited variable modes and solid color alpha; no full CSS or revision-equivalence claim.",
+    "fileKey": "FFFFFFFFFFFFFF00000001",
+    "versionId": "1000000000000000104",
+    "localArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+    "localExportedAt": "2026-10-08T10:29:49.684Z",
+    "recordedAt": "2026-10-08T17:31:10.885Z",
+    "localReduction": "Selected instances and ancestors with complete referenced component subtrees and exact GUID/assetRef dependencies; support roots hidden; no blobs/images.",
+    "remoteReduction": "One effective descendant per root with selected paint family and explicit ancestor variable modes."
+  },
+  "captures": [
+    {
+      "file": "variable-light-mode.fig",
+      "rootId": "12056:15193",
+      "field": "fills",
+      "compactArchiveSha256": "e7cf52ba1aa672d89b4251c134c4256db5a41a7b1358f47b84ea240214b2b61e",
+      "document": {
+        "id": "I12056:15193;12298:8233;2067:43374",
+        "type": "VECTOR",
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.32549020648002625,
+              "g": 0.38823530077934265,
+              "b": 0.5411764979362488,
+              "a": 1
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:000000000000000000000000000000000000100d/3124:7596"
+              }
+            }
+          }
+        ]
+      },
+      "ancestorModes": [
+        {
+          "id": "12056:14127",
+          "explicitVariableModes": {
+            "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:12",
+            "VariableCollectionId:11739:11": "11739:0"
+          }
+        },
+        {
+          "id": "2524:822",
+          "explicitVariableModes": {
+            "VariableCollectionId:2031:431": "13:3"
+          }
+        }
+      ]
+    },
+    {
+      "file": "variable-android-mode.fig",
+      "rootId": "12056:15317",
+      "field": "fills",
+      "compactArchiveSha256": "2b94cbd872b3eb5e2f250ab961ac3a16a0eee86183317233a95324058c634009",
+      "document": {
+        "id": "I12056:15317;12298:8233;2067:43374",
+        "type": "VECTOR",
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.5882353186607361,
+              "g": 0.5843137502670288,
+              "b": 0.6000000238418579,
+              "a": 1
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:000000000000000000000000000000000000100d/3124:7596"
+              }
+            }
+          }
+        ]
+      },
+      "ancestorModes": [
+        {
+          "id": "12056:14105",
+          "explicitVariableModes": {
+            "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "3057:0",
+            "VariableCollectionId:11739:11": "11739:1"
+          }
+        },
+        {
+          "id": "2524:822",
+          "explicitVariableModes": {
+            "VariableCollectionId:2031:431": "13:3"
+          }
+        }
+      ]
+    },
+    {
+      "file": "variable-alpha.fig",
+      "rootId": "12422:88121",
+      "field": "strokes",
+      "compactArchiveSha256": "6b51eaf343f9e36ca030d00f9fe10f3a1d59da3160e3f93756141ac6ad487fdb",
+      "document": {
+        "id": "I12422:88121;9338:94218",
+        "type": "INSTANCE",
+        "strokes": [
+          {
+            "opacity": 0.20000000298023224,
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:0000000000000000000000000000000000001023/2815:73"
+              }
+            }
+          }
+        ]
+      },
+      "ancestorModes": [
+        {
+          "id": "12422:88120",
+          "explicitVariableModes": {
+            "VariableCollectionId:0000000000000000000000000000000000001017/2174:71": "2093:0"
+          }
+        },
+        {
+          "id": "3202:1553",
+          "explicitVariableModes": {
+            "VariableCollectionId:2031:431": "13:3"
+          }
+        }
+      ]
+    }
+  ]
+}

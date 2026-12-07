@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set the background color of a slide. Creates or updates a full-slide background rectangle.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "color": {
+        "description": "Background color as hex (e.g., '#181818')",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "slideId": {
+        "description": "The node ID of the slide",
+        "maxLength": 50,
+        "type": "string"
+      }
+    },
+    "required": [
+      "slideId",
+      "color"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_slide_background"
+}

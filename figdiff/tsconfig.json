@@ -1,0 +1,24 @@
+{
+  // The compiler options of figdiff 0.2.0 (strict, exactOptionalPropertyTypes), without the build: figma-headless-cli runs
+  // the sources with Node type stripping, so the check is --noEmit only.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "useUnknownInCatchVariables": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "typeRoots": ["../node_modules/@types"]
+  },
+  "include": ["src/**/*.ts"]
+}

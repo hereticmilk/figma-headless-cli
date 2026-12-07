@@ -1,0 +1,137 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Check Code Connect for a Figma library against your repo: coverage per label and per figma.config.json (which components are mapped, which aren't, with likely code counterparts), and drift — Code Connect files that point at deleted nodes or variants, use property names or variant values that no longer exist, reference missing layers, target unpublished components, or that the Code Connect CLI 2.x would refuse (non-template files matched by include, files without a // url= line, unsupported imports). The CLI doesn't check template property names, so these otherwise show up as broken snippets in Dev Mode. Read-only and static: it never runs the repo's CLI (for exactly what the CLI would publish, run a figma_publish_code_connect dry run). Returns status pass/fail (failOn, minCoverage) so it can gate CI.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "checks": {
+        "description": "Turn individual checks off (all default true).",
+        "properties": {
+          "codeProps": {
+            "type": "boolean"
+          },
+          "config": {
+            "type": "boolean"
+          },
+          "layers": {
+            "type": "boolean"
+          },
+          "publishStatus": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "componentsDir": {
+        "description": "Repo-relative folder to look for code components in (suggestions).",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "configs": {
+        "anyOf": [
+          {
+            "const": "auto",
+            "type": "string"
+          },
+          {
+            "items": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        ],
+        "description": "Which figma.config.json files to index: \"auto\" finds up to 20 under repoRoot (skipping node_modules and .git), or list their repo-relative paths."
+      },
+      "failOn": {
+        "description": "Fail on errors (default), on warnings too, or \"never\".",
+        "enum": [
+          "error",
+          "warning",
+          "never"
+        ],
+        "type": "string"
+      },
+      "figmaSource": {
+        "description": "Where to read Figma from: \"auto\" (bridge when it is on the file, else REST), \"bridge\" or \"rest\".",
+        "enum": [
+          "auto",
+          "bridge",
+          "rest"
+        ],
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Library file to read only when libraryFileKey isn't set and no Code Connect file has a // url= line. To choose the library, use libraryFileKey.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "files": {
+        "description": "File contents when there's no repoRoot (Cloud Mode): Code Connect files and optionally figma.config.json files. Max 300 files, 256 KB each, 4 MB total.",
+        "items": {
+          "properties": {
+            "content": {
+              "maxLength": 262144,
+              "type": "string"
+            },
+            "path": {
+              "description": "Repo-relative path, e.g. src/figma/Button.figma.ts or figma.config.json",
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "type": "object"
+        },
+        "maxItems": 300,
+        "type": "array"
+      },
+      "label": {
+        "description": "Audit only Code Connect with this label. Default: all.",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "libraryFileKey": {
+        "description": "The library file to audit (bridge reads go to it). Default: the file most Code Connect files point at, else fileKey, else the active file.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "maxComponents": {
+        "description": "Default 2000.",
+        "maximum": 5000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "minCoverage": {
+        "description": "Fail when coverage (percent of non-private components) is below this.",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "suggest": {
+        "description": "Suggest code counterparts for unmapped components. Default true.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_audit_code_connect"
+}

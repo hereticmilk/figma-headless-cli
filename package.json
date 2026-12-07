@@ -1,0 +1,94 @@
+{
+  "name": "figma-headless-cli",
+  "version": "0.1.0",
+  "description": "Drive Figma in a headless Chrome from a CLI, a local HTTP daemon or an MCP server: reads, guarded writes and two-step gates, no Figma Desktop and no plugin.",
+  "license": "Apache-2.0",
+  "author": "Artur Tretühin",
+  "keywords": [
+    "figma",
+    "headless",
+    "cli",
+    "mcp",
+    "design-tokens",
+    "playwright"
+  ],
+  "type": "module",
+  "bin": {
+    "figma-headless-cli": "bin/figma-headless-cli",
+    "figma-headless-cli-mcp": "bin/figma-headless-cli-mcp"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "llms.txt",
+    "docs/clients.md",
+    "docs/operations.md",
+    "docs/configuration.md",
+    "docs/NO-TOKEN.md",
+    "docs/COMPACT.md",
+    "docs/comparison.md",
+    "spec/openapi.yaml"
+  ],
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "spec": "tsp compile spec --warn-as-error && node scripts/gen-optable.ts && node scripts/gen-readme-commands.ts",
+    "spec:check": "node scripts/check-openapi-fresh.ts && node scripts/gen-optable.ts --check && node scripts/gen-readme-commands.ts --check",
+    "test": "npm run spec:check && node scripts/test-isolated.ts && npm run test:compat",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:browser": "node scripts/test-isolated.ts --browser",
+    "test:compat": "node compat/scripts/test-isolated.ts",
+    "gen": "node compat/scripts/gen-openapi.ts && node compat/scripts/gen-docs.ts",
+    "upstream:dump": "node compat/scripts/dump-upstream-tools.ts",
+    "upstream:check": "node compat/scripts/dump-upstream-tools.ts --check",
+    "mcp": "node bin/figma-headless-cli-mcp",
+    "build": "node scripts/build.ts",
+    "prepack": "node scripts/build.ts",
+    "test:pack": "node scripts/test-pack.ts",
+    "check": "npm run typecheck && tsc --noEmit -p compat/tsconfig.json && (cd figdiff && npm run typecheck) && npm run lint && npm run format:check && npm test && (cd figdiff && npm test)",
+    "formula": "node scripts/formula.ts",
+    "formula:check": "node scripts/formula.ts --check",
+    "test:brew": "node scripts/test-brew.ts",
+    "release:check": "node scripts/check-public.ts && npm run check && npm run test:browser && npm run test:pack && npm run formula:check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "figma-console-mcp": "2.5.1",
+    "playwright-core": "1.65.1",
+    "ws": "8.23.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@figma/plugin-typings": "1.143.0",
+    "@types/node": "26.6.6",
+    "@types/ws": "8.18.2",
+    "@typespec/compiler": "1.18.0",
+    "@typespec/http": "1.18.0",
+    "@typespec/openapi": "1.18.0",
+    "@typespec/openapi3": "1.18.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "eslint": "10.15.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hereticmilk/figma-headless-cli.git"
+  },
+  "homepage": "https://github.com/hereticmilk/figma-headless-cli#readme",
+  "bugs": {
+    "url": "https://github.com/hereticmilk/figma-headless-cli/issues"
+  }
+}

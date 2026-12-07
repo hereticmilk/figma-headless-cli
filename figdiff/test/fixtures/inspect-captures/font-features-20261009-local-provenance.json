@@ -1,0 +1,15 @@
+{
+  "description": "Original local feature metadata retained for comparison with four later Plugin observations. Different capture dates are explicit; no full CSS or same-revision claim.",
+  "file": "font-features-20261009.fig",
+  "rootId": "11948:17175",
+  "archiveSha256": "4fd1b48576834a67d133ae672120dcadbf1181aaa9d1284a222769a18eb3f063",
+  "sourceArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+  "sourceExportedAt": "2026-10-08T10:29:49.684Z",
+  "derivedAt": "2026-10-09T13:07:22.511Z",
+  "pluginCaptureFile": "design-kit-20261009-font-features.json",
+  "referenceDocumentation": {
+    "plugin": "https://developers.figma.com/docs/plugins/api/properties/TextNode-opentypefeatures/",
+    "rest": "https://developers.figma.com/docs/rest-api/file-property-types/#typestyle"
+  },
+  "reduction": "Selected physical section and ancestors with complete referenced definitions and exact variable dependencies; support roots hidden; no blobs/images."
+}

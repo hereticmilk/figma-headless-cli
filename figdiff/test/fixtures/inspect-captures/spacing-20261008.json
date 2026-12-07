@@ -1,0 +1,101 @@
+{
+  "captureStatus": "captured-observations",
+  "provenance": {
+    "method": "plugin-getcssasync",
+    "fileKey": "FFFFFFFFFFFFFF00000001",
+    "fileName": "Example Design Kit / Web v: 1.22",
+    "capturedAt": "2026-10-08T11:51:00.908Z",
+    "editorVersion": "126.9.11",
+    "pluginApiVersion": "1.0.0",
+    "localArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+    "localAdapter": {
+      "method": "local-fig",
+      "snapshotFiles": [
+        "spacing-20261008-1.fig",
+        "spacing-20261008-2.fig",
+        "spacing-20261008-3.fig"
+      ],
+      "exportedAt": "2026-10-08T10:29:49.684Z",
+      "trimmed": "Captured text and ancestors retained, with transitive dependency support records."
+    },
+    "rest": {
+      "method": "rest-file",
+      "snapshotFile": "spacing-20261008-remote.json",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000104",
+      "lastModified": "2026-10-08T10:23:06Z",
+      "trimmed": "Captured nodes and ancestors retained. Unrelated children and resource maps omitted; thumbnails stripped.",
+      "unrepresentedNodeIds": [
+        "1:15"
+      ],
+      "unrepresentedReason": "Internal Only Canvas is exposed by the Plugin API and local archive, but is not included in the REST document."
+    }
+  },
+  "captures": [
+    {
+      "id": "1:121",
+      "name": "Description",
+      "type": "TEXT",
+      "fontSize": 52,
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2
+      },
+      "css": {
+        "width": "1100px",
+        "color": "var(--Text-Primary, color(display-p3 0.1569 0.1569 0.1569))",
+        "font-feature-settings": "'liga' off, 'clig' off",
+        "font-family": "Inter",
+        "font-size": "52px",
+        "font-style": "normal",
+        "font-weight": "500",
+        "line-height": "60px /* 115.385% */",
+        "letter-spacing": "-1.04px"
+      },
+      "capturedAt": "2026-10-08T11:55:33.945Z"
+    },
+    {
+      "id": "1:15",
+      "name": "Status / Explore",
+      "type": "TEXT",
+      "fontSize": 36,
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 2
+      },
+      "css": {
+        "color": "var(--Text-Primary, color(display-p3 0.1569 0.1569 0.1569))",
+        "font-feature-settings": "'liga' off, 'clig' off",
+        "font-family": "Inter",
+        "font-size": "36px",
+        "font-style": "normal",
+        "font-weight": "600",
+        "line-height": "28px /* 77.778% */",
+        "letter-spacing": "0.72px",
+        "text-transform": "capitalize"
+      }
+    },
+    {
+      "id": "1:120",
+      "name": "Heading",
+      "type": "TEXT",
+      "fontSize": 110,
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": -5
+      },
+      "css": {
+        "width": "1100px",
+        "color": "color(display-p3 0.1569 0.1569 0.1569 / 0.50)",
+        "font-feature-settings": "'liga' off, 'clig' off",
+        "font-family": "Inter",
+        "font-size": "110px",
+        "font-style": "normal",
+        "font-weight": "600",
+        "line-height": "130px",
+        "letter-spacing": "-5px",
+        "text-transform": "capitalize"
+      }
+    }
+  ]
+}

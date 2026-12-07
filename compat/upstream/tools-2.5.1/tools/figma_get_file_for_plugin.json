@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Get file data optimized for plugin development with filtered properties (IDs, structure, plugin data, component relationships). Excludes visual properties (fills, strokes, effects) to reduce payload. Use when user asks for: plugin development, file structure for manipulation, node IDs for plugin API. NOT for component descriptions (use figma_get_component). NOT for visual/styling data (use figma_get_component_for_development). Supports deeper tree traversal (max depth=5) than figma_get_file_data.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "depth": {
+        "default": 2,
+        "description": "How many levels of children to include (default: 2, max: 5). Higher depths are safe here due to filtering.",
+        "maximum": 5,
+        "minimum": 0,
+        "type": "number"
+      },
+      "fileUrl": {
+        "description": "Figma file URL (e.g., https://figma.com/design/abc123). REQUIRED unless figma_navigate was already called.",
+        "format": "uri",
+        "type": "string"
+      },
+      "nodeIds": {
+        "description": "Specific node IDs to retrieve (optional)",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_file_for_plugin"
+}

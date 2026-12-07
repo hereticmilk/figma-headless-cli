@@ -1,0 +1,266 @@
+{
+  "_description": "The independently authored REST encoding of test/fixtures/equivalence/logical-document.json: one `RemoteFileResponse` as src/remote/client.ts hands it over, in the shape `GET /v1/files/:key` returns. Nothing generates it from the logical document — it states the same content in the REST vocabulary by hand, which is what makes the equivalence test in test/normalize-equivalence.test.mjs a comparison of two encodings rather than a comparison of one encoder with itself.",
+  "fileKey": "AbC123fileKey",
+  "versionId": "1000000000000000130",
+  "name": "Checkout",
+  "schemaVersion": 0,
+  "lastModified": "2026-08-11T09:00:00Z",
+  "editorType": "figma",
+  "requestShape": "v1/files/:key",
+  "sha256": "5c7bfef431509273a23817243cd5503fe0a6b0f22faea950c60f1d99a3c7550f",
+  "body": {
+    "name": "Checkout",
+    "version": "1000000000000000130",
+    "lastModified": "2026-08-11T09:00:00Z",
+    "editorType": "figma",
+    "schemaVersion": 0,
+    "role": "owner",
+    "document": {
+      "id": "0:0",
+      "name": "Document",
+      "type": "DOCUMENT",
+      "children": [
+        {
+          "id": "0:1",
+          "name": "Page 1",
+          "type": "CANVAS",
+          "children": [
+            {
+              "id": "1:1",
+              "name": "Card",
+              "type": "FRAME",
+              "layoutMode": "VERTICAL",
+              "itemSpacing": 12,
+              "paddingTop": 16,
+              "paddingRight": 20,
+              "paddingBottom": 16,
+              "paddingLeft": 20,
+              "primaryAxisAlignItems": "SPACE_BETWEEN",
+              "counterAxisAlignItems": "CENTER",
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED",
+              "constraints": { "horizontal": "LEFT_RIGHT", "vertical": "SCALE" },
+              "absoluteBoundingBox": { "x": 24, "y": 32, "width": 280, "height": 200 },
+              "blendMode": "MULTIPLY",
+              "opacity": 0.9,
+              "clipsContent": true,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": { "r": 0, "g": 0.5, "b": 1, "a": 1 }
+                },
+                {
+                  "type": "GRADIENT_LINEAR",
+                  "visible": true,
+                  "opacity": 0.5,
+                  "blendMode": "NORMAL",
+                  "gradientHandlePositions": [
+                    { "x": 0, "y": 0 },
+                    { "x": 1, "y": 0 },
+                    { "x": 0, "y": 1 }
+                  ],
+                  "gradientStops": [
+                    { "position": 0, "color": { "r": 1, "g": 0, "b": 0, "a": 1 } },
+                    { "position": 1, "color": { "r": 0, "g": 0, "b": 1, "a": 0 } }
+                  ]
+                }
+              ],
+              "strokes": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": { "r": 1, "g": 0, "b": 0, "a": 1 }
+                }
+              ],
+              "strokeWeight": 2,
+              "strokeAlign": "INSIDE",
+              "individualStrokeWeights": { "top": 1, "right": 2, "bottom": 3, "left": 4 },
+              "strokeDashes": [10, 5],
+              "cornerRadius": 8,
+              "effects": [
+                {
+                  "type": "DROP_SHADOW",
+                  "visible": true,
+                  "radius": 4,
+                  "spread": 1,
+                  "offset": { "x": 0, "y": 2 },
+                  "color": { "r": 0, "g": 0, "b": 0, "a": 0.25 },
+                  "blendMode": "NORMAL"
+                }
+              ],
+              "boundVariables": {
+                "itemSpacing": { "type": "VARIABLE_ALIAS", "id": "VariableID:1:2" }
+              },
+              "children": [
+                {
+                  "id": "1:2",
+                  "name": "Total due",
+                  "type": "TEXT",
+                  "blendMode": "NORMAL",
+                  "characters": "Total due",
+                  "absoluteBoundingBox": { "x": 44, "y": 48, "width": 240, "height": 24 },
+                  "layoutSizingHorizontal": "FILL",
+                  "layoutSizingVertical": "HUG",
+                  "layoutAlign": "STRETCH",
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "color": { "r": 0, "g": 0, "b": 0, "a": 1 }
+                    }
+                  ],
+                  "style": {
+                    "fontFamily": "Inter",
+                    "fontStyle": "Semi Bold",
+                    "fontWeight": 600,
+                    "fontSize": 16,
+                    "lineHeightUnit": "PIXELS",
+                    "lineHeightPx": 24,
+                    "letterSpacing": 0.8,
+                    "textCase": "UPPER",
+                    "textDecoration": "UNDERLINE",
+                    "textAlignHorizontal": "CENTER",
+                    "textAlignVertical": "CENTER",
+                    "textAutoResize": "HEIGHT"
+                  }
+                },
+                {
+                  "id": "1:3",
+                  "name": "Thumbnail",
+                  "type": "RECTANGLE",
+                  "blendMode": "NORMAL",
+                  "visible": false,
+                  "absoluteBoundingBox": { "x": 44, "y": 84, "width": 240, "height": 60 },
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED",
+                  "layoutAlign": "STRETCH",
+                  "fills": [
+                    {
+                      "type": "IMAGE",
+                      "visible": true,
+                      "opacity": 1,
+                      "blendMode": "NORMAL",
+                      "scaleMode": "FILL",
+                      "imageRef": "0000000000000000000000000000000000001005"
+                    }
+                  ],
+                  "rectangleCornerRadii": [8, 4, 4, 0],
+                  "cornerSmoothing": 0.6
+                },
+                {
+                  "id": "1:4",
+                  "name": "Primary",
+                  "type": "INSTANCE",
+                  "blendMode": "PASS_THROUGH",
+                  "componentId": "2:2",
+                  "absoluteBoundingBox": { "x": 44, "y": 156, "width": 240, "height": 40 },
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FILL",
+                  "layoutGrow": 1,
+                  "fills": [],
+                  "componentProperties": {
+                    "Size": { "type": "VARIANT", "value": "Large" },
+                    "Icon#5:2": { "type": "BOOLEAN", "value": false },
+                    "Label#5:3": { "type": "TEXT", "value": "Buy" },
+                    "Start#5:4": { "type": "INSTANCE_SWAP", "value": "3:1" }
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "2:1",
+              "name": "Button",
+              "type": "COMPONENT_SET",
+              "blendMode": "PASS_THROUGH",
+              "absoluteBoundingBox": { "x": 360, "y": 32, "width": 200, "height": 120 },
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED",
+              "componentPropertyDefinitions": {
+                "Size": {
+                  "type": "VARIANT",
+                  "defaultValue": "Large",
+                  "variantOptions": ["Large", "Small"]
+                },
+                "Icon#5:2": { "type": "BOOLEAN", "defaultValue": true },
+                "Label#5:3": { "type": "TEXT", "defaultValue": "Click" },
+                "Start#5:4": { "type": "INSTANCE_SWAP", "defaultValue": "3:1" }
+              },
+              "children": [
+                {
+                  "id": "2:2",
+                  "name": "Size=Large",
+                  "type": "COMPONENT",
+                  "blendMode": "PASS_THROUGH",
+                  "absoluteBoundingBox": { "x": 376, "y": 48, "width": 168, "height": 40 },
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED",
+                  "children": []
+                },
+                {
+                  "id": "2:3",
+                  "name": "Size=Small",
+                  "type": "COMPONENT",
+                  "blendMode": "PASS_THROUGH",
+                  "absoluteBoundingBox": { "x": 376, "y": 96, "width": 168, "height": 32 },
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "3:1",
+              "name": "Icon",
+              "type": "COMPONENT",
+              "blendMode": "PASS_THROUGH",
+              "absoluteBoundingBox": { "x": 600, "y": 32, "width": 24, "height": 24 },
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED",
+              "componentPropertyDefinitions": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "components": {
+      "2:2": {
+        "key": "variant-large-key",
+        "name": "Size=Large",
+        "description": "",
+        "componentSetId": "2:1",
+        "remote": false
+      },
+      "2:3": {
+        "key": "variant-small-key",
+        "name": "Size=Small",
+        "description": "",
+        "componentSetId": "2:1",
+        "remote": false
+      },
+      "3:1": {
+        "key": "icon-key",
+        "name": "Icon",
+        "description": "",
+        "remote": false
+      }
+    },
+    "componentSets": {
+      "2:1": {
+        "key": "set-key",
+        "name": "Button",
+        "description": "",
+        "remote": false
+      }
+    },
+    "styles": {}
+  }
+}

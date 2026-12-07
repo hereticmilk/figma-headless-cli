@@ -1,0 +1,578 @@
+{
+  "captureSchemaVersion": 2,
+  "captureStatus": "captured",
+  "pluginApiVersion": "1.0.0",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-10-09T13:09:51.087Z",
+      "documentColorProfile": "DISPLAY_P3"
+    },
+    "enrichment": {
+      "method": "plugin-read-only-selection-metadata",
+      "description": "Original Plugin properties and selected-binding alias dependencies; not normalized values or a REST revision assertion.",
+      "limits": {
+        "variablesPerNode": 128,
+        "ancestorsPerNode": 32,
+        "metadataDepth": 16,
+        "metadataEntries": 8192
+      }
+    }
+  },
+  "captures": [
+    {
+      "capturedNodeId": "I12422:88121;9338:94217",
+      "name": "Ellipse 92",
+      "type": "ELLIPSE",
+      "css": [
+        [
+          "width",
+          "279px"
+        ],
+        [
+          "height",
+          "72px"
+        ],
+        [
+          "border-radius",
+          "279px"
+        ],
+        [
+          "opacity",
+          "0.8"
+        ],
+        [
+          "background",
+          "color(display-p3 0.5976 0.4941 0.7529 / 0.28)"
+        ],
+        [
+          "filter",
+          "blur(20px)"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {},
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.2800000011920929,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.5976470708847046,
+              "g": 0.4941176474094391,
+              "b": 0.7529411911964417
+            },
+            "boundVariables": {}
+          }
+        ],
+        "strokes": [],
+        "effects": [
+          {
+            "type": "LAYER_BLUR",
+            "visible": true,
+            "radius": 40,
+            "boundVariables": {},
+            "blurType": "NORMAL"
+          }
+        ],
+        "openTypeFeatures": null,
+        "visible": true,
+        "opacity": 0.800000011920929,
+        "fontName": null,
+        "fontSize": null,
+        "fontWeight": null,
+        "textAutoResize": null,
+        "letterSpacing": null,
+        "lineHeight": null,
+        "textCase": null,
+        "textDecoration": null,
+        "textAlignHorizontal": null,
+        "textAlignVertical": null,
+        "layoutMode": null,
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 279,
+        "height": 72,
+        "x": 0,
+        "y": 0,
+        "constraints": {
+          "horizontal": "SCALE",
+          "vertical": "SCALE"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {}
+      },
+      "ancestors": [
+        {
+          "id": "12422:88121",
+          "name": "_Widget / LP Level badge",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "NONE",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 279,
+            "height": 72,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/2918:2895": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "12422:88120",
+          "name": "Blue mode",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "NONE",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 412,
+            "height": 877,
+            "explicitVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000001017/2174:71": "2093:0"
+            },
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3065:17547": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000001017/2174:71": "2093:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2918:2895": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "3202:1553",
+          "name": "    ❖ Badge",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [],
+      "variableCollections": [],
+      "variableCapture": {
+        "rootIds": [],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    },
+    {
+      "capturedNodeId": "I11520:461;11514:332;11524:6998;3622:12217;3622:10914",
+      "name": "Ellipse 84",
+      "type": "ELLIPSE",
+      "css": [
+        [
+          "width",
+          "80.5px"
+        ],
+        [
+          "height",
+          "80.5px"
+        ],
+        [
+          "aspect-ratio",
+          "1/1"
+        ],
+        [
+          "fill",
+          "color(display-p3 1 0.7298 0.4933 / 0.40)"
+        ],
+        [
+          "filter",
+          "blur(35.17937469482422px)"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {},
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 0.4000000059604645,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 0.7297778129577637,
+              "b": 0.4933334290981293
+            },
+            "boundVariables": {}
+          }
+        ],
+        "strokes": [],
+        "effects": [
+          {
+            "type": "LAYER_BLUR",
+            "visible": true,
+            "radius": 70.35874938964844,
+            "boundVariables": {},
+            "blurType": "NORMAL"
+          }
+        ],
+        "openTypeFeatures": null,
+        "visible": true,
+        "opacity": 1,
+        "fontName": null,
+        "fontSize": null,
+        "fontWeight": null,
+        "textAutoResize": null,
+        "letterSpacing": null,
+        "lineHeight": null,
+        "textCase": null,
+        "textDecoration": null,
+        "textAlignHorizontal": null,
+        "textAlignVertical": null,
+        "layoutMode": null,
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 80.5,
+        "height": 80.5,
+        "x": 15.75,
+        "y": 15.75,
+        "constraints": {
+          "horizontal": "CENTER",
+          "vertical": "CENTER"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            15.75
+          ],
+          [
+            0,
+            1,
+            15.75
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {}
+      },
+      "ancestors": [
+        {
+          "id": "I11520:461;11514:332;11524:6998;3622:12217;3622:10913",
+          "name": "3d",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "NONE",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "FILL",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 1,
+            "layoutAlign": "STRETCH",
+            "width": 112,
+            "height": 112,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {}
+          }
+        },
+        {
+          "id": "I11520:461;11514:332;11524:6998;3622:12217;3622:10912",
+          "name": "3d+badge",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 112,
+            "height": 124,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "I11520:461;11514:332;11524:6998;3622:12217",
+          "name": "_Sample-Blurred-Layer",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "NONE",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 128,
+            "height": 170,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "I11520:461;11514:332;11524:6998",
+          "name": "Carousel Content",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 128,
+            "height": 170,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "I11520:461;11514:332",
+          "name": "Content",
+          "type": "SLOT",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 744,
+            "height": 170,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "I11520:461;11514:327",
+          "name": "Body",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "STRETCH",
+            "width": 360,
+            "height": 170,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "11520:461",
+          "name": "Carousel",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 360,
+            "height": 170,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "11524:7190",
+          "name": "EXAMPLES",
+          "type": "SECTION",
+          "properties": {
+            "visible": true,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": 562,
+            "height": 1301,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3065:17547": "2003:13",
+              "VariableCollectionId:0000000000000000000000000000000000001017/2174:71": "2093:0",
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:000000000000000000000000000000000000100f/2182:35": "2148:1",
+              "VariableCollectionId:0000000000000000000000000000000000001008/32:0": "32:0",
+              "VariableCollectionId:0000000000000000000000000000000000000059/2158:379": "2003:13"
+            }
+          }
+        },
+        {
+          "id": "3202:14297",
+          "name": "    ❖ Carousel",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [],
+      "variableCollections": [],
+      "variableCapture": {
+        "rootIds": [],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    }
+  ]
+}

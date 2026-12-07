@@ -1,0 +1,70 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create multiple variables in one operation. Use instead of calling figma_create_variable repeatedly — up to 50x faster for bulk operations. Get collection IDs from figma_get_variables first. Requires Desktop Bridge plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "Collection ID to create all variables in (e.g., 'VariableCollectionId:123:456')",
+        "type": "string"
+      },
+      "variables": {
+        "description": "Array of variables to create (1-100)",
+        "items": {
+          "properties": {
+            "description": {
+              "description": "Optional description",
+              "type": "string"
+            },
+            "name": {
+              "description": "Variable name (e.g., 'primary-blue')",
+              "type": "string"
+            },
+            "resolvedType": {
+              "description": "Variable type. TIMING values are seconds (a number like 0.3, or '300ms' / '0.3s'). EASING values are 'cubic-bezier(x1, y1, x2, y2)', a Figma easing name (EASE_IN, EASE_OUT, EASE_IN_AND_OUT, LINEAR, EASE_IN_BACK, EASE_OUT_BACK, EASE_IN_AND_OUT_BACK, GENTLE, QUICK, BOUNCY, SLOW, HOLD) or 'spring(bounce)' with bounce 0–1.",
+              "enum": [
+                "COLOR",
+                "FLOAT",
+                "STRING",
+                "BOOLEAN",
+                "TIMING",
+                "EASING"
+              ],
+              "type": "string"
+            },
+            "valuesByMode": {
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "description": "Values by mode ID. For COLOR: hex like '#FF0000'. To alias another variable, pass its ID (e.g. 'VariableID:1:23') as the value. Example: { '1:0': '#FF0000' }",
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "resolvedType"
+          ],
+          "type": "object"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "collectionId",
+      "variables"
+    ],
+    "type": "object"
+  },
+  "name": "figma_batch_create_variables"
+}

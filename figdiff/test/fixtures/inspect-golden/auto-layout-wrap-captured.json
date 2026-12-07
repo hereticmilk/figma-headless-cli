@@ -1,0 +1,3640 @@
+{
+  "fixtureVersion": 2,
+  "captureStatus": "captured",
+  "editorVersion": "126.9.11",
+  "pluginApiVersion": "1.0.0",
+  "description": "Complete original CSS for a horizontal wrapping frame. AUTO track alignment is proved from original visible, in-flow, non-stretch children retained in both source fixtures. Expectations preserve every original declaration and value in canonical projector order.",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-10-08T10:30:36.131Z",
+      "documentColorProfile": "DISPLAY_P3",
+      "sourceFile": "../inspect-captures/design-kit-20261008.json"
+    },
+    "localAdapter": {
+      "method": "local-fig",
+      "snapshotFile": "../inspect-captures/wrap-20261008.fig",
+      "rootNodeId": "12059:21976",
+      "sourceArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+      "exportedAt": "2026-10-08T10:29:49.684Z",
+      "trimmed": "Original frame subtree and ancestors retained. Referenced support definitions/variables retained with only their support roots hidden; descendant phases unchanged. Binary blobs, images and thumbnail omitted."
+    },
+    "remoteAdapter": {
+      "method": "rest-file",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000104",
+      "lastModified": "2026-10-08T10:23:06Z",
+      "snapshotFile": "../inspect-captures/wrap-20261008-remote.json",
+      "request": "v1/files/:key?branch_data=true",
+      "trimmed": "Derived offline from the complete immutable cached response for the captured pinned version. Original frame subtree and ancestors retained, including all 12 direct children and their descendants. Unrelated siblings and component/style catalog entries removed; thumbnail URL removed. No source properties or CSS values rewritten.",
+      "sourceResponseSha256": "46399431a16e9c5266ab1a2f798c258d8cb211b3f7abfbb109f8a13d1ceaa2c1",
+      "snapshotSha256": "b141ecf909edd88837389057cfff30e1b9f295de060f558e86aea2a7253eeb20", "originalSnapshotSha256": "2e73c71a76bfd7899d5c784098e02e7b2d3fc5642ed33383cf0dd300b9dd0d28", "sanitized": "Figma component and file identifiers replaced one-to-one by fixed fakes in the figma-cli port (MIGRATION.md); the digest of the original file is in the field original...",
+      "derivedAt": "2026-10-09T09:31:46.879Z"
+    }
+  },
+  "nodes": [
+    {
+      "id": "0:0",
+      "parentId": null,
+      "type": "DOCUMENT",
+      "name": "Document",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "absent"
+        },
+        "constraints": {
+          "state": "absent"
+        },
+        "size": {
+          "state": "absent"
+        },
+        "aspectRatio": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "absent"
+        },
+        "transform": {
+          "state": "absent"
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "absent"
+        },
+        "opacity": {
+          "state": "absent"
+        },
+        "visible": {
+          "state": "absent"
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "2873:9447",
+      "parentId": "0:0",
+      "type": "PAGE",
+      "name": "    ❖ Avatar ",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "absent"
+        },
+        "constraints": {
+          "state": "absent"
+        },
+        "size": {
+          "state": "absent"
+        },
+        "aspectRatio": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "absent"
+        },
+        "transform": {
+          "state": "absent"
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "absent"
+        },
+        "opacity": {
+          "state": "absent"
+        },
+        "visible": {
+          "state": "absent"
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": [
+        {
+          "feature": "variable-binding",
+          "fingerprint": "sha256:76a1cbf2b6c2a187f233bd78194ada0c957e5890122ed7e852703c631f027f67"
+        }
+      ]
+    },
+    {
+      "id": "12059:20854",
+      "parentId": "2873:9447",
+      "type": "SECTION",
+      "name": "Dark-PWA",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 904,
+            "y": 376
+          }
+        },
+        "aspectRatio": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -148,
+            "y": 1106,
+            "width": 904,
+            "height": 376
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.04313725605607033,
+                "g": 0.07450980693101883,
+                "b": 0.15294118225574493,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11739:12",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21976",
+      "parentId": "12059:20854",
+      "type": "FRAME",
+      "name": "Frame 6",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "wrap",
+            "itemSpacing": 48,
+            "counterAxisSpacing": 48,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "min",
+            "counterAxisAlign": "min",
+            "counterAxisAlignContent": {
+              "state": "value",
+              "value": "auto"
+            }
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "hug",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 755,
+            "y": 208
+          }
+        },
+        "aspectRatio": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -74,
+            "y": 1190,
+            "width": 755,
+            "height": 208
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": [
+        {
+          "feature": "wrap-alignment",
+          "fingerprint": "sha256:5536a452cd993025dad33da6154ac79f069c3dc8219132d610722a90cce4cce4"
+        }
+      ]
+    },
+    {
+      "id": "12059:21977",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Rest"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -74,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.0941176488995552,
+                "g": 0.1411764770746231,
+                "b": 0.26274511218070984,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:514",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21978",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Rest"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 54,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.0941176488995552,
+                "g": 0.1411764770746231,
+                "b": 0.26274511218070984,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.7411764860153198,
+                  "g": 0.5843137502670288,
+                  "b": 0.364705890417099,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:514",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:517",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21979",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Hover"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 182,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.11764705926179886,
+                "g": 0.16862745583057404,
+                "b": 0.3019607961177826,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:515",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21980",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Hover"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 310,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.11764705926179886,
+                "g": 0.16862745583057404,
+                "b": 0.3019607961177826,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.7411764860153198,
+                  "g": 0.5843137502670288,
+                  "b": 0.364705890417099,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:515",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:517",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21981",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Active"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 438,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.14509804546833038,
+                "g": 0.20000000298023224,
+                "b": 0.33725491166114807,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:516",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21982",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Active"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 566,
+            "y": 1190,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.14509804546833038,
+                "g": 0.20000000298023224,
+                "b": 0.33725491166114807,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.7411764860153198,
+                  "g": 0.5843137502670288,
+                  "b": 0.364705890417099,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:516",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:517",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21983",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Rest"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -74,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.0941176488995552,
+                "g": 0.1411764770746231,
+                "b": 0.26274511218070984,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.18039216101169586,
+                  "g": 0.23529411852359772,
+                  "b": 0.3764705955982208,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:514",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:518",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21984",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Rest"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 54,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.0941176488995552,
+                "g": 0.1411764770746231,
+                "b": 0.26274511218070984,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.18039216101169586,
+                  "g": 0.23529411852359772,
+                  "b": 0.3764705955982208,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:514",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:518",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21985",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Hover"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 182,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.11764705926179886,
+                "g": 0.16862745583057404,
+                "b": 0.3019607961177826,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:515",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21986",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Hover"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 310,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.11764705926179886,
+                "g": 0.16862745583057404,
+                "b": 0.3019607961177826,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:515",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:0000000000000000000000000000000000001013/3124:7791",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21987",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "False"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Active"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 438,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.14509804546833038,
+                "g": 0.20000000298023224,
+                "b": 0.33725491166114807,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.9333333373069763,
+                  "g": 0.9686274528503418,
+                  "b": 1,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:516",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:519",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "12059:21988",
+      "parentId": "12059:21976",
+      "type": "INSTANCE",
+      "name": "Avatar",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "value",
+        "value": [
+          {
+            "sourceKey": "Image",
+            "displayName": "Image",
+            "type": "variant",
+            "order": 0,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Level",
+            "displayName": "Level",
+            "type": "variant",
+            "order": 1,
+            "value": {
+              "state": "value",
+              "value": "True"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "Size",
+            "displayName": "Size",
+            "type": "variant",
+            "order": 2,
+            "value": {
+              "state": "value",
+              "value": "LG"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          },
+          {
+            "sourceKey": "State",
+            "displayName": "State",
+            "type": "variant",
+            "order": 3,
+            "value": {
+              "state": "value",
+              "value": "Active"
+            },
+            "valueKey": {
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "center",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 80,
+            "y": 80
+          }
+        },
+        "aspectRatio": {
+          "state": "value",
+          "value": {
+            "x": 48,
+            "y": 48
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": 566,
+            "y": 1318,
+            "width": 80,
+            "height": 80
+          }
+        },
+        "transform": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.14509804546833038,
+                "g": 0.20000000298023224,
+                "b": 0.33725491166114807,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0.9333333373069763,
+                  "g": 0.9686274528503418,
+                  "b": 1,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1.2000000476837158,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "value",
+          "value": {
+            "topLeft": 12,
+            "topRight": 12,
+            "bottomRight": 12,
+            "bottomLeft": 12,
+            "smoothing": 0
+          }
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "cornerRadii",
+              "target": "bottomLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "bottomRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topLeft",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "cornerRadii",
+              "target": "topRight",
+              "variableId": "VariableID:11785:27847",
+              "name": null
+            },
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:516",
+              "name": null
+            },
+            {
+              "field": "size",
+              "target": "height",
+              "variableId": "VariableID:11785:27844",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "paint[0]",
+              "variableId": "VariableID:11771:519",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.bottom",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.left",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.right",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            },
+            {
+              "field": "strokes",
+              "target": "weight.top",
+              "variableId": "VariableID:11785:27848",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    }
+  ],
+  "expectations": [
+    {
+      "node": "12059:21976",
+      "capturedNodeId": "12059:21976",
+      "css": [
+        [
+          "display",
+          "flex"
+        ],
+        [
+          "flex-wrap",
+          "wrap"
+        ],
+        [
+          "align-items",
+          "flex-start"
+        ],
+        [
+          "align-content",
+          "flex-start"
+        ],
+        [
+          "gap",
+          "48px"
+        ],
+        [
+          "width",
+          "755px"
+        ]
+      ],
+      "unsupportedFeatures": []
+    }
+  ]
+}

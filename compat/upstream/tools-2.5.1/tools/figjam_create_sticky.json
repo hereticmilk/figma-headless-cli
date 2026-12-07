@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a sticky note on a FigJam board. Only works in FigJam files.\n\n**Colors:** YELLOW, BLUE, GREEN, PINK, ORANGE, PURPLE, RED, LIGHT_GRAY, GRAY (default: YELLOW)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "color": {
+        "description": "Sticky color",
+        "enum": [
+          "YELLOW",
+          "BLUE",
+          "GREEN",
+          "PINK",
+          "ORANGE",
+          "PURPLE",
+          "RED",
+          "LIGHT_GRAY",
+          "GRAY"
+        ],
+        "type": "string"
+      },
+      "text": {
+        "description": "Text content for the sticky note",
+        "maxLength": 5000,
+        "type": "string"
+      },
+      "x": {
+        "description": "X position on canvas",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position on canvas",
+        "type": "number"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_create_sticky"
+}

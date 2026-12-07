@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+// figma-headless-cli launcher. Usage: figma-headless-cli <group> <command> [url] [flags] (figma-headless-cli help).
+// It runs src/cli.ts (sources, Node >= 26 type stripping) when present, else dist/src/cli.js (the npm package: Node
+// does not strip types under node_modules). A config error prints one JSON error envelope (exit 1).
+// Side effects: see src/cli.ts.
+import fs from "node:fs";
+
+const src = new URL("../src/cli.ts", import.meta.url);
+const entry = fs.existsSync(src) ? src : new URL("../dist/src/cli.js", import.meta.url);
+try {
+  const { runCli } = await import(entry.href);
+  await runCli(process.argv.slice(2));
+} catch (e) {
+  if (e?.code !== "CONFIG_INVALID") throw e;
+  const error = { code: e.code, message: e.message, details: e.details };
+  process.stdout.write(
+    `${JSON.stringify({ ok: false, command: process.argv.slice(2, 4).join("."), error }, null, 2)}\n`,
+  );
+  process.exitCode = 1;
+}

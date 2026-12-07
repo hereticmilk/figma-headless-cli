@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Switch on more tools when a task needs them (the core set covers finding, building, binding, auditing). Toolsets:\ninspect: file data, component dev specs and CSS, styles, library components/variables, where an asset is used\nvariables: edit variables/collections/modes; extended collections (create from a library or local collection, reset overrides); import/export tokens (DTCG, CSS, Tailwind)\ncomponents: author component sets, variants, properties, slots; dev resource links\nparity: design↔code parity, code adherence and accessibility audits, DS health reports, library analytics\ncodeconnect: Code Connect: generate mapping files from your real code components, map selected instances to code snippets, audit coverage and drift, preview and publish/unpublish with your repo's CLI\ndocs: component docs, version history, changelogs, comments, annotations\ndebug: plugin console, reload/pairing, code across files\nmotion: animations, shaders, code layers\nassets: draw icons and illustrations as editable vectors (write SVG), import SVG icon sets as components and variant sets, import PNG/JPEG/GIF images as layers or fills, capture web pages, localhost apps or HTML as editable layers bound to your tokens, export PNG/JPG/SVG/PDF, icon SVGs and original images to files\nfigjam: FigJam boards: stickies, shapes, connectors, tables, and diagrams from Mermaid or JSON (flowchart, sequence, state, ER, gantt, architecture)\nslides: Figma Slides\nextraction: extract a design system from app code (figma_ds_*)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "toolsets": {
+        "description": "Toolsets to switch on.",
+        "items": {
+          "enum": [
+            "inspect",
+            "variables",
+            "components",
+            "parity",
+            "codeconnect",
+            "docs",
+            "debug",
+            "motion",
+            "assets",
+            "figjam",
+            "slides",
+            "extraction"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "toolsets"
+    ],
+    "type": "object"
+  },
+  "name": "figma_enable_toolsets"
+}

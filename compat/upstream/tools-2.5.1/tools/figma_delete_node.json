@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Delete a node from the canvas. WARNING: This is a destructive operation (can be undone with Figma's undo).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "nodeId": {
+        "description": "The node ID to delete",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_delete_node"
+}

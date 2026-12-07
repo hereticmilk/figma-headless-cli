@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Search components by name, category or description; returns keys and node IDs to instantiate. Searches the open file, or a published library with libraryFileKey/libraryFileUrl (needs FIGMA_ACCESS_TOKEN).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "category": {
+        "description": "Category filter, e.g. 'Button'.",
+        "type": "string"
+      },
+      "includePrivate": {
+        "description": "Include private (./_ prefixed) and archived or deprecated components (hidden by default).",
+        "type": "boolean"
+      },
+      "libraryFileKey": {
+        "description": "Published library file key (searches it instead of the open file).",
+        "type": "string"
+      },
+      "libraryFileUrl": {
+        "description": "Published library file URL (alternative to libraryFileKey).",
+        "type": "string"
+      },
+      "limit": {
+        "default": 10,
+        "description": "Max results (default 10, max 25).",
+        "type": "number"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Offset for pagination",
+        "type": "number"
+      },
+      "query": {
+        "default": "",
+        "description": "Text to match in names or descriptions.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_search_components"
+}

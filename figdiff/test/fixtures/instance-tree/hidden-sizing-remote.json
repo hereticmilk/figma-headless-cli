@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "description": "Hidden instance layout observations from a pinned cached REST response; no full CSS or revision-equivalence claim.",
+    "fileKey": "FFFFFFFFFFFFFF00000001",
+    "versionId": "1000000000000000104",
+    "localArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+    "localExportedAt": "2026-10-08T10:29:49.684Z",
+    "recordedAt": "2026-10-08T17:37:04.936Z",
+    "localReduction": "Selected physical instance and ancestors; complete referenced definition subtrees and exact GUID/assetRef dependencies, support roots hidden.",
+    "remoteReduction": "One descendant with its authored visibility, resolved sizing and bounds."
+  },
+  "file": "hidden-sizing.fig",
+  "rootId": "4967:622",
+  "compactArchiveSha256": "255e6dae2033ef51e079097d74d4e8d87689a8ab599a3ad07280cdfd10640411",
+  "node": {
+    "id": "I4967:622;4736:681",
+    "type": "INSTANCE",
+    "name": "Description",
+    "visible": false,
+    "layoutAlign": "STRETCH",
+    "layoutGrow": 0,
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG",
+    "absoluteBoundingBox": {
+      "x": 589,
+      "y": 482,
+      "width": 268,
+      "height": 20
+    }
+  }
+}

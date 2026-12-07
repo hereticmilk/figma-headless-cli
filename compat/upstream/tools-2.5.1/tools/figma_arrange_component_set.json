@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Organize a component set with Figma's native purple dashed visualization. Use after creating variants, adding states (hover/disabled/pressed), or when component sets need cleanup.\n\nNon-destructive: rearranges the existing variants in place (grid positions on the existing set's children), so the component set keeps its node ID and all placed instances remain intact. Arranges variants in a labeled grid (columns = last property like State, rows = other properties like Type+Size) and wraps the set in a white container with title, row/column labels. Safe to run on component sets with placed instances, and safe to re-run.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "componentSetId": {
+        "description": "Node ID of the component set to arrange. If not provided, will look for a selected component set.",
+        "type": "string"
+      },
+      "componentSetName": {
+        "description": "Name of the component set to find. Used if componentSetId not provided.",
+        "type": "string"
+      },
+      "options": {
+        "description": "Layout options",
+        "properties": {
+          "cellPadding": {
+            "default": 20,
+            "description": "Padding inside each cell around the variant (default: 20)",
+            "type": "number"
+          },
+          "columnProperty": {
+            "description": "Property to use for columns (default: auto-detect last property, usually 'State')",
+            "type": "string"
+          },
+          "gap": {
+            "default": 24,
+            "description": "Gap between grid cells in pixels (default: 24)",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_arrange_component_set"
+}

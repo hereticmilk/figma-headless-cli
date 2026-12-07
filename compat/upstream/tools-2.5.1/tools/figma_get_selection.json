@@ -1,0 +1,21 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Get the currently selected nodes in Figma. Returns node IDs, names, types, and dimensions. WebSocket-only — requires Desktop Bridge plugin. Use this to understand what the user is pointing at instead of asking them to describe it.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "verbose": {
+        "default": false,
+        "description": "If true, fetches additional details (fills, strokes, styles) for each selected node via figma_execute",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_selection"
+}

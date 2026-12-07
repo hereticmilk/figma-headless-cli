@@ -1,0 +1,19 @@
+{
+  "name": "figma-headless-cli-figdiff",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The Inspect diff engine of figdiff 0.2.0 inside figma-headless-cli. Sources: figma-headless-cli page reads only (no .fig, no REST). See MIGRATION.md.",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "../node_modules/.bin/tsc -p tsconfig.json && ../node_modules/.bin/tsc -p tsconfig.types.json"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@figma/plugin-typings": "1.132.0",
+    "@figma/rest-api-spec": "0.41.0"
+  }
+}

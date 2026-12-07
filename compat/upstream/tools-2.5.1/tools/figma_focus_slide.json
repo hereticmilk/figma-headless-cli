@@ -1,0 +1,24 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Navigate to and focus a specific slide in single-slide view.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "slideId": {
+        "description": "The node ID of the slide to focus",
+        "maxLength": 50,
+        "type": "string"
+      }
+    },
+    "required": [
+      "slideId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_focus_slide"
+}

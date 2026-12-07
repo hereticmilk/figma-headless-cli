@@ -1,0 +1,396 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Animate a node with Figma Motion. Pass exactly one of:\n- preset: a Figma animation style (Position, Scale, Rotation, Size, Opacity, Path, TextStagger), with optional duration, timelineOffset, easing and preset props. List presets and their props with figma_manage_animation_styles action 'list_presets'.\n- customStyleId: a local custom animation style (see figma_manage_animation_styles).\n- keyframeTracks: manual keyframes per property, paint color or effect field. Each track replaces any existing track for that target.\nEasing can be a literal curve or an EASING variable (easing.variableId); a preset's duration can be bound to a TIMING variable (durationVariableId). Main components can't be animated through the Plugin API: use an instance or frame. Motion plays in Figma's preview and video export, not in static screenshots.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "customStyleId": {
+        "description": "Local custom animation style id",
+        "type": "string"
+      },
+      "duration": {
+        "description": "Preset duration in seconds",
+        "minimum": 0,
+        "type": "number"
+      },
+      "durationVariableId": {
+        "description": "Bind the preset's duration to a TIMING variable",
+        "type": "string"
+      },
+      "easing": {
+        "description": "Easing: a literal curve, or an EASING variable to bind",
+        "properties": {
+          "bezier": {
+            "description": "Control points for CUSTOM_CUBIC_BEZIER, as in CSS cubic-bezier(x1, y1, x2, y2)",
+            "properties": {
+              "x1": {
+                "type": "number"
+              },
+              "x2": {
+                "type": "number"
+              },
+              "y1": {
+                "type": "number"
+              },
+              "y2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x1",
+              "y1",
+              "x2",
+              "y2"
+            ],
+            "type": "object"
+          },
+          "bounce": {
+            "description": "Spring bounce (0–1) for CUSTOM_SPRING",
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "type": {
+            "description": "Easing curve. CUSTOM_CUBIC_BEZIER needs `bezier`; CUSTOM_SPRING needs `bounce`.",
+            "enum": [
+              "EASE_IN",
+              "EASE_OUT",
+              "EASE_IN_AND_OUT",
+              "LINEAR",
+              "EASE_IN_BACK",
+              "EASE_OUT_BACK",
+              "EASE_IN_AND_OUT_BACK",
+              "CUSTOM_CUBIC_BEZIER",
+              "GENTLE",
+              "QUICK",
+              "BOUNCY",
+              "SLOW",
+              "CUSTOM_SPRING",
+              "HOLD"
+            ],
+            "type": "string"
+          },
+          "variableId": {
+            "description": "Bind an EASING variable instead of a literal curve (the other fields are then ignored)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "keyframeTracks": {
+        "description": "Manual keyframe tracks",
+        "items": {
+          "properties": {
+            "baseValue": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    },
+                    "g": {
+                      "type": "number"
+                    },
+                    "r": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "r",
+                    "g",
+                    "b"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "description": "Value outside the keyframed range (optional)"
+            },
+            "effect": {
+              "description": "Animate a field of effects[index]",
+              "properties": {
+                "field": {
+                  "enum": [
+                    "OFFSET_X",
+                    "OFFSET_Y",
+                    "RADIUS",
+                    "SPREAD",
+                    "COLOR",
+                    "SECONDARY_COLOR",
+                    "EFFECT_OPACITY",
+                    "REFRACTION_RADIUS",
+                    "REFRACTION_INTENSITY",
+                    "SPECULAR_ANGLE",
+                    "SPECULAR_INTENSITY",
+                    "CHROMATIC_ABERRATION",
+                    "SPLAY",
+                    "START_RADIUS",
+                    "NOISE_SIZE_X",
+                    "NOISE_SIZE_Y",
+                    "DENSITY"
+                  ],
+                  "type": "string"
+                },
+                "index": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "index",
+                "field"
+              ],
+              "type": "object"
+            },
+            "keyframes": {
+              "description": "Keyframes in time order",
+              "items": {
+                "properties": {
+                  "easing": {
+                    "description": "Easing INTO this keyframe",
+                    "properties": {
+                      "bezier": {
+                        "description": "Control points for CUSTOM_CUBIC_BEZIER, as in CSS cubic-bezier(x1, y1, x2, y2)",
+                        "properties": {
+                          "x1": {
+                            "type": "number"
+                          },
+                          "x2": {
+                            "type": "number"
+                          },
+                          "y1": {
+                            "type": "number"
+                          },
+                          "y2": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x1",
+                          "y1",
+                          "x2",
+                          "y2"
+                        ],
+                        "type": "object"
+                      },
+                      "bounce": {
+                        "description": "Spring bounce (0–1) for CUSTOM_SPRING",
+                        "maximum": 1,
+                        "minimum": 0,
+                        "type": "number"
+                      },
+                      "type": {
+                        "description": "Easing curve. CUSTOM_CUBIC_BEZIER needs `bezier`; CUSTOM_SPRING needs `bounce`.",
+                        "enum": [
+                          "EASE_IN",
+                          "EASE_OUT",
+                          "EASE_IN_AND_OUT",
+                          "LINEAR",
+                          "EASE_IN_BACK",
+                          "EASE_OUT_BACK",
+                          "EASE_IN_AND_OUT_BACK",
+                          "CUSTOM_CUBIC_BEZIER",
+                          "GENTLE",
+                          "QUICK",
+                          "BOUNCY",
+                          "SLOW",
+                          "CUSTOM_SPRING",
+                          "HOLD"
+                        ],
+                        "type": "string"
+                      },
+                      "variableId": {
+                        "description": "Bind an EASING variable instead of a literal curve (the other fields are then ignored)",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "time": {
+                    "description": "Position on the timeline in seconds",
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "properties": {
+                          "a": {
+                            "type": "number"
+                          },
+                          "b": {
+                            "type": "number"
+                          },
+                          "g": {
+                            "type": "number"
+                          },
+                          "r": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "r",
+                          "g",
+                          "b"
+                        ],
+                        "type": "object"
+                      }
+                    ],
+                    "description": "A number (most properties), {x,y} for TRANSLATION_XY / SCALE_XY, or {r,g,b,a} (0–1) for colors"
+                  }
+                },
+                "required": [
+                  "time",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "paint": {
+              "description": "Animate the color of fills[index] or strokes[index] (values are {r,g,b,a})",
+              "properties": {
+                "collection": {
+                  "enum": [
+                    "fills",
+                    "strokes"
+                  ],
+                  "type": "string"
+                },
+                "index": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "collection",
+                "index"
+              ],
+              "type": "object"
+            },
+            "property": {
+              "description": "Node property to animate. TRANSLATION_* and ROTATION are additive offsets; SCALE_* are multipliers",
+              "enum": [
+                "OPACITY",
+                "TRANSLATION_X",
+                "TRANSLATION_Y",
+                "TRANSLATION_XY",
+                "ROTATION",
+                "SCALE_X",
+                "SCALE_Y",
+                "SCALE_XY",
+                "WIDTH",
+                "HEIGHT",
+                "CORNER_RADIUS",
+                "RECTANGLE_TOP_LEFT_CORNER_RADIUS",
+                "RECTANGLE_TOP_RIGHT_CORNER_RADIUS",
+                "RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS",
+                "RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS",
+                "STROKE_WEIGHT",
+                "BORDER_TOP_WEIGHT",
+                "BORDER_BOTTOM_WEIGHT",
+                "BORDER_LEFT_WEIGHT",
+                "BORDER_RIGHT_WEIGHT",
+                "STACK_SPACING",
+                "STACK_COUNTER_SPACING",
+                "STACK_PADDING_LEFT",
+                "STACK_PADDING_TOP",
+                "STACK_PADDING_RIGHT",
+                "STACK_PADDING_BOTTOM",
+                "GRID_ROW_GAP",
+                "GRID_COLUMN_GAP",
+                "PATH_TRIM_START",
+                "PATH_TRIM_END"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "keyframes"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "nodeId": {
+        "description": "Node to animate (an instance or frame, not a main component)",
+        "type": "string"
+      },
+      "preset": {
+        "description": "Figma animation style id, e.g. 'Opacity', 'Scale', 'Position'",
+        "type": "string"
+      },
+      "props": {
+        "additionalProperties": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "description": "Preset-specific options (e.g. {type:'fadeIn'}, {direction:'right', distance:120}). Valid keys and defaults per preset: figma_manage_animation_styles action 'list_presets'.",
+        "type": "object"
+      },
+      "timelineOffset": {
+        "description": "Start offset on the timeline in seconds",
+        "minimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_apply_animation"
+}

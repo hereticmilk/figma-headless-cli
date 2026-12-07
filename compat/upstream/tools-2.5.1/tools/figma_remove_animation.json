@@ -1,0 +1,137 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Remove animations from a node: one applied animation style (appliedId, from figma_get_animations), one manual keyframe track, or everything (all: true). Returns what's left.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "all": {
+        "default": false,
+        "description": "Remove every animation style and keyframe track",
+        "type": "boolean"
+      },
+      "appliedId": {
+        "description": "Applied animation style id (figma_get_animations → animationStyles[].appliedId)",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "keyframeTrack": {
+        "description": "Which keyframe track: exactly one of property, paint or effect",
+        "properties": {
+          "effect": {
+            "description": "Animate a field of effects[index]",
+            "properties": {
+              "field": {
+                "enum": [
+                  "OFFSET_X",
+                  "OFFSET_Y",
+                  "RADIUS",
+                  "SPREAD",
+                  "COLOR",
+                  "SECONDARY_COLOR",
+                  "EFFECT_OPACITY",
+                  "REFRACTION_RADIUS",
+                  "REFRACTION_INTENSITY",
+                  "SPECULAR_ANGLE",
+                  "SPECULAR_INTENSITY",
+                  "CHROMATIC_ABERRATION",
+                  "SPLAY",
+                  "START_RADIUS",
+                  "NOISE_SIZE_X",
+                  "NOISE_SIZE_Y",
+                  "DENSITY"
+                ],
+                "type": "string"
+              },
+              "index": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "index",
+              "field"
+            ],
+            "type": "object"
+          },
+          "paint": {
+            "description": "Animate the color of fills[index] or strokes[index] (values are {r,g,b,a})",
+            "properties": {
+              "collection": {
+                "enum": [
+                  "fills",
+                  "strokes"
+                ],
+                "type": "string"
+              },
+              "index": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "collection",
+              "index"
+            ],
+            "type": "object"
+          },
+          "property": {
+            "description": "Node property to animate. TRANSLATION_* and ROTATION are additive offsets; SCALE_* are multipliers",
+            "enum": [
+              "OPACITY",
+              "TRANSLATION_X",
+              "TRANSLATION_Y",
+              "TRANSLATION_XY",
+              "ROTATION",
+              "SCALE_X",
+              "SCALE_Y",
+              "SCALE_XY",
+              "WIDTH",
+              "HEIGHT",
+              "CORNER_RADIUS",
+              "RECTANGLE_TOP_LEFT_CORNER_RADIUS",
+              "RECTANGLE_TOP_RIGHT_CORNER_RADIUS",
+              "RECTANGLE_BOTTOM_LEFT_CORNER_RADIUS",
+              "RECTANGLE_BOTTOM_RIGHT_CORNER_RADIUS",
+              "STROKE_WEIGHT",
+              "BORDER_TOP_WEIGHT",
+              "BORDER_BOTTOM_WEIGHT",
+              "BORDER_LEFT_WEIGHT",
+              "BORDER_RIGHT_WEIGHT",
+              "STACK_SPACING",
+              "STACK_COUNTER_SPACING",
+              "STACK_PADDING_LEFT",
+              "STACK_PADDING_TOP",
+              "STACK_PADDING_RIGHT",
+              "STACK_PADDING_BOTTOM",
+              "GRID_ROW_GAP",
+              "GRID_COLUMN_GAP",
+              "PATH_TRIM_START",
+              "PATH_TRIM_END"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "nodeId": {
+        "description": "Animated node",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_remove_animation"
+}

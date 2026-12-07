@@ -1,0 +1,93 @@
+{
+  "captureStatus": "captured-observations",
+  "provenance": {
+    "method": "plugin-getcssasync",
+    "fileKey": "FFFFFFFFFFFFFF00000001",
+    "capturedAt": "2026-10-08T11:36:22.911Z",
+    "editorVersion": "126.9.11",
+    "pluginApiVersion": "1.0.0",
+    "fileName": "Example Design Kit / Web v: 1.22",
+    "colorProfile": "DISPLAY_P3",
+    "localArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+    "localAdapter": {
+      "method": "local-fig",
+      "snapshotFiles": [
+        "typography-20261008.fig",
+        "design-kit-20261008-filter-button.fig"
+      ],
+      "exportedAt": "2026-10-08T10:29:49.684Z",
+      "trimmed": "Captured text and ancestors retained in the first archive; the second retains the complete Filter Button page. Transitive dependency records retained as support records."
+    },
+    "rest": {
+      "method": "rest-file",
+      "snapshotFile": "typography-20261008-remote.json",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000104",
+      "lastModified": "2026-10-08T10:23:06Z",
+      "trimmed": "Captured text nodes and ancestors retained. Unrelated children and resource maps omitted; thumbnails stripped."
+    }
+  },
+  "captures": [
+    {
+      "id": "5502:1120",
+      "name": "Курсор наведен на Dropzone",
+      "fontName": {
+        "family": "Inter",
+        "style": "Italic",
+        "variationSettings": {
+          "slnt": -10,
+          "wght": 400
+        }
+      },
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "PERCENT",
+        "value": 129.99999523162842
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "css": {
+        "align-self": "stretch",
+        "color": "var(--color-general-foreground-primary)",
+        "text-align": "center",
+        "-webkit-text-stroke-color": "color(display-p3 0 0 0)",
+        "-webkit-text-stroke-width": "1px",
+        "font-family": "Inter",
+        "font-size": "12px",
+        "font-style": "italic",
+        "font-weight": "400",
+        "line-height": "130% /* 15.6px */"
+      }
+    },
+    {
+      "id": "6148:13910",
+      "name": "Text",
+      "fontName": {
+        "family": "Inter",
+        "style": "Medium",
+        "variationSettings": {
+          "slnt": 0,
+          "wght": 500
+        }
+      },
+      "fontWeight": 500,
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "css": {
+        "color": "color(display-p3 0.5922 0.2784 1)",
+        "font-family": "Inter",
+        "font-size": "12px",
+        "font-style": "normal",
+        "font-weight": "500",
+        "line-height": "normal"
+      }
+    }
+  ]
+}

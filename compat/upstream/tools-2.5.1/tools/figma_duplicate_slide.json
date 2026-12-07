@@ -1,0 +1,24 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Duplicate an existing slide. The clone is placed adjacent to the original.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "slideId": {
+        "description": "The node ID of the slide to duplicate",
+        "maxLength": 50,
+        "type": "string"
+      }
+    },
+    "required": [
+      "slideId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_duplicate_slide"
+}

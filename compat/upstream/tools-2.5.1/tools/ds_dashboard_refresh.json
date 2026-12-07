@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "ui": {
+      "resourceUri": "ui://figma-console/design-system-dashboard",
+      "visibility": [
+        "app"
+      ]
+    },
+    "ui/resourceUri": "ui://figma-console/design-system-dashboard"
+  },
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Refresh dashboard data (called from MCP App UI)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL to refresh data for.",
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "ds_dashboard_refresh",
+  "title": "Dashboard Refresh"
+}

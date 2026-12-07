@@ -1,0 +1,43 @@
+{
+  "method": "figma-cli snapshots and live reads: exportAsync JSON_REST_V1 of the scope pages",
+  "capturedAt": "2026-12-04T02:01:17.505Z",
+  "fileKey": "FFFFFFFFFFFFFF00000001",
+  "fileName": "Test file A",
+  "colorProfile": "DISPLAY_P3",
+  "versions": {
+    "v1": "1000000000000000001",
+    "v2": "1000000000000000002"
+  },
+  "snapshots": {
+    "s1": "snap-20000101T000001Z-00000001",
+    "s2": "snap-20000101T000002Z-00000002"
+  },
+  "scope": {
+    "pageIds": [
+      "0:1"
+    ],
+    "nodeIds": [
+      "74:2"
+    ]
+  },
+  "frame": "figdiff gate",
+  "frameId": "74:2",
+  "editPlan": {
+    "v1": {
+      "width": 120,
+      "height": 40,
+      "cornerRadius": 8
+    },
+    "v2": {
+      "width": 160,
+      "height": 40,
+      "cornerRadius": 12
+    },
+    "liveAfter": {
+      "width": 200,
+      "height": 40,
+      "cornerRadius": 16
+    }
+  },
+  "sanitized": "Figma component and file identifiers replaced one-to-one by fixed fakes"
+}

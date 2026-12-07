@@ -1,0 +1,92 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Check generated CODE against the design system — the code-side twin of figma_audit_adherence and the evidence for an independent grader. Flags: re-implementing a component the system already has (error), references to tokens that don't exist (error, when tokensPath/tokens is given), raw <button>/<input>/<select>/<textarea>/<dialog>/<table> where the system has a component, hardcoded colors and spacing/radius/type lengths instead of tokens, Tailwind arbitrary values like bg-[#fff] or p-[13px], and inline styles. Counts system component usage from imports of designSystem.packages. Returns componentCoverage, tokenCoverage, a 0–100 score and pass/fail (minScore, default 90; any error fails), with file:line for every finding. Static and deterministic. Pass files (local paths) or sources ({path, content}).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "designSystem": {
+        "description": "What counts as the design system.",
+        "properties": {
+          "components": {
+            "description": "Component names the system provides, if not discoverable from imports.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "componentsDir": {
+            "description": "Folder of the system's component files (e.g. \"src/components/ui\"); names come from file names (dropdown-menu.tsx → DropdownMenu). Local Mode.",
+            "type": "string"
+          },
+          "packages": {
+            "description": "Import sources that are the design system, e.g. [\"@acme/ui\", \"@/components/ui\"].",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tokens": {
+            "description": "Token names, as an alternative to tokensPath.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tokensPath": {
+            "description": "Token file (CSS custom properties or DTCG/nested JSON) — enables unknown-token checks.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "files": {
+        "description": "Local file paths to check (Local Mode).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxFindings": {
+        "description": "Findings returned. Default 100.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "minScore": {
+        "description": "Pass threshold. Default 90.",
+        "maximum": 100,
+        "minimum": 0,
+        "type": "number"
+      },
+      "sources": {
+        "description": "Inline file contents (works in every mode).",
+        "items": {
+          "properties": {
+            "content": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "designSystem"
+    ],
+    "type": "object"
+  },
+  "name": "figma_audit_code_adherence"
+}

@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "ui": {
+      "resourceUri": "ui://figma-console/token-browser"
+    },
+    "ui/resourceUri": "ui://figma-console/token-browser"
+  },
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Open an interactive browser to explore design tokens (variables) from a Figma file. Shows tokens organized by collection with search, filtering, and mode switching; the user can download them as DTCG, CSS, Tailwind, SCSS, TypeScript or JSON, and share selected tokens with you. Data is displayed in the UI — do not attempt to list or describe the tokens in chat.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL. If not provided, uses the currently active file.",
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_browse_tokens",
+  "title": "Browse Design Tokens"
+}

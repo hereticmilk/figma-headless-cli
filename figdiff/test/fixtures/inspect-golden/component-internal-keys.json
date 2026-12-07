@@ -1,0 +1,47 @@
+{
+  "fixtureVersion": 2,
+  "editorVersion": "126.7.10",
+  "pluginApiVersion": "1.132.0",
+  "captureStatus": "synthetic-reference",
+  "description": "Component properties from explicit normalized metadata only: the Figma-generated internal source key and canonical order stay separate from the rendered display name/value, and a Property=Value node name is never parsed into properties.",
+  "provenance": {
+    "css": {
+      "method": "synthetic-reference",
+      "note": "Hand-authored regression reference for projectSnapshot. Component property display values come from Inspect metadata, not getCSSAsync; capture parity applies to the display values."
+    },
+    "localAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real .fig capture of this node yet."
+    },
+    "remoteAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real REST capture of this node yet."
+    }
+  },
+  "nodes": [
+    {
+      "id": "component",
+      "parentId": null,
+      "type": "INSTANCE",
+      "name": "Size=Large, Icon=true",
+      "componentProperties": { "state": "value", "value": [
+        { "sourceKey": "Icon#5:2", "displayName": "Icon", "type": "boolean", "order": 1, "value": { "state": "value", "value": true }, "valueKey": { "state": "absent" } },
+        { "sourceKey": "Size", "displayName": "Size", "type": "variant", "order": 0, "value": { "state": "value", "value": "Large" }, "valueKey": { "state": "absent" } }
+      ] },
+      "input": {}
+    }
+  ],
+  "expectations": [
+    {
+      "node": "component",
+      "css": [
+        ["Size", "Large"],
+        ["Icon", "true"]
+      ],
+      "internalKeys": [
+        ["Size", "Size", 0],
+        ["Icon#5:2", "Icon", 1]
+      ]
+    }
+  ]
+}

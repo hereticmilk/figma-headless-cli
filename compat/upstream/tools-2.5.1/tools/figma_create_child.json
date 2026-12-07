@@ -1,0 +1,85 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a new child node inside a parent container. Always place inside an existing Section or Frame — never on a bare page. If no suitable parent exists, create a Section first. Clean up any empty or orphaned nodes if the operation fails.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "nodeType": {
+        "description": "Type of node to create",
+        "enum": [
+          "RECTANGLE",
+          "ELLIPSE",
+          "FRAME",
+          "TEXT",
+          "LINE"
+        ],
+        "type": "string"
+      },
+      "parentId": {
+        "description": "The parent node ID",
+        "type": "string"
+      },
+      "properties": {
+        "description": "Properties for the new node",
+        "properties": {
+          "fills": {
+            "description": "Fill colors (hex strings)",
+            "items": {
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "type": {
+                  "const": "SOLID",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "color"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "height": {
+            "description": "Height (default: 100)",
+            "type": "number"
+          },
+          "name": {
+            "description": "Name for the new node",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text content (for TEXT nodes only)",
+            "type": "string"
+          },
+          "width": {
+            "description": "Width (default: 100)",
+            "type": "number"
+          },
+          "x": {
+            "description": "X position within parent",
+            "type": "number"
+          },
+          "y": {
+            "description": "Y position within parent",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "parentId",
+      "nodeType"
+    ],
+    "type": "object"
+  },
+  "name": "figma_create_child"
+}

@@ -1,0 +1,60 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Batch create multiple sticky notes on a FigJam board (max 200). Use this to populate boards from structured data (meeting notes, brainstorm ideas, etc.).\n\n**Colors:** YELLOW, BLUE, GREEN, PINK, ORANGE, PURPLE, RED, LIGHT_GRAY, GRAY",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "stickies": {
+        "description": "Array of sticky note specifications (max 200)",
+        "items": {
+          "properties": {
+            "color": {
+              "description": "Sticky color",
+              "enum": [
+                "YELLOW",
+                "BLUE",
+                "GREEN",
+                "PINK",
+                "ORANGE",
+                "PURPLE",
+                "RED",
+                "LIGHT_GRAY",
+                "GRAY"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "description": "Text content",
+              "maxLength": 5000,
+              "type": "string"
+            },
+            "x": {
+              "description": "X position",
+              "type": "number"
+            },
+            "y": {
+              "description": "Y position",
+              "type": "number"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "type": "array"
+      }
+    },
+    "required": [
+      "stickies"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_create_stickies"
+}

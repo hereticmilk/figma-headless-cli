@@ -1,0 +1,49 @@
+{
+  "captureStatus": "captured-observations",
+  "provenance": {
+    "method": "plugin-getcssasync",
+    "fileKey": "FFFFFFFFFFFFFF00000001",
+    "fileName": "Example Design Kit / Web v: 1.22",
+    "capturedAt": "2026-10-08T11:50:14.211Z",
+    "editorVersion": "126.9.11",
+    "pluginApiVersion": "1.0.0",
+    "localArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+    "localAdapter": {
+      "method": "local-fig",
+      "snapshotFiles": [
+        "design-kit-20261008-filter-button.fig"
+      ],
+      "exportedAt": "2026-10-08T10:29:49.684Z",
+      "trimmed": "Complete Filter Button page, with transitive dependency support records."
+    },
+    "rest": {
+      "method": "rest-file",
+      "snapshotFile": "structure-20261008-remote.json",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000104",
+      "lastModified": "2026-10-08T10:23:06Z",
+      "trimmed": "Captured nodes and ancestors retained. Unrelated children and resource maps omitted; thumbnails stripped."
+    }
+  },
+  "captures": [
+    {
+      "id": "6148:6867",
+      "name": "Filter Button",
+      "type": "SECTION",
+      "parentId": "6148:6866",
+      "clipsContent": null,
+      "css": {}
+    },
+    {
+      "id": "6148:13947",
+      "name": "Labels",
+      "type": "GROUP",
+      "parentId": "6148:13468",
+      "clipsContent": null,
+      "css": {
+        "width": "634px",
+        "height": "409px"
+      }
+    }
+  ]
+}

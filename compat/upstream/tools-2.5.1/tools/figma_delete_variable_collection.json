@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Delete a Figma variable collection and ALL its variables. WARNING: This is a destructive operation that deletes all variables in the collection and cannot be undone (except with Figma's undo). Requires the Desktop Bridge plugin to be running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "The collection ID to delete (e.g., 'VariableCollectionId:123:456'). Get this from figma_get_variables.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collectionId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_delete_variable_collection"
+}

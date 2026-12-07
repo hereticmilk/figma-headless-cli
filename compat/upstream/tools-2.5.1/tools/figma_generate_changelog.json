@@ -1,0 +1,50 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Generate a human-readable markdown changelog between two versions. Wraps figma_diff_versions and enriches the output with author labels and timestamps via figma_get_file_versions lookback (one extra cheap API call). Returns BOTH a `markdown` string (paste into release notes / PRs / Storybook MDX) and the structured diff data. Same component_ids and mode semantics as figma_diff_versions. Use 'current' for to_version to changelog against HEAD.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "component_ids": {
+        "description": "Optional. Node IDs to include in the per-component changelog section. If omitted, falls back to the current Figma selection.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "from_version": {
+        "description": "The earlier version_id. Get from figma_get_file_versions.",
+        "type": "string"
+      },
+      "mode": {
+        "default": "standard",
+        "description": "Output verbosity. summary=one-liner, standard=sectioned with counts (default), detailed=full per-property/per-binding bullets.",
+        "enum": [
+          "summary",
+          "standard",
+          "detailed"
+        ],
+        "type": "string"
+      },
+      "to_version": {
+        "description": "The later version_id. Use 'current' for HEAD.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "from_version",
+      "to_version"
+    ],
+    "type": "object"
+  },
+  "name": "figma_generate_changelog"
+}

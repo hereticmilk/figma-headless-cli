@@ -1,0 +1,55 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set a text node's content and optionally its font size, family/style ('Semi Bold'; no-space forms are auto-corrected), wrap style (BALANCE, PRETTY) and variable-font axes. Leave out text to change only styling. For text inside an instance use figma_set_instance_properties.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fontFamily": {
+        "description": "Font family, e.g. 'Inter'.",
+        "type": "string"
+      },
+      "fontSize": {
+        "description": "Optional font size to set",
+        "type": "number"
+      },
+      "fontStyle": {
+        "description": "Font style, e.g. 'Semi Bold'.",
+        "type": "string"
+      },
+      "fontVariations": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "Variable-font axes, e.g. {wght: 550}.",
+        "type": "object"
+      },
+      "nodeId": {
+        "description": "The text node ID",
+        "type": "string"
+      },
+      "text": {
+        "description": "New text (omit to change only styling).",
+        "type": "string"
+      },
+      "textWrapStyle": {
+        "description": "AUTO, BALANCE (even lines) or PRETTY (no lone last word).",
+        "enum": [
+          "AUTO",
+          "BALANCE",
+          "PRETTY"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_text"
+}

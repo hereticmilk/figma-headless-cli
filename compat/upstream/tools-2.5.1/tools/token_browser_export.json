@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "ui": {
+      "resourceUri": "ui://figma-console/token-browser",
+      "visibility": [
+        "app"
+      ]
+    },
+    "ui/resourceUri": "ui://figma-console/token-browser"
+  },
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Format the browsed tokens for download (called from MCP App UI)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "format": {
+        "description": "Output format.",
+        "enum": [
+          "dtcg",
+          "css-vars",
+          "tailwind-v4",
+          "scss",
+          "ts-module",
+          "json-flat"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "format"
+    ],
+    "type": "object"
+  },
+  "name": "token_browser_export",
+  "title": "Token Browser Export"
+}

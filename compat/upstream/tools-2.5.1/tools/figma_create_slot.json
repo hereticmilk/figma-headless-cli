@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a SlotNode inside a component using createSlot(). Automatically creates a linked SLOT component property named after the slot (renaming the slot renames the property). Slots are freeform drop zones for instance content — more flexible than INSTANCE_SWAP. Works on standalone COMPONENTs and variant COMPONENTs inside a COMPONENT_SET (call once per variant). GRID layout is not allowed on slots. Requires Desktop Bridge.\n\n**MULTI-FILE (Local Mode only):** Pass fileKey to run this against a specific connected file without switching the active file/target lock (see figma_list_open_files). Does not change the active file or target lock. Cloud Mode pairs with a single plugin instance and rejects fileKey.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "height": {
+        "description": "Initial slot height in pixels",
+        "type": "number"
+      },
+      "layoutMode": {
+        "description": "Auto-layout mode for the slot (GRID is not supported)",
+        "enum": [
+          "NONE",
+          "HORIZONTAL",
+          "VERTICAL"
+        ],
+        "type": "string"
+      },
+      "name": {
+        "description": "Slot layer name (e.g. 'Content', 'Footer')",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "The COMPONENT node ID to add a slot to",
+        "type": "string"
+      },
+      "width": {
+        "description": "Initial slot width in pixels",
+        "type": "number"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_create_slot"
+}

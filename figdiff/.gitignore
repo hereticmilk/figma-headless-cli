@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+coverage/
+
+_examples/*.fig
+
+# A diff carries the same material the .fig does (README, "Privacy"), so tool
+# output stays out of the repository for the same reason the fixtures do.
+diff.json
+*.diff.json
+
+.DS_Store
+*.log

@@ -1,0 +1,57 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Get all styles (color, text, effects, grids) from a Figma file with optional code exports. Use when user asks for: text styles, color palette, design system styles, typography, or style documentation. Returns organized style definitions with resolved values. NOT for design tokens/variables (use figma_get_variables). Set enrich=true for CSS/Tailwind/Sass code examples. Supports verbosity control to manage payload size. TIP: For full design system extraction (tokens + components + styles combined), prefer figma_get_design_system_kit instead — it returns everything in one optimized call.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "enrich": {
+        "description": "Set to true when user asks for: CSS/Sass/Tailwind code, export formats, usage information, code examples, or design system exports. Adds resolved values, usage analysis, and export format examples. Default: false for backward compatibility",
+        "type": "boolean"
+      },
+      "export_formats": {
+        "description": "Which code formats to generate examples for. Use when user mentions specific formats like 'CSS', 'Tailwind', 'SCSS', 'TypeScript', etc. Automatically enables enrichment. Default: all formats",
+        "items": {
+          "enum": [
+            "css",
+            "sass",
+            "tailwind",
+            "typescript",
+            "json"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "fileUrl": {
+        "description": "Figma file URL (e.g., https://figma.com/design/abc123). Auto-detected from WebSocket Desktop Bridge connection. Only required if not connected.",
+        "format": "uri",
+        "type": "string"
+      },
+      "include_exports": {
+        "description": "Include export format examples (requires enrich=true)",
+        "type": "boolean"
+      },
+      "include_usage": {
+        "description": "Include component usage information (requires enrich=true)",
+        "type": "boolean"
+      },
+      "verbosity": {
+        "default": "standard",
+        "description": "Controls payload size: 'summary' (names/types only, ~85% smaller), 'standard' (essential properties, ~40% smaller), 'full' (everything). Default: standard",
+        "enum": [
+          "summary",
+          "standard",
+          "full"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_styles"
+}

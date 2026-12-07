@@ -1,0 +1,340 @@
+{
+  "captureSchemaVersion": 2,
+  "captureStatus": "captured",
+  "pluginApiVersion": "1.0.0",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-11-10T14:14:03.126Z",
+      "documentColorProfile": "DISPLAY_P3"
+    },
+    "editorVersion": "126.10.13",
+    "editorVersionProvenance": {
+      "method": "installed-app-Info.plist",
+      "field": "CFBundleShortVersionString"
+    },
+    "bridge": {
+      "method": "figma-console-mcp/figma_execute",
+      "verifiedFileKey": "FFFFFFFFFFFFFF00000001"
+    },
+    "scope": "Read-only live survey of clipping layers. The first two entries keep their complete CSS; the others were found by a bounded breadth-first walk of every page for layers with clipsContent true and a visible child whose bounds exceed the layer, and keep the names of all CSS declarations Inspect returned. None states overflow. The live revision is newer than every committed export and REST snapshot, so the file proves the clipping rule only and is not replayed through an adapter."
+  },
+  "captures": [
+    {
+      "capturedNodeId": "5502:1073",
+      "name": "Content",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": false,
+      "css": [
+        [
+          "display",
+          "flex"
+        ],
+        [
+          "padding",
+          "10px 12px"
+        ],
+        [
+          "align-items",
+          "flex-start"
+        ],
+        [
+          "align-self",
+          "stretch"
+        ]
+      ]
+    },
+    {
+      "capturedNodeId": "5502:262",
+      "name": ".Row",
+      "type": "COMPONENT",
+      "clipsContent": true,
+      "childOverflows": false,
+      "css": [
+        [
+          "display",
+          "flex"
+        ],
+        [
+          "align-items",
+          "flex-start"
+        ],
+        [
+          "align-self",
+          "stretch"
+        ],
+        [
+          "background",
+          "color(display-p3 1 1 1 / 0.00)"
+        ]
+      ]
+    },
+    {
+      "capturedNodeId": "5733:839",
+      "name": "Tail Up Area",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "width",
+        "height",
+        "padding-left",
+        "align-items",
+        "gap",
+        "position",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "capturedNodeId": "5733:876",
+      "name": "Tail End Area",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "width",
+        "height",
+        "padding-top",
+        "flex-direction",
+        "align-items",
+        "gap",
+        "position",
+        "right",
+        "bottom"
+      ]
+    },
+    {
+      "capturedNodeId": "5733:842",
+      "name": "Tail Up Area",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "width",
+        "height",
+        "padding-left",
+        "align-items",
+        "gap",
+        "position",
+        "bottom"
+      ]
+    },
+    {
+      "capturedNodeId": "5733:845",
+      "name": "Tail Start Area",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "width",
+        "height",
+        "padding-top",
+        "flex-direction",
+        "align-items",
+        "gap",
+        "position",
+        "left",
+        "bottom"
+      ]
+    },
+    {
+      "capturedNodeId": "6148:7384",
+      "name": "Size=MD, Collapsed=False, State=Scroll, Disabled=False",
+      "type": "COMPONENT",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "width",
+        "height",
+        "padding",
+        "align-items",
+        "gap",
+        "border-radius",
+        "border"
+      ]
+    },
+    {
+      "capturedNodeId": "I12071:9005;3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I12071:9004;3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I12071:9006;3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I12615:35964;3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I12071:9003;3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I3885:35240;3910:189214;8289:84341",
+      "name": "Indicator.Badge",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "height",
+        "min-width",
+        "min-height",
+        "padding",
+        "justify-content",
+        "align-items",
+        "position",
+        "right",
+        "top",
+        "border-radius",
+        "border",
+        "background"
+      ]
+    },
+    {
+      "capturedNodeId": "I12073:10703;8992:16612",
+      "name": "List",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "padding",
+        "align-items",
+        "gap",
+        "align-self"
+      ]
+    },
+    {
+      "capturedNodeId": "I12073:11371;8992:16612",
+      "name": "List",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "padding",
+        "align-items",
+        "gap",
+        "align-self"
+      ]
+    },
+    {
+      "capturedNodeId": "I12073:11705;8992:16612",
+      "name": "List",
+      "type": "FRAME",
+      "clipsContent": true,
+      "childOverflows": true,
+      "cssProperties": [
+        "display",
+        "padding",
+        "align-items",
+        "gap",
+        "align-self"
+      ]
+    }
+  ]
+}

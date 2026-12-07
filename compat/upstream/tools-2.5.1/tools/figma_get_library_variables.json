@@ -1,0 +1,34 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "List all variables from team libraries the current file has subscribed.\n\n**USE THIS** when you want to see what design tokens (colors, spacing, typography sizes, booleans, strings) are available from shared libraries — without needing the library file's URL or REST API Enterprise plan.\n\n**HOW IT WORKS**: Calls figma.teamLibrary.getAvailableLibraryVariableCollectionsAsync() + getVariablesInLibraryCollectionAsync() via the Desktop Bridge. Only libraries the user has explicitly enabled in the current file appear (Figma security model).\n\n**WORKFLOW**:\n1. Call this tool to inventory available library variables\n2. Find the variable you want (use libraryName + collectionName + variable name to identify)\n3. Pass its key to figma_import_library_variable to bring it into the current file\n4. Once imported, the variable's id can be used with figma_set_fills / figma_update_variable / any standard variable-binding tool\n\n**Filters**: libraryName/collectionName accept partial case-insensitive matches.\n\n**REQUIRES** the Desktop Bridge plugin to be running in Figma Desktop.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionName": {
+        "description": "Optional: filter by collection name within a library (case-insensitive substring match). E.g., 'Colors' or 'Spacing'.",
+        "type": "string"
+      },
+      "libraryName": {
+        "description": "Optional: filter by library name (case-insensitive substring match). E.g., 'Northright' or 'Altitude'.",
+        "type": "string"
+      },
+      "resolvedType": {
+        "description": "Optional: filter by variable type. Useful when you only need color tokens or only spacing values.",
+        "enum": [
+          "COLOR",
+          "FLOAT",
+          "STRING",
+          "BOOLEAN"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_library_variables"
+}

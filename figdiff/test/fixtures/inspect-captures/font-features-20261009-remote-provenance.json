@@ -1,0 +1,22 @@
+{
+  "description": "Exact current pinned REST observations corresponding to four Plugin captures, with incomplete ligature flags preserved. Local replay uses the earlier explicitly dated archive and does not imply revision equivalence.",
+  "file": "font-features-20261009-remote.json",
+  "archiveSha256": "2b75ff0533294f69b579e0a16fd2f771e30a61fad4cb887f126a32d29747708c", "originalArchiveSha256": "ce4584476949e904d887aecd5772178ccf09c7645f706504785aa3f76fcb60aa", "sanitized": "Figma component and file identifiers replaced one-to-one by fixed fakes in the figma-cli port (MIGRATION.md); the digest of the original file is in the field original...",
+  "sourceResponseSha256": "c2f648910e8aaa249cc418a8f2c6460de5068c4d8295d47e710a5d0cc48f5d4c",
+  "canonicalSourceResponseSha256": "ee18ad4e287213ae1de174e523234b62b3247106009195949940a993112c4eb4",
+  "fileKey": "FFFFFFFFFFFFFF00000001",
+  "versionId": "1000000000000000105",
+  "lastModified": "2026-10-09T13:03:44Z",
+  "capturedAt": "2026-10-09T13:07:41.692Z",
+  "request": "GET /v1/files/FFFFFFFFFFFFFF00000001?branch_data=true&version=1000000000000000105",
+  "pluginCaptureFile": "design-kit-20261009-font-features.json",
+  "pluginCapturedAt": "2026-10-09T13:04:04.855Z",
+  "editorVersion": "126.9.11",
+  "nodeIds": [
+    "I11948:17535;5626:4374;1932:1443",
+    "I11948:17536;5626:4381;1932:1443",
+    "I11948:17537;5626:4378;1932:1443",
+    "I11948:17538;5626:4384;1932:1443"
+  ],
+  "reduction": "Selected four original text records and ancestors; unrelated children removed, referenced component/style metadata retained, thumbnail URL omitted. Original style values and CSS observations unchanged."
+}

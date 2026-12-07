@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a code block on a FigJam board. Use for sharing code snippets, config examples, or technical documentation in collaborative boards.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "code": {
+        "description": "The code content",
+        "maxLength": 50000,
+        "type": "string"
+      },
+      "language": {
+        "description": "Programming language (e.g., 'JAVASCRIPT', 'PYTHON', 'TYPESCRIPT', 'JSON', 'HTML', 'CSS')",
+        "type": "string"
+      },
+      "x": {
+        "description": "X position on canvas",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position on canvas",
+        "type": "number"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_create_code_block"
+}

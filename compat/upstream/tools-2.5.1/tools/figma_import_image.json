@@ -1,0 +1,206 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Import raster images (PNG, JPEG, GIF) into Figma: as new layers with an image fill, or as the fill of existing layers (nodeIds). Pass base64 data (a data: URL is fine) or, in Local Mode, file paths or a whole folder. New layers are rectangles (nodeType \"frame\" for frames) at the image's pixel size (an @2x/@3x file name, or density, places it at 1x), or fitted to width/height; several images are laid out in a grid frame. scaleMode (FILL, FIT, CROP, TILE) sets how the image sits in its layer, as in Figma's fill panel. Up to 8 MB and 4096 px per side per image; WebP, HEIC and SVG aren't accepted (use figma_import_svg for SVG). Images Figma can't read are reported and the rest still import. dryRun checks everything without changing Figma. Check the result with figma_capture_screenshot.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "density": {
+        "description": "Image pixels per layer unit: 2 places a 2x image at half its pixel size. Default: from an @2x/@3x name suffix, else 1.",
+        "maximum": 8,
+        "minimum": 0.25,
+        "type": "number"
+      },
+      "directory": {
+        "description": "Local Mode only: absolute path of a folder; imports its .png, .jpg, .jpeg and .gif files.",
+        "maxLength": 4096,
+        "type": "string"
+      },
+      "dryRun": {
+        "description": "Check formats, sizes and targets and report what would happen, without changing Figma. Default false.",
+        "type": "boolean"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file. Rejected in Cloud Mode.",
+        "maxLength": 100,
+        "type": "string"
+      },
+      "fit": {
+        "description": "With width and height: contain (default) keeps the aspect ratio inside width×height; exact makes the layer exactly width×height and scaleMode decides how the image sits.",
+        "enum": [
+          "contain",
+          "exact"
+        ],
+        "type": "string"
+      },
+      "focus": {
+        "description": "Select new layers and scroll to them when they're on the current page. Default true.",
+        "type": "boolean"
+      },
+      "height": {
+        "description": "Height of new layers; with only height, the width follows the image's aspect ratio.",
+        "maximum": 16384,
+        "minimum": 1,
+        "type": "number"
+      },
+      "images": {
+        "description": "Images, each as base64 data or (Local Mode) a file path. 32 MB of base64 in total per call.",
+        "items": {
+          "properties": {
+            "data": {
+              "description": "Base64 PNG, JPEG or GIF bytes; a data:image/...;base64, URL is fine. Up to 8 MB per image.",
+              "maxLength": 12000000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "name": {
+              "description": "Layer name. Default: the file name without extension, else 'Image'.",
+              "maxLength": 200,
+              "type": "string"
+            },
+            "nodeIds": {
+              "description": "Put this image into the fills of these existing layers instead of creating a new layer.",
+              "items": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 100,
+              "minItems": 1,
+              "type": "array"
+            },
+            "path": {
+              "description": "Local Mode only: absolute path of a .png, .jpg, .jpeg or .gif file.",
+              "maxLength": 4096,
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "maxItems": 100,
+        "type": "array"
+      },
+      "layout": {
+        "properties": {
+          "columns": {
+            "description": "Default: a near-square grid, at most 12 columns.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "container": {
+            "description": "auto (default): a wrapping frame for several new layers (a section in FigJam), none for one image or an auto-layout parent.",
+            "enum": [
+              "auto",
+              "section",
+              "frame",
+              "none"
+            ],
+            "type": "string"
+          },
+          "containerName": {
+            "description": "Default 'Images'. An existing section/frame with this name in the parent is reused.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "gap": {
+            "description": "Default 24.",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "padding": {
+            "description": "Default 40.",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "limit": {
+        "description": "Files of directory per call. Default 50.",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "nodeIds": {
+        "description": "With exactly one image: put it into the fills of these existing layers (same as images[0].nodeIds).",
+        "items": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array"
+      },
+      "nodeType": {
+        "description": "New layers are rectangles (default, as when you drop an image into Figma) or frames.",
+        "enum": [
+          "rectangle",
+          "frame"
+        ],
+        "type": "string"
+      },
+      "offset": {
+        "description": "Paging through a big folder: start at this file index (remaining.nextOffset from the previous call). Default 0.",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "parentId": {
+        "description": "Frame, section, group, page or slide for new layers. Default: current page (Slides: the focused slide).",
+        "maxLength": 500,
+        "type": "string"
+      },
+      "recursive": {
+        "description": "Include subfolders of directory (up to 6 levels). Default false.",
+        "type": "boolean"
+      },
+      "resumeRunId": {
+        "description": "After an interrupted import: the incomplete.runId it returned. Images that run already placed are reported, not placed twice.",
+        "pattern": "^[0-9a-f]{12}$",
+        "type": "string"
+      },
+      "scaleMode": {
+        "description": "How the image sits in its layer, as in Figma's fill panel. Default FILL.",
+        "enum": [
+          "FILL",
+          "FIT",
+          "CROP",
+          "TILE"
+        ],
+        "type": "string"
+      },
+      "verbose": {
+        "description": "Return full details for every image, not only problems and fills. Default false.",
+        "type": "boolean"
+      },
+      "width": {
+        "description": "Width of new layers; with only width, the height follows the image's aspect ratio.",
+        "maximum": 16384,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X of the new layer (one image) or of the new container, relative to the parent. Default: clear space.",
+        "maximum": 1000000,
+        "minimum": -1000000,
+        "type": "number"
+      },
+      "y": {
+        "maximum": 1000000,
+        "minimum": -1000000,
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_import_image"
+}

@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Publish your repo's Code Connect files to Figma using the repo's own @figma/code-connect CLI (never downloaded). Run with dryRun: true first (the default): the CLI parses exactly what would be published (no token), the docs are linted against the live components, and you get a planId. To publish, call again with the same arguments as the dry run plus dryRun: false and that planId; the person is asked to confirm. It parses the files again right before publishing and refuses if they, the arguments or the CLI changed since the dry run, or if the docs can't be linted against Figma at that moment (unless ignoreLintErrors: true). This runs code from your repo; the first run asks the person to trust that CLI. The real publish uses FIGMA_ACCESS_TOKEN from the server's environment (a personal access token with Code Connect: Write and File content: Read); the token is never put on a command line or returned. Publishing replaces the published snippets for those components and labels for everyone using the library in Dev Mode; force: true also replaces mappings made in Figma's UI. On a Professional plan, the first publish sets the plan's active library and framework (label); changing it later needs a plan admin. Call this tool directly (figma_call won't run it). Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "allowUnreadableFiles": {
+        "description": "Publish even if some files can't be parsed. Default false (the CLI gets --exit-on-unreadable-files).",
+        "type": "boolean"
+      },
+      "batchSize": {
+        "description": "Upload in batches of this many components (CLI --batch-size).",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "configPath": {
+        "description": "figma.config.json to use (repo-relative). Default: <project>/figma.config.json.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "dryRun": {
+        "description": "Default true: parse, lint and return a planId without publishing.",
+        "type": "boolean"
+      },
+      "fileKey": {
+        "description": "Lint only docs pointing at this Figma file.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "files": {
+        "description": "Repo-relative Code Connect files of the project (at most 200). Default: every file the project's include matches.",
+        "items": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      },
+      "force": {
+        "description": "Also replace mappings made in Figma's UI (CLI --force). Default false.",
+        "type": "boolean"
+      },
+      "ignoreLintErrors": {
+        "description": "Publish despite lint errors in the docs. Default false.",
+        "type": "boolean"
+      },
+      "label": {
+        "description": "Label to publish under (CLI --label). Default: the config's label.",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "lint": {
+        "description": "Lint the docs against the live components (needs the Desktop Bridge or a token). Default true.",
+        "type": "boolean"
+      },
+      "planId": {
+        "description": "The planId a dry run returned (required with dryRun: false).",
+        "pattern": "^ccp_[0-9a-f]{20}$",
+        "type": "string"
+      },
+      "project": {
+        "description": "Code Connect project folder inside repoRoot, where figma.config.json lives (the folder you'd run `figma connect` in). Default: repoRoot.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_publish_code_connect"
+}

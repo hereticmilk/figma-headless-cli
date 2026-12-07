@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Post a comment on a Figma file, optionally pinned to a specific design node. Use after figma_check_design_parity to notify designers of drift when code is the canonical source. Supports replies to existing comment threads. Limitation: @mentions are a Figma UI-only feature — including '@name' in the message renders as plain text, not a clickable mention tag, and does not trigger Figma notifications.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "message": {
+        "description": "The comment message text. Supports basic formatting.",
+        "type": "string"
+      },
+      "node_id": {
+        "description": "Node ID to pin the comment to (e.g., '695:313'). Comment appears on that element in Figma.",
+        "type": "string"
+      },
+      "reply_to_comment_id": {
+        "description": "ID of an existing comment to reply to. Creates a threaded reply instead of a new top-level comment.",
+        "type": "string"
+      },
+      "x": {
+        "description": "X coordinate for comment placement (absolute canvas position). Used with node_id.",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y coordinate for comment placement (absolute canvas position). Used with node_id.",
+        "type": "number"
+      }
+    },
+    "required": [
+      "message"
+    ],
+    "type": "object"
+  },
+  "name": "figma_post_comment"
+}

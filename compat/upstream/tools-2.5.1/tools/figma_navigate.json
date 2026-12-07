@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Switch the active file among files where the Desktop Bridge is running (it doesn't open files; see figma_list_open_files). lock: true pins this file so reconnects or the user's clicks in other files can't move the target — use it when working in one file while the user works in another. Switching files or lock: false releases the pin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "lock": {
+        "description": "Pin this file as the target (default false).",
+        "type": "boolean"
+      },
+      "url": {
+        "description": "Figma file URL.",
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ],
+    "type": "object"
+  },
+  "name": "figma_navigate"
+}

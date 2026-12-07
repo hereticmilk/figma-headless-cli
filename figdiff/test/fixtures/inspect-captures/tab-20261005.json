@@ -1,0 +1,56 @@
+{
+  "captureStatus": "captured",
+  "pluginApiVersion": "1.0.0",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": null,
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-10-05T18:50:49.025Z"
+    },
+    "rest": {
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000102",
+      "lastModified": "2026-10-05T18:43:29Z",
+      "snapshotFile": "tab-20261005-remote.json"
+    },
+    "bridgeVerification": {
+      "method": "figma-console-mcp/figma_execute",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedNodeId": "12336:83669",
+      "verifiedAt": "2026-10-05T19:05:23.672Z",
+      "pluginVersion": "1.14.0",
+      "serverVersion": "1.40.9",
+      "cssAndVariablesMatchedCapture": true
+    },
+    "localAdapter": null,
+    "editorVersion": null
+  },
+  "captures": [
+    {
+      "capturedNodeId": "12336:83669",
+      "name": "Tab",
+      "type": "INSTANCE",
+      "css": [
+        ["display", "flex"],
+        ["height", "var(--tabs-item-height-pills-md, 32px)"],
+        ["padding", "0 var(--tabs-item-padding-inline-pills, 16px)"],
+        ["justify-content", "center"],
+        ["align-items", "center"],
+        ["gap", "var(--tabs-item-gap, 8px)"],
+        ["flex", "1 0 0"],
+        ["border-radius", "var(--tabs-item-stroke-radius-pills, 1000px)"],
+        ["background", "var(--tabs-item-bg-color-pills-active, color(display-p3 0.3804 0.4471 0.6))"]
+      ],
+      "variables": [
+        {"id": "VariableID:11771:887", "name": "tabs-item-bg-color-pills-active", "webSyntax": null},
+        {"id": "VariableID:11785:28121", "name": "tabs-item-padding-inline-pills", "webSyntax": null},
+        {"id": "VariableID:11785:28122", "name": "tabs-item-gap", "webSyntax": null},
+        {"id": "VariableID:11785:28123", "name": "tabs-item-stroke-radius-pills", "webSyntax": null},
+        {"id": "VariableID:12336:82735", "name": "tabs-item-height-pills-md", "webSyntax": null},
+        {"id": "VariableID:0000000000000000000000000000000000001013/3124:7791", "name": "border/element/width/md", "webSyntax": "var(--border-element-width-md)"}
+      ]
+    }
+  ]
+}

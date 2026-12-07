@@ -1,0 +1,21 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Get a compact overview of the design system. Returns categories, component counts, and token collection names WITHOUT full details. Use this first to understand what's available, then use figma_search_components to find specific components. This tool is optimized for minimal token usage.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "forceRefresh": {
+        "default": false,
+        "description": "Force refresh the cached data (use sparingly - extraction can take minutes for large files)",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_design_system_summary"
+}

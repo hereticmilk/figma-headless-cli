@@ -1,0 +1,121 @@
+file	test name	action	assertions removed	reason
+inspect-acceptance.test.mjs	acceptance: the v2 source matrix preserves occurrence order at the CLI boundary	removed	5	CLI test; needs src/cli.ts main (rule 4)
+inspect-acceptance.test.mjs	acceptance: branch lineage, contextual projection, and pure rendering agree	kept	0	body unchanged (rule 4); only unused imports and helper stream() removed
+inspect-acceptance.test.mjs	acceptance: terminal selection, hostile output, and exit status remain isolated	removed	5	CLI test; needs src/cli.ts main (rule 4)
+inspect-acceptance.test.mjs	acceptance: the real local/REST pair passes the exact node-graph threshold and full ID matching	removed	20	local/REST pair test; needs parseFigFile and normalizeLocalDocument (rule 4)
+inspect-acceptance.test.mjs	acceptance: the measured cross-format gap of the real pair is exactly the committed record	removed	11	local/REST pair test; needs local.fig and scripts/local-rest-pair-inventory.mjs (rule 4)
+inspect-aspect-ratio.test.mjs	original captured target ratios produce exact aspect-ratio declarations in both available adapters	changed	2	client.getFile -> restDocument; removed parseFigFile exported_at assert and localRatios assert; loops now over remote snapshot only; remoteRatios 4 and loader asserts kept
+inspect-aspect-ratio.test.mjs	adapters preserve explicit ratios and never infer a lock from current dimensions or legacy flags	changed	2	loop [local, remote] -> [remote]; removed local proportionsConstrained assert and classifyLocalRawField assert
+inspect-aspect-ratio.test.mjs	malformed explicit aspect ratios are refused instead of producing invalid CSS	changed	0	loop [local, remote] -> [remote]; local iterations removed (helper local() uses normalizeLocalDocument)
+inspect-aspect-ratio.test.mjs	ratio locking and changes remain visible while equivalent target proportions compare equally	changed	0	loop [local, remote] -> [remote]; local iterations removed
+inspect-aspect-ratio.test.mjs	projection retains unavailable ratio state and rejects invalid programmatic ratios	kept	0	no removed module
+inspect-clipping.test.mjs	live clipping layers never state overflow, with or without overflowing children	kept	0	no removed module
+inspect-clipping.test.mjs	a real clipping frame keeps its clip flag structural in both adapters and reports a toggle	changed	0	client.getFile(remoteAdapter) -> restDocument(JSON.parse(body), { fileKey, versionId } of remoteAdapter); loop [local, remote] -> [remote]
+inspect-color-profile.test.mjs	captured P3 color is reproduced from archive metadata or an explicit remote profile	changed	3	response() helper -> restDocument; removed local colorProfile assert, local color assert, legacy local colorProfile assert; all remote asserts kept
+inspect-color-profile.test.mjs	changing the document profile changes CSS even when channel values stay identical	removed	2	whole test is local (normalizeLocalDocument of parsed .fig); nothing left (rule 3)
+inspect-color-profile.test.mjs	unknown profiles preserve observed channel changes and token retargets without inventing CSS	changed	0	only via response() helper (createFigmaClient -> restDocument)
+inspect-color-profile.test.mjs	P3 alpha and channel formatting follows captured precision without converting to sRGB	kept	0	no removed module
+inspect-color-profile.test.mjs	profile changes remain observable for unsupported colored fills, borders, shadows and text runs	changed	0	only via response() helper; synthetic local snapshot built from remote kept (rule 5)
+inspect-color-profile.test.mjs	CLI profile enrichment reuses raw cached versions without changing their stored source data	removed	9	CLI test; needs src/cli.ts main and the REST cache
+inspect-dashed-border.test.mjs	complete dashed border golden replays all original CSS with recorded profile provenance	changed	0	body text unchanged; shared capturedSnapshots() now uses restDocument and returns [remote] only
+inspect-dashed-border.test.mjs	dash length edits stay reviewable when their CSS is unchanged in either adapter	changed	0	body text unchanged; shared snapshots now remote only
+inspect-dashed-border.test.mjs	dashed weight changes remain known and per-edge borders share one residual pattern	changed	0	body text unchanged; shared snapshots now remote only
+inspect-dashed-border.test.mjs	normalized dash lengths remain comparable across the two original source formats	removed	4	every assert compares the real local snapshot with the remote one; nothing left (rule 3)
+inspect-dashed-border.test.mjs	unverified dash forms and outside alignment remain unavailable with changing evidence	changed	0	body text unchanged; shared snapshots now remote only
+inspect-effect-variables.test.mjs	recorded shadow variables reproduce selected-mode values and exact effect member targets	changed	3	removed parseFigFile archiveSha256 assert, local effects state assert, local-vs-rest values deepEqual; loop [local, rest] -> [rest]; remote target assert kept
+inspect-effect-variables.test.mjs	nested shadow aliases retain same-color retargets without requiring node aggregate metadata	changed	1	removed synthetic raw local half (uses normalizeLocalDocument) and its assert; remote assert kept
+inspect-effect-variables.test.mjs	shadow and blur token edits stay on their own visible effect and member	changed	0	only via remote() helper (createFigmaClient -> restDocument)
+inspect-effect-variables.test.mjs	group shadow aliases follow their filter constituent while blur aliases remain scaled and unresolved	changed	0	only via remote() helper
+inspect-effect-variables.test.mjs	aggregate effect aliases and invalid member renderings remain reviewable	changed	0	only via remote() helper
+inspect-effect-variables.test.mjs	changing a blur does not change an unavailable shadow or conflict with a shadow token edit	changed	0	only via remote() helper
+inspect-font-features.test.mjs	four fresh Plugin observations confirm the local legacy and explicit-list ligature union	changed	3	removed parseFigFile archiveSha256 assert, local font-feature-settings assert, local styled-node assert; capture schema, capture count, openTypeFeatures asserts kept
+inspect-font-features.test.mjs	current pinned REST flags remain partial where the Plugin explicitly records both disabled ligatures	changed	0	client.getFile -> restDocument(JSON.parse(text), same fileKey and versionId)
+inspect-font-features.test.mjs	captured disabled ligatures reproduce exact local CSS while missing REST settings stay unknown	changed	2	client.getFile -> restDocument; removed locals map and its 2 asserts; remote asserts kept
+inspect-font-features.test.mjs	explicit feature settings are deterministic, deduplicated and retain enabled or disabled values	changed	1	removed fromLocal and local undefined assert; loop now [fromRemote]
+inspect-font-features.test.mjs	malformed, conflicting and unverified features do not become known CSS	changed	0	removed 5 local() entries from the loop; 3 remote entries kept
+inspect-font-features.test.mjs	lining and tabular numerals project the captured font-variant-numeric keywords in both adapters	changed	5	removed local() loop entry and the local-only block (numeric/mixed, 5 asserts) with its comment; remote asserts kept
+inspect-font-features.test.mjs	a stored REST weight under a weight token is not asserted and still distinguishes two REST revisions	kept	0	no removed module
+inspect-font-features.test.mjs	projected features produce known diffs while unrelated typography detail remains reviewable	changed	0	removed local tuple from the loop; remote tuple kept
+inspect-font-features.test.mjs	a partial REST ligature pair remains unavailable and preserves every stated flag change	kept	0	no removed module
+inspect-font-features.test.mjs	unavailable fonts retain OpenType evidence and feature order cannot fabricate a change	changed	1	removed local tuple from the loop and the local feature-order assert; remote asserts kept
+inspect-hidden-text-sizing.test.mjs	captured directly hidden auto-height text retains the height omission in original Plugin CSS	changed	0	loop [local, remote()] -> [remote()]; remote() helper uses restDocument
+inspect-hidden-text-sizing.test.mjs	hidden auto-height correction preserves visible, missing, fixed-text and fill observations	changed	0	only via remote() helper (createFigmaClient -> restDocument(JSON.parse(JSON.stringify(body))))
+inspect-hidden-text-sizing.test.mjs	a hidden ancestor never substitutes for directly hidden text	changed	0	only via remote() helper
+inspect-layout-capture.test.mjs	a real zero-gap row reproduces all captured CSS through both adapters	changed	0	loop [local, remote] -> [remote]; capturedRemote() uses restDocument
+inspect-layout-capture.test.mjs	captured MIN alignments are explicit and equal wrapped gaps use one declaration	changed	0	only via capturedRemote() helper
+inspect-layout-capture.test.mjs	zero gaps retain actual token bindings but omit unbound and inactive spacing	kept	0	no removed module
+inspect-layout-capture.test.mjs	space-between does not preserve a stale main-axis gap and keeps wrapped cross spacing	kept	0	no removed module
+inspect-layout-capture.test.mjs	wrapped gaps preserve axis direction, zero overrides and distinct token identities	kept	0	no removed module
+inspect-project.test.mjs	real golden CSS replays both original source adapters against the full captured declarations	changed	0	createFigmaClient().getFile({fileKey,versionId}) replaced by restDocument(JSON.parse(body),{fileKey,versionId}). normalizeLocalDocument(parseFigFile(...)) removed (modules removed). Loop [['local',l],['remote',r]] is now [['remote',r]]: the local iteration of the 1 deepEqual per expectation no longer runs; all remote assertions keep their expected values.
+inspect-project.test.mjs	both normalized adapters feed the same projector and projection invariants are explicit	changed	1	Removed the hand-built raw .fig input passed to normalizeLocalDocument (module removed) and assert.doesNotThrow(projectSnapshot(local)). The remote doesNotThrow and the orphan E_PROJECT throws stay. Test name kept for traceability.
+inspect-project.test.mjs	(other 26 tests)	kept	0	No removed module used. Unchanged.
+inspect-real-capture.test.mjs	a real desktop CSS capture pairs with a pinned REST snapshot of the same node	changed	0	getFile({fileKey,versionId}) replaced by restDocument(JSON.parse(body),{fileKey,versionId}). lastModified assertion kept.
+inspect-real-capture.test.mjs	remote layout projection reproduces real hug, fixed and fill CSS on both parent axes	changed	0	getFile({fileKey,versionId}) replaced by restDocument(JSON.parse(body),{fileKey,versionId}).
+inspect-real-capture.test.mjs	captured absolute positions use resolved geometry and record the remaining tiny-offset precision gap	changed	1	getFile({fileKey}) replaced by restDocument(JSON.parse(body),{fileKey}). Local snapshot (normalizeLocalDocument/parseFigFile) and its block `if (local.has(id)) assert.deepEqual(actualLocal, expected)` removed. Remote checks and `checked === 11` kept.
+inspect-real-capture.test.mjs	the freshly exported local fixture reproduces captured layout declarations	removed	3	Local-only test: parseFigFile + normalizeLocalDocument of the exported .fig. Nothing remote is left.
+inspect-real-capture.test.mjs	real CSS captures verify concise radii, font styles, and opacity decimals	changed	0	getFile({fileKey}) replaced by restDocument(JSON.parse(body),{fileKey}). checked === 8 kept.
+inspect-real-capture.test.mjs	captured brackets retain only the painted independent stroke edges in both adapters	changed	0	getFile({fileKey}) replaced by restDocument. Local projection removed; loop [local, remote] is now [remote]. The local iteration of the deepEqual no longer runs.
+inspect-real-capture.test.mjs	real text captures preserve font weights, Auto and percentage line heights in both adapters	changed	1	getFile({fileKey,versionId}) replaced by restDocument. Local map (parseFigFile per snapshotFiles, with assert.equal(exported_at)) removed: 1 assertion statement. Loop is now [['remote',remote]].
+inspect-real-capture.test.mjs	captured ${name} CSS verifies supported declarations and records unavailable cases (structure, spacing: 2 runtime tests)	changed	1	getFile({fileKey,versionId}) replaced by restDocument. Local map with assert.equal(exported_at) removed: 1 assertion statement. Loop is now [['remote',remote]]; all remote branches kept.
+inspect-slot-capture.test.mjs	real slot captures reproduce complete CSS, contextual sizing and frame capabilities in both adapters	changed	1	getFile({fileKey,versionId}) replaced by restDocument. parseFigFile of slots-*.fig, assert.equal(exported_at) and normalizeLocalDocument removed. Loop [local, remote] is now [remote]; every remote assertion kept.
+inspect-slot-capture.test.mjs	local slot typing uses the explicit slot property reference without guessing from names	removed	8	Local-only test: helper typedLocal calls normalizeLocalDocument, plus classifyLocalRawField. Helper typedLocal removed too.
+inspect-text-golden.test.mjs	complete text goldens retain all captured CSS and substantiate remote profile enrichment	changed	1	getFile({fileKey,versionId}) replaced by restDocument. Local snapshot removed. `deepEqual(local.colorProfile, {value display-p3})` + `deepEqual(remote.colorProfile, local.colorProfile)` became one `deepEqual(remote.colorProfile, { state: 'value', value: 'display-p3' })` (same expected value, by transitivity). Loop [local, remote] is now [remote].
+inspect-variable-names.test.mjs	REST file responses without variable metadata retain unknown display names	kept	0	Remote only. Unchanged.
+inspect-variable-names.test.mjs	fresh original CSS proves the unchanged lowercase-kebab fallback for direct variables without WEB syntax	removed	4	Uses helper local() = normalizeLocalDocument (removed).
+inspect-variable-names.test.mjs	the actual archived Loader token omits syntax and resolves to the name Figma emitted in the same session	removed	9	Uses parseFigFile and local() (removed).
+inspect-variable-names.test.mjs	declared WEB syntax takes precedence and accepts only an exact custom-property reference	removed	3	Uses local() and classifyLocalRawField (removed).
+inspect-variable-names.test.mjs	fallback names are never guessed from paths, casing, punctuation or unavailable syntax metadata	removed	4	Uses local() (removed).
+inspect-variable-names.test.mjs	asset names require one exact key-and-version match and never select the newest version	removed	5	Uses local() (removed).
+inspect-variable-names.test.mjs	direct GUID metadata must agree with any asset identity and is never replaced by an alias leaf	removed	5	Uses local() (removed).
+inspect-variable-names.test.mjs	ambiguous and unsupported referenced token metadata edits remain indeterminate without exposing source data	removed	6	Uses local() (removed).
+inspect-variable-names.test.mjs	metadata attaches to paint, gradient stop and effect bindings as well as scalar fields	removed	1	Uses local() (removed).
+inspect-variable-names.test.mjs	equal-value direct-token retargets become readable CLI changes while missing metadata remains reviewable	removed	7	Uses local() (removed).
+inspect-variable-names.test.mjs	the modern parameter table supersedes the legacy binding table of the same record	removed	6	Uses local() and classifyLocalRawField (removed).
+inspect-variable-names.test.mjs	the real Loader binding is the modern local token that Plugin and REST report	removed	4	Uses parseFigFile and normalizeLocalDocument (removed).
+inspect-variable-names.test.mjs	a numeric weight token nested in the font-style binding is the fontWeight binding	removed	2	Uses local() (removed).
+inspect-visibility.test.mjs	real hidden layers retain authored state without inventing visibility CSS	changed	0	getFile(capture.provenance.rest) replaced by restDocument(JSON.parse(body),{fileKey,versionId} of capture.provenance.rest). Local snapshot removed; loop [local, remote] is now [remote]. The local iteration of every assertion no longer runs.
+inspect-wrap-alignment.test.mjs	the real wrap golden reproduces every original declaration through both adapters with retained child context	changed	1	getFile({fileKey,versionId}) replaced by restDocument(JSON.parse(remoteText),...). parseFigFile removed, so the schema assertion on StackCounterAlignContent (rawLocal.document.schema) removed. Loop is now [normalizeRemoteDocument(response)]. The `if (source.kind === 'local')` block is kept but does not run (no local snapshot).
+inspect-wrap-alignment.test.mjs	both adapters distinguish default AUTO, explicit modes and unavailable wrapped-track values	changed	1	Helper localLayout (parseFigFile + normalizeLocalDocument) removed; loop [localLayout, remoteLayout] is now [remoteLayout]. assert classifyLocalRawField('stackCounterAlignContent') removed; classifyRemoteRawField assertion kept.
+inspect-wrap-alignment.test.mjs	(other 6 tests)	kept	0	Synthetic in-memory snapshots only. Unchanged.
+match.test.mjs	acceptance: the committed real main/branch pair proves node-ID stability	changed	0	Fake fetch routed by URL (BRANCH key -> branch.json, else main.json). Replaced by restDocument(JSON.parse(load('main.json')),{fileKey:MAIN}) and restDocument(JSON.parse(load('branch.json')),{fileKey:BRANCH,claimedMainFileKey:MAIN}). All assertions (173 nodes, branch lineage) kept.
+match.test.mjs	(other 8 tests)	kept	0	No removed module used. Unchanged.
+normalize-equivalence.test.mjs	both adapters provide complete snapshot context to the Inspect projector	changed	0	normalizeLocalDocument removed; loop is now [['remote', remote]].
+normalize-equivalence.test.mjs	the fixtures state the same file, version and document name	changed	2	Removed equal(local.name) and equal(local.revision). Fixture and remote assertions kept.
+normalize-equivalence.test.mjs	both adapters reach the same layers in the same document order	changed	2	Removed deepEqual(actual(local), expected) and the local-vs-remote breadcrumb deepEqual. deepEqual(actual(remote), expected) kept.
+normalize-equivalence.test.mjs	the shared public surface differs exactly where the two formats do	removed	1	Compares local vs remote nodes against format-divergence.json. No local adapter.
+normalize-equivalence.test.mjs	nothing outside the committed divergences differs	removed	1	Walks local nodes against remote nodes. No local adapter.
+normalize-equivalence.test.mjs	every committed divergence names a real path of a real node	removed	5	Checks format-divergence.json (the local-vs-remote divergence list) against local node ids. The list has no reader without the local adapter.
+normalize-equivalence.test.mjs	both adapters state the layout, sizing and paints of the fixture	changed	0	Loop is now [['remote', remote]]. The `side === 'local' ? ... : ...` expected value is unchanged; only its remote branch runs.
+normalize-equivalence.test.mjs	both adapters state the same component keys and values	changed	1	Loop is now [['remote', remote]]. Removed the local definition-order deepEqual; remote fallback-order deepEqual kept.
+normalize-equivalence.test.mjs	the identities of the two adapters are never equated	changed	4	Kept deepEqual(remote.identity, figma-main-file). Removed deepEqual(local.identity), sameSourceIdentity(local, remote), and the sameValue block (normalizeLocalDocument): 2 assertions.
+normalize-equivalence.test.mjs	the descriptors publish a remote file key and no local path	changed	3	Kept deepEqual(describeSource(remote)). Removed deepEqual(describeSource(local)) and the 2 ok() checks on the serialized local descriptor.
+remote-history-acceptance.test.mjs	real remote history prints observed CSS changes and reuses pinned snapshots offline	changed	8	CLI main over fake REST replaced by restDocument -> normalizeRemoteDocument -> createInspectDiff -> renderInspectDiff / renderInspectChangelog on the same fixtures (before.json, after.json, provenance.json). Run 1 (--from/--to) uses parseRemoteSource(fileUrl) pinned at each version; run 3 (--changelog) uses ?version-id= URLs. `code === 3` (x2) became `added|removed|changed|indeterminate != 0` on diff.summary (rule of hasResult in the original src/cli.ts). All stdout patterns kept; test-secret removed from the doesNotMatch list (no token). Removed: 2 request counts, deepEqual(offline, result) (offline cache check), 2 stderr === '' (no CLI stderr), assert.ok(body) and 2 assert.fail in the fake fetch (no transport). Version-list resolution (/versions) not carried. Test name kept for traceability; the offline-cache part of the name is no longer tested.
+canonical.test.mjs	(3 of 8 tests)	removed	-	3 tests removed: they test diffValues of src/diff/value.ts (v1 structural diff, not carried); 5 tests of canonical.ts kept unchanged
+capture-tools.test.mjs	(whole file)	removed	-	tests scripts/capture-http.mjs and update-local-rest-inventory.mjs (REST and .fig capture tools, not carried)
+cli.test.mjs	(whole file)	removed	-	tests the figdiff CLI (src/cli.ts); figma-headless-cli surfaces replace it (compat/test/figdiff.test.ts, surfaces tests)
+diff.test.mjs	(whole file)	removed	-	tests the v1 structural .fig diff (src/diff/*, output.ts); not carried
+docs.test.mjs	(whole file)	removed	-	tests the figdiff package docs, CLAUDE.md and the CLI usage text; not carried (package not published from here)
+inspect-compare.test.mjs	(whole file)	removed	-	tests compareSources (src/inspect/compare.ts: loads .fig and REST sources); figma-headless-cli source replaces it (compat/src/figdiff.ts)
+inspect-inactive-grid.test.mjs	(whole file)	removed	-	all 3 tests build .fig snapshots with normalizeLocalDocument; not carried
+instance-tree.test.mjs	(whole file)	removed	-	tests the .fig instance expansion (normalize/instance-tree.ts) on .fig fixtures; not carried
+instance-values.test.mjs	(whole file)	removed	-	tests the .fig instance values (normalize/instance-values.ts); not carried
+instance-variables.test.mjs	(whole file)	removed	-	tests the .fig instance variables (normalize/instance-variables.ts); not carried
+interactive.test.mjs	(whole file)	removed	-	tests the interactive version picker of the CLI over the REST version list; not carried
+local-rest-fig-fixture.test.mjs	(whole file)	removed	-	tests the .fig fixture builder script; not carried
+merge-acceptance.test.mjs	(whole file)	removed	-	tests the three-way --base path through compareMergeSources and the CLI; not carried (follow-up)
+normalize-corpus.test.mjs	(whole file)	removed	-	tests the .fig adapter on the local corpus (_examples/*.fig); not carried
+normalize-instances.test.mjs	(whole file)	removed	-	tests the .fig instance normalization; not carried
+normalize-local.test.mjs	(whole file)	removed	-	tests the .fig adapter (normalize/local.ts); not carried
+normalize-variables.test.mjs	(whole file)	removed	-	tests the .fig variable catalog (normalize/variables.ts); not carried
+package.test.mjs	(whole file)	removed	-	tests the npm package (files, bin, exports, build); not carried
+parser.test.mjs	(whole file)	removed	-	tests the .fig parser (openfig-core); not carried
+present.test.mjs	(whole file)	removed	-	tests the v1 text and markdown presenters (src/present/*); not carried
+reference.test.mjs	(whole file)	removed	-	tests the v1 diff on the .fig reference corpus; not carried
+release.test.mjs	(whole file)	removed	-	tests the release check script; not carried
+remote-cache.test.mjs	(whole file)	removed	-	tests the REST snapshot cache; not carried (no REST)
+remote-client.test.mjs	(whole file)	removed	-	tests the REST client; not carried (no REST)
+remote-versions.test.mjs	(whole file)	removed	-	tests the REST version list and ranges; not carried (no REST)
+semantics-corpus.test.mjs	(whole file)	removed	-	tests the v1 semantics on the .fig corpus; not carried
+semantics.test.mjs	(whole file)	removed	-	tests the v1 semantic converters (src/semantics/*); not carried
+snapshot.test.mjs	(whole file)	removed	-	tests the raw .fig snapshot (src/snapshot.ts); not carried
+variable-sidecar.test.mjs	(whole file)	removed	-	tests the REST variables sidecar (GET /v1/files/:key/variables); not carried (no REST)

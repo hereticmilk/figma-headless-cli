@@ -1,0 +1,197 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Apply a shader to a node's fills, strokes or effects, or change the properties of one already applied. Set properties by name (e.g. {turbulence: 40, cloudColor: '#E8F4FF'}); names, types and defaults come from figma_list_shaders. Colors take hex strings or {r,g,b,a}, and any property can bind a variable with {variableId}. Pass index to change a shader already in that list; without index the shader is added on top (or replaces the list with replace: true). Fill shaders go on fills or strokes; effect shaders go on effects. Unknown property names change nothing and list the valid ones. Requires Desktop Bridge.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "blendMode": {
+        "description": "Fills and strokes only",
+        "enum": [
+          "NORMAL",
+          "DARKEN",
+          "MULTIPLY",
+          "COLOR_BURN",
+          "LIGHTEN",
+          "SCREEN",
+          "COLOR_DODGE",
+          "OVERLAY",
+          "SOFT_LIGHT",
+          "HARD_LIGHT",
+          "DIFFERENCE",
+          "EXCLUSION",
+          "HUE",
+          "SATURATION",
+          "COLOR",
+          "LUMINOSITY"
+        ],
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "index": {
+        "description": "Change the shader at this position in the target list instead of adding one",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "type": "string"
+      },
+      "opacity": {
+        "description": "Fills and strokes only",
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "properties": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "description": "Points {x,y}, lines {x,y,x2,y2}, circles {x,y,radius,angle?}, colors {r,g,b,a} (0–1), color points {x,y,color}, gradients {stops}, or {variableId}",
+              "properties": {
+                "a": {
+                  "type": "number"
+                },
+                "angle": {
+                  "type": "number"
+                },
+                "b": {
+                  "type": "number"
+                },
+                "color": {
+                  "properties": {
+                    "a": {
+                      "type": "number"
+                    },
+                    "b": {
+                      "type": "number"
+                    },
+                    "g": {
+                      "type": "number"
+                    },
+                    "r": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "r",
+                    "g",
+                    "b"
+                  ],
+                  "type": "object"
+                },
+                "g": {
+                  "type": "number"
+                },
+                "r": {
+                  "type": "number"
+                },
+                "radius": {
+                  "type": "number"
+                },
+                "stops": {
+                  "items": {
+                    "properties": {
+                      "color": {
+                        "properties": {
+                          "a": {
+                            "type": "number"
+                          },
+                          "b": {
+                            "type": "number"
+                          },
+                          "g": {
+                            "type": "number"
+                          },
+                          "r": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "r",
+                          "g",
+                          "b"
+                        ],
+                        "type": "object"
+                      },
+                      "position": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "position",
+                      "color"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "variableId": {
+                  "description": "Bind the property to a variable instead of a literal",
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "x2": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "y2": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        "description": "Property values by name (or key)",
+        "type": "object"
+      },
+      "replace": {
+        "default": false,
+        "description": "Replace everything in the target list with this shader",
+        "type": "boolean"
+      },
+      "shaderId": {
+        "description": "Shader id from figma_list_shaders. Optional when index points at a shader already applied",
+        "type": "string"
+      },
+      "target": {
+        "default": "fills",
+        "enum": [
+          "fills",
+          "strokes",
+          "effects"
+        ],
+        "type": "string"
+      },
+      "visible": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_apply_shader"
+}

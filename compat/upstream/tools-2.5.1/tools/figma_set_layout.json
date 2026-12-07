@@ -1,0 +1,264 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set a frame's auto layout or grid layout in one call, and place its children. Auto layout: mode HORIZONTAL or VERTICAL, gap, padding, primaryAlign (MIN, CENTER, MAX, SPACE_BETWEEN, SPACE_EVENLY, SPACE_AROUND), counterAlign, wrap with counterAxisGap and alignContent, and sizing (FIXED, HUG, FILL). Grid: mode GRID with tracks written CSS-style (grid.columns: '240px 1fr 1fr', 'repeat(3, 1fr)', 'auto 1fr', or a count), gaps, autoRows, autoFlow, and per-child row, column, spans and alignment. Only the fields you pass change. Returns the resulting layout, with grid tracks as CSS. Requires Desktop Bridge.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "alignContent": {
+        "description": "How wrapped lines are spaced",
+        "enum": [
+          "AUTO",
+          "SPACE_BETWEEN"
+        ],
+        "type": "string"
+      },
+      "children": {
+        "items": {
+          "properties": {
+            "column": {
+              "description": "Grid column (0-based)",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "columnSpan": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "horizontalAlign": {
+              "description": "Alignment inside its grid cell",
+              "enum": [
+                "MIN",
+                "CENTER",
+                "MAX",
+                "AUTO"
+              ],
+              "type": "string"
+            },
+            "horizontalSizing": {
+              "enum": [
+                "FIXED",
+                "HUG",
+                "FILL"
+              ],
+              "type": "string"
+            },
+            "nodeId": {
+              "description": "A child, or a node to move into this frame",
+              "type": "string"
+            },
+            "positioning": {
+              "description": "ABSOLUTE takes the child out of the layout flow",
+              "enum": [
+                "AUTO",
+                "ABSOLUTE"
+              ],
+              "type": "string"
+            },
+            "row": {
+              "description": "Grid row (0-based)",
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rowSpan": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "verticalAlign": {
+              "description": "Alignment inside its grid cell",
+              "enum": [
+                "MIN",
+                "CENTER",
+                "MAX",
+                "AUTO"
+              ],
+              "type": "string"
+            },
+            "verticalSizing": {
+              "enum": [
+                "FIXED",
+                "HUG",
+                "FILL"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "nodeId"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "counterAlign": {
+        "enum": [
+          "MIN",
+          "CENTER",
+          "MAX",
+          "BASELINE"
+        ],
+        "type": "string"
+      },
+      "counterAxisGap": {
+        "description": "Space between wrapped rows or columns (wrap only)",
+        "minimum": 0,
+        "type": "number"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "gap": {
+        "description": "Space between items. On a grid, sets both row and column gaps",
+        "minimum": 0,
+        "type": "number"
+      },
+      "grid": {
+        "properties": {
+          "autoFlow": {
+            "description": "Place children in order, left to right then top to bottom, instead of by row and column",
+            "type": "boolean"
+          },
+          "autoRows": {
+            "description": "Add and remove rows automatically as children are added",
+            "type": "boolean"
+          },
+          "columnGap": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "columns": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              }
+            ],
+            "description": "'1fr 2fr 120px', 'repeat(4, 1fr)', 'auto 1fr' (auto = hug), or a count of equal columns"
+          },
+          "rowGap": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              }
+            ],
+            "description": "Same format as columns. Leave out with autoRows"
+          }
+        },
+        "type": "object"
+      },
+      "height": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "horizontalSizing": {
+        "enum": [
+          "FIXED",
+          "HUG",
+          "FILL"
+        ],
+        "type": "string"
+      },
+      "mode": {
+        "enum": [
+          "NONE",
+          "HORIZONTAL",
+          "VERTICAL",
+          "GRID"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Frame, component or instance to lay out",
+        "type": "string"
+      },
+      "padding": {
+        "anyOf": [
+          {
+            "minimum": 0,
+            "type": "number"
+          },
+          {
+            "properties": {
+              "bottom": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "left": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "right": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "top": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        ],
+        "description": "One number for all sides, or {top, right, bottom, left}"
+      },
+      "primaryAlign": {
+        "enum": [
+          "MIN",
+          "CENTER",
+          "MAX",
+          "SPACE_BETWEEN",
+          "SPACE_EVENLY",
+          "SPACE_AROUND"
+        ],
+        "type": "string"
+      },
+      "reverseZIndex": {
+        "description": "Stack earlier children on top (canvas stacking)",
+        "type": "boolean"
+      },
+      "verticalSizing": {
+        "enum": [
+          "FIXED",
+          "HUG",
+          "FILL"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "wrap": {
+        "description": "Wrap children onto new lines (HORIZONTAL or VERTICAL)",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_layout"
+}

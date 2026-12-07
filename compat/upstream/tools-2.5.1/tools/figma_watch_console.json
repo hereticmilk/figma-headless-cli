@@ -1,0 +1,34 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Stream console logs captured by the Desktop Bridge plugin in real-time for a specified duration (max 5 minutes). Covers code run through the bridge (figma_execute and the write tools) — not other plugins, which run in their own sandboxes. Returns all logs captured during the watch period with summary statistics. NOT for retrieving past logs (use figma_get_console_logs). Best for: watching long-running figma_execute scripts, debugging race conditions, monitoring async operations.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "duration": {
+        "default": 30,
+        "description": "How long to watch in seconds",
+        "type": "number"
+      },
+      "level": {
+        "default": "all",
+        "description": "Filter by log level",
+        "enum": [
+          "log",
+          "info",
+          "warn",
+          "error",
+          "debug",
+          "all"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_watch_console"
+}

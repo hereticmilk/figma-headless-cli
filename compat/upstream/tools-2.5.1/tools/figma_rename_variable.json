@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Rename an existing Figma variable. This updates the variable's name while preserving all its values and settings. Requires the Desktop Bridge plugin to be running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "newName": {
+        "description": "The new name for the variable. Can include slashes for grouping (e.g., 'colors/primary/background').",
+        "type": "string"
+      },
+      "variableId": {
+        "description": "The variable ID to rename (e.g., 'VariableID:123:456'). Get this from figma_get_variables.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "variableId",
+      "newName"
+    ],
+    "type": "object"
+  },
+  "name": "figma_rename_variable"
+}

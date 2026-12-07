@@ -1,0 +1,394 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Generate AI-complete component documentation from a Figma component. Produces structured markdown with anatomy, per-variant color tokens, typography, content guidelines (parsed from Figma description), design annotations (animation timings, interaction specs, accessibility notes from Dev Mode), icon mapping, spacing tokens, and design-code parity analysis. Merges Figma design data with optional code-side info (CVA definitions, sub-component APIs, source files). Output works with any docs platform. For richest output, read the component source code first and pass codeInfo. Pass history: { figma: true, git: true } to add an ongoing '## History' section: per-version design changes pulled from Figma version history and scoped to this component, plus recent git commits touching its source files.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "codeInfo": {
+        "description": "Code-side documentation info. Read the component source code first, then fill in relevant sections. Include variantDefinition for CVA/variant code, subComponents for composable sub-parts, sourceFiles for all related files, and baseComponent for attribution.",
+        "properties": {
+          "baseComponent": {
+            "description": "Base component this extends (e.g., shadcn/ui Alert)",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "changelog": {
+            "description": "Changelog entries",
+            "items": {
+              "properties": {
+                "changes": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "version",
+                "date",
+                "changes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "events": {
+            "description": "Events emitted by the component",
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "payload": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "filePath": {
+            "description": "Component file path",
+            "type": "string"
+          },
+          "importStatement": {
+            "description": "Import statement for the component",
+            "type": "string"
+          },
+          "packageName": {
+            "description": "Package name",
+            "type": "string"
+          },
+          "props": {
+            "description": "Component props",
+            "items": {
+              "properties": {
+                "defaultValue": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "slots": {
+            "description": "Named slots",
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sourceFiles": {
+            "description": "All source files related to this component",
+            "items": {
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "variants": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "path",
+                "role"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "storybookUrl": {
+            "description": "URL of a running Storybook (or the component's story) to link from the doc. Without it, a stories file in sourceFiles is linked as \"Stories source\", not \"Storybook\".",
+            "type": "string"
+          },
+          "subComponents": {
+            "description": "Sub-components that compose this component (e.g., AlertTitle, AlertDescription)",
+            "items": {
+              "properties": {
+                "dataSlot": {
+                  "description": "data-slot attribute value",
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "element": {
+                  "description": "HTML element rendered (e.g., 'div', 'span')",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "props": {
+                  "items": {
+                    "properties": {
+                      "defaultValue": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "usageExamples": {
+            "description": "Usage examples",
+            "items": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "code"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "variantDefinition": {
+            "description": "CVA or variant definition code block",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "enrich": {
+        "default": true,
+        "description": "Enable enrichment for token data",
+        "type": "boolean"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "history": {
+        "description": "Pull an ongoing changelog from Figma version history and/or git. When enabled, replaces the manual '## Changelog' section with a richer '## History' section. Both sources are off by default so existing callers are unaffected.",
+        "properties": {
+          "figma": {
+            "default": false,
+            "description": "Pull design history from Figma version history, scoped to this component. Costs roughly one API call per version walked.",
+            "type": "boolean"
+          },
+          "git": {
+            "default": false,
+            "description": "Pull code history via `git log` for the component's source files. Local mode only.",
+            "type": "boolean"
+          },
+          "gitLimit": {
+            "default": 10,
+            "description": "How many commits to list. Default 10, max 50.",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "gitPaths": {
+            "description": "Explicit paths to log commits for. Defaults to codeInfo.filePath plus codeInfo.sourceFiles[].path.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeAutosaves": {
+            "default": false,
+            "description": "Include unlabeled Figma auto-saves. Default false — autosaves are noisy and often unattributed.",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "standard",
+            "description": "Design-history verbosity. detailed names individual properties and variable bindings.",
+            "enum": [
+              "summary",
+              "standard",
+              "detailed"
+            ],
+            "type": "string"
+          },
+          "repoPath": {
+            "description": "Repo directory to run git in. Defaults to the server's working directory.",
+            "type": "string"
+          },
+          "versions": {
+            "default": 5,
+            "description": "How many Figma versions to walk back. Default 5, max 20.",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "includeFrontmatter": {
+        "default": true,
+        "description": "Include YAML frontmatter metadata",
+        "type": "boolean"
+      },
+      "nodeId": {
+        "description": "Component node ID (e.g., '695:313')",
+        "type": "string"
+      },
+      "outputPath": {
+        "description": "Suggested output file path",
+        "type": "string"
+      },
+      "sections": {
+        "description": "Toggle which sections to include",
+        "properties": {
+          "accessibility": {
+            "default": true,
+            "type": "boolean"
+          },
+          "anatomy": {
+            "default": true,
+            "type": "boolean"
+          },
+          "behavior": {
+            "default": false,
+            "type": "boolean"
+          },
+          "changelog": {
+            "default": true,
+            "type": "boolean"
+          },
+          "contentGuidelines": {
+            "default": true,
+            "type": "boolean"
+          },
+          "designAnnotations": {
+            "default": true,
+            "type": "boolean"
+          },
+          "implementation": {
+            "default": true,
+            "type": "boolean"
+          },
+          "overview": {
+            "default": true,
+            "type": "boolean"
+          },
+          "parity": {
+            "default": true,
+            "type": "boolean"
+          },
+          "relatedComponents": {
+            "default": false,
+            "type": "boolean"
+          },
+          "statesAndVariants": {
+            "default": true,
+            "type": "boolean"
+          },
+          "typography": {
+            "default": true,
+            "type": "boolean"
+          },
+          "visualSpecs": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "systemName": {
+        "description": "Design system name for headers",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_generate_component_doc"
+}

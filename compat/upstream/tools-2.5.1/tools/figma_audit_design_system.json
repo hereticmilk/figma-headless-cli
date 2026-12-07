@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "ui": {
+      "resourceUri": "ui://figma-console/design-system-dashboard"
+    },
+    "ui/resourceUri": "ui://figma-console/design-system-dashboard"
+  },
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Analyze the health and AI-readiness of a Figma file's design system. Produces a scored dashboard evaluating naming conventions, token architecture, component metadata, accessibility, consistency, and coverage. Results are displayed in the dashboard UI.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL. If not provided, uses the currently active file.",
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_audit_design_system",
+  "title": "Audit Design System Health"
+}

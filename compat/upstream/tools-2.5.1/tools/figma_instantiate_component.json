@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Place an instance of a component. Pass BOTH componentKey and nodeId from a search or resolve result from this session (node IDs go stale between sessions); unpublished components need nodeId. Screenshot afterwards to check placement.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "componentKey": {
+        "description": "Component (or variant) key from search/resolve.",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Component node ID from search/resolve (pass with componentKey).",
+        "type": "string"
+      },
+      "overrides": {
+        "additionalProperties": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "description": "Component property values, e.g. { Label: 'Save' }.",
+        "type": "object"
+      },
+      "parentId": {
+        "description": "Parent to place it in.",
+        "type": "string"
+      },
+      "position": {
+        "description": "Canvas position (default 0,0).",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "variant": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Variant values, e.g. { Size: 'Large' }.",
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_instantiate_component"
+}

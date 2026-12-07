@@ -1,0 +1,1600 @@
+{
+  "source": "live raw captures 2026-12-05, test file 'Test file A'; raw: true answers of the daemon",
+  "data": {
+    "nodes.get": {
+      "nodes": [
+        {
+          "id": "12:3",
+          "name": "parity rect",
+          "type": "RECTANGLE",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0
+          }
+        },
+        {
+          "id": "12:11",
+          "name": "Component Container",
+          "type": "FRAME",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "NONE"
+          }
+        },
+        {
+          "id": "18:5",
+          "name": "parity rect",
+          "type": "RECTANGLE",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0
+          }
+        },
+        {
+          "id": "20:2",
+          "name": "HTML import \u00b7 page",
+          "type": "SECTION",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 300,
+            "y": 0,
+            "width": 1600,
+            "height": 1060,
+            "visible": true,
+            "cornerRadius": 2
+          }
+        },
+        {
+          "id": "20:3",
+          "name": "Page \u2014 1440",
+          "type": "FRAME",
+          "parentId": "20:2",
+          "boundVariables": {},
+          "props": {
+            "x": 80,
+            "y": 80,
+            "width": 1440,
+            "height": 900,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "20:4",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "20:3",
+          "boundVariables": {},
+          "props": {
+            "x": 8,
+            "y": 8,
+            "width": 1424,
+            "height": 884,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "33:3",
+          "name": "parity rect",
+          "type": "RECTANGLE",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0
+          }
+        },
+        {
+          "id": "33:13",
+          "name": "Component Container",
+          "type": "FRAME",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 540,
+            "y": -144,
+            "width": 378,
+            "height": 289,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 8,
+            "itemSpacing": 24,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "33:14",
+          "name": "Title",
+          "type": "TEXT",
+          "parentId": "33:13",
+          "boundVariables": {},
+          "props": {
+            "x": 40,
+            "y": 40,
+            "width": 146,
+            "height": 29,
+            "visible": true,
+            "opacity": 1,
+            "characters": "ParityToggle"
+          }
+        },
+        {
+          "id": "33:15",
+          "name": "Content Row",
+          "type": "FRAME",
+          "parentId": "33:13",
+          "boundVariables": {},
+          "props": {
+            "x": 40,
+            "y": 93,
+            "width": 298,
+            "height": 156,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 16,
+            "layoutMode": "HORIZONTAL"
+          }
+        },
+        {
+          "id": "33:16",
+          "name": "Row Labels",
+          "type": "FRAME",
+          "parentId": "33:15",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 10,
+            "height": 132,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "33:20",
+          "name": "Grid Column",
+          "type": "FRAME",
+          "parentId": "33:15",
+          "boundVariables": {},
+          "props": {
+            "x": 26,
+            "y": 0,
+            "width": 272,
+            "height": 156,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 24,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "35:2",
+          "name": "HTML import \u00b7 page",
+          "type": "SECTION",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 2100,
+            "y": -144,
+            "width": 1600,
+            "height": 1060,
+            "visible": true,
+            "cornerRadius": 2
+          }
+        },
+        {
+          "id": "35:3",
+          "name": "Page \u2014 1440",
+          "type": "FRAME",
+          "parentId": "35:2",
+          "boundVariables": {
+            "paddingTop": "VariableID:21:21",
+            "paddingBottom": "VariableID:21:21"
+          },
+          "props": {
+            "x": 80,
+            "y": 80,
+            "width": 1440,
+            "height": 900,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "35:4",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "35:3",
+          "boundVariables": {},
+          "props": {
+            "x": 8,
+            "y": 8,
+            "width": 1424,
+            "height": 884,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "VERTICAL"
+          }
+        },
+        {
+          "id": "36:2",
+          "name": "speed frame",
+          "type": "FRAME",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0,
+            "itemSpacing": 0,
+            "layoutMode": "NONE"
+          }
+        },
+        {
+          "id": "53:3",
+          "name": "parity rect",
+          "type": "RECTANGLE",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0
+          }
+        },
+        {
+          "id": "63:25",
+          "name": "renamed by core",
+          "type": "RECTANGLE",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 77,
+            "y": 0,
+            "width": 100,
+            "height": 100,
+            "visible": true,
+            "opacity": 1,
+            "cornerRadius": 0
+          }
+        },
+        {
+          "id": "67:29",
+          "name": "HTML import \u00b7 page",
+          "type": "SECTION",
+          "parentId": "0:1",
+          "boundVariables": {},
+          "props": {
+            "x": 3900,
+            "y": -144,
+            "width": 1600,
+            "height": 2400,
+            "visible": true,
+            "cornerRadius": 2
+          }
+        }
+      ],
+      "missing": []
+    },
+    "nodes.find": {
+      "nodes": [
+        {
+          "id": "12:11",
+          "name": "Component Container",
+          "type": "FRAME",
+          "parentId": "0:1"
+        },
+        {
+          "id": "20:3",
+          "name": "Page \u2014 1440",
+          "type": "FRAME",
+          "parentId": "20:2"
+        },
+        {
+          "id": "20:4",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "20:3"
+        },
+        {
+          "id": "20:5",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "20:4"
+        },
+        {
+          "id": "20:6",
+          "name": "Button \u2014 OK",
+          "type": "FRAME",
+          "parentId": "20:5"
+        },
+        {
+          "id": "33:13",
+          "name": "Component Container",
+          "type": "FRAME",
+          "parentId": "0:1"
+        },
+        {
+          "id": "33:15",
+          "name": "Content Row",
+          "type": "FRAME",
+          "parentId": "33:13"
+        },
+        {
+          "id": "33:16",
+          "name": "Row Labels",
+          "type": "FRAME",
+          "parentId": "33:15"
+        },
+        {
+          "id": "33:17",
+          "name": "Spacer",
+          "type": "FRAME",
+          "parentId": "33:16"
+        },
+        {
+          "id": "33:18",
+          "name": "Row: ",
+          "type": "FRAME",
+          "parentId": "33:16"
+        },
+        {
+          "id": "33:20",
+          "name": "Grid Column",
+          "type": "FRAME",
+          "parentId": "33:15"
+        },
+        {
+          "id": "33:21",
+          "name": "Column Headers",
+          "type": "FRAME",
+          "parentId": "33:20"
+        },
+        {
+          "id": "33:22",
+          "name": "Col: Default",
+          "type": "FRAME",
+          "parentId": "33:21"
+        },
+        {
+          "id": "33:24",
+          "name": "Col: Hover",
+          "type": "FRAME",
+          "parentId": "33:21"
+        },
+        {
+          "id": "33:26",
+          "name": "Component Set Wrapper",
+          "type": "FRAME",
+          "parentId": "33:20"
+        },
+        {
+          "id": "35:3",
+          "name": "Page \u2014 1440",
+          "type": "FRAME",
+          "parentId": "35:2"
+        },
+        {
+          "id": "35:4",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "35:3"
+        },
+        {
+          "id": "35:5",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "35:4"
+        },
+        {
+          "id": "35:6",
+          "name": "Button \u2014 OK",
+          "type": "FRAME",
+          "parentId": "35:5"
+        },
+        {
+          "id": "36:2",
+          "name": "speed frame",
+          "type": "FRAME",
+          "parentId": "0:1"
+        },
+        {
+          "id": "67:30",
+          "name": "Page \u2014 1440",
+          "type": "FRAME",
+          "parentId": "67:29"
+        },
+        {
+          "id": "67:31",
+          "name": "Frame",
+          "type": "FRAME",
+          "parentId": "67:30"
+        },
+        {
+          "id": "67:32",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:35",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:32"
+        },
+        {
+          "id": "67:36",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:35"
+        },
+        {
+          "id": "67:38",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:35"
+        },
+        {
+          "id": "67:40",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:43",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:40"
+        },
+        {
+          "id": "67:44",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:43"
+        },
+        {
+          "id": "67:46",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:43"
+        },
+        {
+          "id": "67:48",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:51",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:48"
+        },
+        {
+          "id": "67:52",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:51"
+        },
+        {
+          "id": "67:54",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:51"
+        },
+        {
+          "id": "67:56",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:59",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:56"
+        },
+        {
+          "id": "67:60",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:59"
+        },
+        {
+          "id": "67:62",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:59"
+        },
+        {
+          "id": "67:64",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:67",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:64"
+        },
+        {
+          "id": "67:68",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:67"
+        },
+        {
+          "id": "67:70",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:67"
+        },
+        {
+          "id": "67:72",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:75",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:72"
+        },
+        {
+          "id": "67:76",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:75"
+        },
+        {
+          "id": "67:78",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:75"
+        },
+        {
+          "id": "67:80",
+          "name": "Card",
+          "type": "FRAME",
+          "parentId": "67:31"
+        },
+        {
+          "id": "67:83",
+          "name": "Row",
+          "type": "FRAME",
+          "parentId": "67:80"
+        },
+        {
+          "id": "67:84",
+          "name": "Tag",
+          "type": "FRAME",
+          "parentId": "67:83"
+        },
+        {
+          "id": "67:86",
+          "name": "Button \u2014 Open",
+          "type": "FRAME",
+          "parentId": "67:83"
+        }
+      ],
+      "truncated": true
+    },
+    "variables.list": {
+      "total": 40,
+      "variables": [
+        {
+          "id": "VariableID:4:18",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:4:17",
+          "valuesByMode": {
+            "4:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "4:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "12:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:4:19",
+          "name": "parity/space-renamed",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:4:17",
+          "valuesByMode": {
+            "4:0": 12,
+            "4:1": 16,
+            "12:1": 16
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:12:14",
+          "name": "parity/new",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:4:17",
+          "valuesByMode": {
+            "4:0": 4,
+            "4:1": 0,
+            "12:1": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:12:15",
+          "name": "parity/batch1",
+          "resolvedType": "STRING",
+          "collectionId": "VariableCollectionId:4:17",
+          "valuesByMode": {
+            "4:0": "String value",
+            "4:1": "String value",
+            "12:1": "String value"
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:12:16",
+          "name": "parity/batch2",
+          "resolvedType": "BOOLEAN",
+          "collectionId": "VariableCollectionId:4:17",
+          "valuesByMode": {
+            "4:0": false,
+            "4:1": false,
+            "12:1": false
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:12:18",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:12:17",
+          "valuesByMode": {
+            "12:2": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:12:20",
+          "name": "sm",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:12:19",
+          "valuesByMode": {
+            "12:3": 4
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:18:16",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:18:15",
+          "valuesByMode": {
+            "18:1": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:21:20",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:21:19",
+          "valuesByMode": {
+            "21:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "21:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:21:21",
+          "name": "parity/space",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:21:19",
+          "valuesByMode": {
+            "21:0": 8,
+            "21:1": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:41:27",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:41:26",
+          "valuesByMode": {
+            "41:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "41:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "53:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:41:28",
+          "name": "parity/space-renamed",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:41:26",
+          "valuesByMode": {
+            "41:0": 12,
+            "41:1": 16,
+            "53:1": 16
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:34",
+          "name": "parity/new",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:41:26",
+          "valuesByMode": {
+            "41:0": 4,
+            "41:1": 0,
+            "53:1": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:35",
+          "name": "parity/batch1",
+          "resolvedType": "STRING",
+          "collectionId": "VariableCollectionId:41:26",
+          "valuesByMode": {
+            "41:0": "String value",
+            "41:1": "String value",
+            "53:1": "String value"
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:36",
+          "name": "parity/batch2",
+          "resolvedType": "BOOLEAN",
+          "collectionId": "VariableCollectionId:41:26",
+          "valuesByMode": {
+            "41:0": false,
+            "41:1": false,
+            "53:1": false
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:38",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:53:37",
+          "valuesByMode": {
+            "53:2": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:79",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:53:78",
+          "valuesByMode": {
+            "53:3": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "53:4": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:80",
+          "name": "parity/space",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:53:78",
+          "valuesByMode": {
+            "53:3": 8,
+            "53:4": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:53:81",
+          "name": "parity/delete",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:53:78",
+          "valuesByMode": {
+            "53:3": 0,
+            "53:4": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:20",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:55:19",
+          "valuesByMode": {
+            "55:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "55:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "55:4": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:21",
+          "name": "parity/space-renamed",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:55:19",
+          "valuesByMode": {
+            "55:0": 12,
+            "55:1": 16,
+            "55:4": 16
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:68",
+          "name": "parity/new",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:55:19",
+          "valuesByMode": {
+            "55:0": 4,
+            "55:1": 0,
+            "55:4": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:69",
+          "name": "parity/batch1",
+          "resolvedType": "STRING",
+          "collectionId": "VariableCollectionId:55:19",
+          "valuesByMode": {
+            "55:0": "String value",
+            "55:1": "String value",
+            "55:4": "String value"
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:70",
+          "name": "parity/batch2",
+          "resolvedType": "BOOLEAN",
+          "collectionId": "VariableCollectionId:55:19",
+          "valuesByMode": {
+            "55:0": false,
+            "55:1": false,
+            "55:4": false
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:55:72",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:55:71",
+          "valuesByMode": {
+            "55:5": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:20",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:59:19",
+          "valuesByMode": {
+            "59:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "59:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "59:4": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:21",
+          "name": "parity/space-renamed",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:59:19",
+          "valuesByMode": {
+            "59:0": 12,
+            "59:1": 16,
+            "59:4": 16
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:72",
+          "name": "parity/new",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:59:19",
+          "valuesByMode": {
+            "59:0": 4,
+            "59:1": 0,
+            "59:4": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:73",
+          "name": "parity/batch1",
+          "resolvedType": "STRING",
+          "collectionId": "VariableCollectionId:59:19",
+          "valuesByMode": {
+            "59:0": "String value",
+            "59:1": "String value",
+            "59:4": "String value"
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:74",
+          "name": "parity/batch2",
+          "resolvedType": "BOOLEAN",
+          "collectionId": "VariableCollectionId:59:19",
+          "valuesByMode": {
+            "59:0": false,
+            "59:1": false,
+            "59:4": false
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:59:76",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:59:75",
+          "valuesByMode": {
+            "59:5": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:61:20",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:61:19",
+          "valuesByMode": {
+            "61:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "61:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:61:21",
+          "name": "parity/space",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:61:19",
+          "valuesByMode": {
+            "61:0": 8,
+            "61:1": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:61:22",
+          "name": "parity/delete",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:61:19",
+          "valuesByMode": {
+            "61:0": 0,
+            "61:1": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:43",
+          "name": "parity/color",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:64:42",
+          "valuesByMode": {
+            "64:0": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            },
+            "64:1": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "64:4": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:44",
+          "name": "parity/space-renamed",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:64:42",
+          "valuesByMode": {
+            "64:0": 12,
+            "64:1": 16,
+            "64:4": 16
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:78",
+          "name": "parity/new",
+          "resolvedType": "FLOAT",
+          "collectionId": "VariableCollectionId:64:42",
+          "valuesByMode": {
+            "64:0": 4,
+            "64:1": 0,
+            "64:4": 0
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:79",
+          "name": "parity/batch1",
+          "resolvedType": "STRING",
+          "collectionId": "VariableCollectionId:64:42",
+          "valuesByMode": {
+            "64:0": "String value",
+            "64:1": "String value",
+            "64:4": "String value"
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:80",
+          "name": "parity/batch2",
+          "resolvedType": "BOOLEAN",
+          "collectionId": "VariableCollectionId:64:42",
+          "valuesByMode": {
+            "64:0": false,
+            "64:1": false,
+            "64:4": false
+          },
+          "scopes": ["ALL_SCOPES"]
+        },
+        {
+          "id": "VariableID:64:82",
+          "name": "color/primary",
+          "resolvedType": "COLOR",
+          "collectionId": "VariableCollectionId:64:81",
+          "valuesByMode": {
+            "64:5": {
+              "r": 0.0784313753247261,
+              "g": 0.38823530077934265,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "scopes": ["ALL_SCOPES"]
+        }
+      ]
+    },
+    "variables.collections": {
+      "collections": [
+        {
+          "id": "VariableCollectionId:4:17",
+          "name": "parity collection 1796308162389",
+          "modes": [
+            {
+              "modeId": "4:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "4:1",
+              "name": "Night"
+            },
+            {
+              "modeId": "12:1",
+              "name": "Contrast"
+            }
+          ],
+          "defaultModeId": "4:0",
+          "variableCount": 5,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:12:13",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "12:0",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "12:0",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:12:17",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "12:2",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "12:2",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:12:19",
+          "name": "spacing",
+          "modes": [
+            {
+              "modeId": "12:3",
+              "name": "Default"
+            }
+          ],
+          "defaultModeId": "12:3",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:18:14",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "18:0",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "18:0",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:18:15",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "18:1",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "18:1",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:21:19",
+          "name": "parity collection 1796308764293",
+          "modes": [
+            {
+              "modeId": "21:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "21:1",
+              "name": "Dark"
+            }
+          ],
+          "defaultModeId": "21:0",
+          "variableCount": 2,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:41:26",
+          "name": "parity collection 1796309228204",
+          "modes": [
+            {
+              "modeId": "41:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "41:1",
+              "name": "Night"
+            },
+            {
+              "modeId": "53:1",
+              "name": "Contrast"
+            }
+          ],
+          "defaultModeId": "41:0",
+          "variableCount": 5,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:53:33",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "53:0",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "53:0",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:53:37",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "53:2",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "53:2",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:53:78",
+          "name": "parity collection 1796309538436",
+          "modes": [
+            {
+              "modeId": "53:3",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "53:4",
+              "name": "Dark"
+            }
+          ],
+          "defaultModeId": "53:3",
+          "variableCount": 3,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:53:82",
+          "name": "parity delete collection 1796309538438",
+          "modes": [
+            {
+              "modeId": "53:5",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "53:5",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:55:19",
+          "name": "parity collection 1796309957004",
+          "modes": [
+            {
+              "modeId": "55:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "55:1",
+              "name": "Night"
+            },
+            {
+              "modeId": "55:4",
+              "name": "Contrast"
+            }
+          ],
+          "defaultModeId": "55:0",
+          "variableCount": 5,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:55:67",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "55:3",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "55:3",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:55:71",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "55:5",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "55:5",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:59:19",
+          "name": "parity collection 1796310417316",
+          "modes": [
+            {
+              "modeId": "59:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "59:1",
+              "name": "Night"
+            },
+            {
+              "modeId": "59:4",
+              "name": "Contrast"
+            }
+          ],
+          "defaultModeId": "59:0",
+          "variableCount": 5,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:59:71",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "59:3",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "59:3",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:59:75",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "59:5",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "59:5",
+          "variableCount": 1,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:61:19",
+          "name": "parity collection 1796314406920",
+          "modes": [
+            {
+              "modeId": "61:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "61:1",
+              "name": "Dark"
+            }
+          ],
+          "defaultModeId": "61:0",
+          "variableCount": 3,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:61:23",
+          "name": "parity delete collection 1796314406926",
+          "modes": [
+            {
+              "modeId": "61:2",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "61:2",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:64:42",
+          "name": "parity collection 1796315358758",
+          "modes": [
+            {
+              "modeId": "64:0",
+              "name": "Mode 1"
+            },
+            {
+              "modeId": "64:1",
+              "name": "Night"
+            },
+            {
+              "modeId": "64:4",
+              "name": "Contrast"
+            }
+          ],
+          "defaultModeId": "64:0",
+          "variableCount": 5,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:64:77",
+          "name": "parity tool collection",
+          "modes": [
+            {
+              "modeId": "64:3",
+              "name": "Mode 1"
+            }
+          ],
+          "defaultModeId": "64:3",
+          "variableCount": 0,
+          "remote": false
+        },
+        {
+          "id": "VariableCollectionId:64:81",
+          "name": "parity tokens",
+          "modes": [
+            {
+              "modeId": "64:5",
+              "name": "Light"
+            }
+          ],
+          "defaultModeId": "64:5",
+          "variableCount": 1,
+          "remote": false
+        }
+      ]
+    },
+    "figma_get_component_for_development_deep": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"_mcp\":\"figma-console-mcp\",\"nodeId\":\"84:35\",\"component\":{\"id\":\"84:35\",\"name\":\"ParityButton\",\"type\":\"COMPONENT\",\"visible\":true,\"layoutMode\":\"NONE\",\"primaryAxisSizingMode\":\"AUTO\",\"counterAxisSizingMode\":\"FIXED\",\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"primaryAxisAlignItems\":\"MIN\",\"counterAxisAlignItems\":\"MIN\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"fills\":[{\"type\":\"SOLID\",\"visible\":false,\"opacity\":1,\"blendMode\":\"NORMAL\",\"color\":{\"r\":1,\"g\":1,\"b\":1},\"boundVariables\":{}}],\"strokeWeight\":1,\"componentPropertyDefinitions\":{\"Label#84:0\":{\"type\":\"TEXT\",\"defaultValue\":\"Label\"}},\"width\":120,\"height\":40,\"children\":[{\"id\":\"84:36\",\"name\":\"Label\",\"type\":\"TEXT\",\"visible\":true,\"layoutSizingHorizontal\":\"FIXED\",\"layoutSizingVertical\":\"FIXED\",\"minWidth\":null,\"maxWidth\":null,\"minHeight\":null,\"maxHeight\":null,\"fills\":[{\"type\":\"SOLID\",\"visible\":true,\"opacity\":1,\"blendMode\":\"NORMAL\",\"color\":{\"r\":0,\"g\":0,\"b\":0},\"boundVariables\":{}}],\"strokeWeight\":1,\"characters\":\"Label\",\"fontSize\":12,\"fontFamily\":\"Inter\",\"fontStyle\":\"Regular\",\"fontWeight\":400,\"lineHeight\":{\"unit\":\"AUTO\"},\"letterSpacing\":{\"unit\":\"PERCENT\",\"value\":0},\"textAlignHorizontal\":\"LEFT\",\"textAlignVertical\":\"TOP\",\"textAutoResize\":\"WIDTH_AND_HEIGHT\",\"width\":31,\"height\":15}],\"_variableMapSize\":43,\"_maxDepthUsed\":10},\"metadata\":{\"purpose\":\"deep_component_development\",\"treeDepth\":10,\"responseSizeKB\":1,\"variablesResolved\":43,\"note\":\"Deep component tree extracted via Plugin API (depth 10). boundVariables are resolved to token names, collections, and codeSyntax. INSTANCE nodes include mainComponent references (key, name, component set). Use this data to generate production-quality, token-aware, accessible code.\"}}"
+        }
+      ]
+    }
+  }
+}

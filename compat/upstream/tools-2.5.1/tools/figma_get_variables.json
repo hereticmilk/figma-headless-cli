@@ -1,0 +1,115 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Read the file's variables (design tokens): collections, modes and values. Returns a compact summary by default; use format 'filtered' with collection/namePattern/mode for specific variables. For code (CSS, Sass, Tailwind, TypeScript) pass export_formats. Works on any plan through the Desktop Bridge.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collection": {
+        "description": "Collection name or ID (case-insensitive substring).",
+        "type": "string"
+      },
+      "enrich": {
+        "description": "Add resolved values, usage and dependencies.",
+        "type": "boolean"
+      },
+      "export_formats": {
+        "description": "Code formats to generate (implies enrich).",
+        "items": {
+          "enum": [
+            "css",
+            "sass",
+            "tailwind",
+            "typescript",
+            "json"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Only needed when the Desktop Bridge isn't connected.",
+        "format": "uri",
+        "type": "string"
+      },
+      "format": {
+        "description": "summary (default; names only), filtered (collection/namePattern/mode; paginated), full (everything; large). Filters imply filtered.",
+        "enum": [
+          "summary",
+          "filtered",
+          "full"
+        ],
+        "type": "string"
+      },
+      "includePublished": {
+        "default": true,
+        "description": "Include variables from published libraries.",
+        "type": "boolean"
+      },
+      "include_dependencies": {
+        "description": "With enrich: the alias dependency graph.",
+        "type": "boolean"
+      },
+      "include_exports": {
+        "description": "With enrich: code examples.",
+        "type": "boolean"
+      },
+      "include_usage": {
+        "description": "With enrich: where each variable is used.",
+        "type": "boolean"
+      },
+      "mode": {
+        "description": "Mode name or ID, e.g. 'Dark'.",
+        "type": "string"
+      },
+      "namePattern": {
+        "description": "Variable name regex or substring, e.g. 'color/brand'.",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page (1-based) for filtered or paginated full results.",
+        "maximum": 9007199254740991,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "pageSize": {
+        "description": "Variables per page (default 50).",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "refreshCache": {
+        "default": false,
+        "description": "Ignore the cache and re-read from Figma.",
+        "type": "boolean"
+      },
+      "resolveAliases": {
+        "default": false,
+        "description": "Add resolvedValuesByMode with final values instead of alias references.",
+        "type": "boolean"
+      },
+      "returnAsLinks": {
+        "default": false,
+        "description": "Return resource links instead of full data (large sets).",
+        "type": "boolean"
+      },
+      "verbosity": {
+        "default": "standard",
+        "description": "Detail per variable: inventory (names/IDs), summary (names/values), standard, full.",
+        "enum": [
+          "inventory",
+          "summary",
+          "standard",
+          "full"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_variables"
+}

@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Add a new mode to an existing Figma variable collection. Modes allow variables to have different values for different contexts (e.g., Light/Dark themes, device sizes). Requires the Desktop Bridge plugin to be running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "The collection ID to add the mode to (e.g., 'VariableCollectionId:123:456'). Get this from figma_get_variables.",
+        "type": "string"
+      },
+      "modeName": {
+        "description": "The name for the new mode (e.g., 'Dark', 'Mobile', 'High Contrast').",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collectionId",
+      "modeName"
+    ],
+    "type": "object"
+  },
+  "name": "figma_add_mode"
+}

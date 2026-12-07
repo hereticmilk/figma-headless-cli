@@ -1,0 +1,6 @@
+node_modules/
+# Build output: npm run gen in compat/ writes them; code uses compat fullContract().
+compat/spec/openapi.compat.yaml
+compat/spec/openapi.full.yaml
+docs/REFERENCE.md
+dist/

@@ -1,0 +1,111 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Render Code Connect snippets on Figma's servers with your repo's @figma/code-connect CLI, to see what Dev Mode will show before or after publishing. mode: \"instances\" renders the instances in a frame or selection with their top-level property values; mode: \"combinations\" renders property combinations of the components in the given Code Connect files. This runs the CLI installed in your repo (code from that folder) with FIGMA_ACCESS_TOKEN from the server environment, and sends the template source and property values to Figma (api.figma.com) for rendering; the first run asks the person to confirm. Values with commas, nested-instance overrides and slot contents can't be passed to the CLI, so those snippets are marked approximate. Needs CLI 1.5+. Call this tool directly. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "budgetMs": {
+        "description": "Instances mode: wall-clock budget; the rest is rendered locally. Default 60000.",
+        "maximum": 120000,
+        "minimum": 10000,
+        "type": "integer"
+      },
+      "configPath": {
+        "description": "figma.config.json to use (repo-relative). Default: <project>/figma.config.json.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "figmaUrl": {
+        "description": "Figma node URL with node-id, e.g. https://www.figma.com/design/<key>/<name>?node-id=42-100",
+        "maxLength": 2048,
+        "pattern": "^https:\\/\\/",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Instances mode with nodeId: the file it is in. Default: the active file.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "files": {
+        "description": "Repo-relative Code Connect files of the project (at most 20). Default: every file the project's include matches.",
+        "items": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 20,
+        "minItems": 1,
+        "type": "array"
+      },
+      "label": {
+        "description": "Which Code Connect label to render (the CLI has no --label for preview; this picks docs and the config label for the run).",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "maxCombinations": {
+        "description": "Combinations mode. Default 100.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxRuns": {
+        "description": "Instances mode: CLI runs (one per distinct set of property values). Default 10.",
+        "maximum": 20,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "mode": {
+        "description": "\"instances\": the instances in nodeId / figmaUrl / the selection; \"combinations\": property combinations of the components in files.",
+        "enum": [
+          "instances",
+          "combinations"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Instances mode: a frame, instance, component or set. Default: the current selection.",
+        "maxLength": 64,
+        "pattern": "^I?\\d+[:-]\\d+(;\\d+[:-]\\d+)*$",
+        "type": "string"
+      },
+      "project": {
+        "description": "Code Connect project folder inside repoRoot, where figma.config.json lives (the folder you'd run `figma connect` in). Default: repoRoot.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "properties": {
+        "description": "Combinations mode: Figma property names to vary (others use defaults). Default: all.",
+        "items": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[^-]",
+          "type": "string"
+        },
+        "maxItems": 10,
+        "type": "array"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "unique": {
+        "description": "Combinations mode: report each distinct snippet once (--unique). Default true.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "type": "object"
+  },
+  "name": "figma_preview_code_connect"
+}

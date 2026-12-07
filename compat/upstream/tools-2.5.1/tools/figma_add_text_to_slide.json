@@ -1,0 +1,97 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Add a new text element to a specific slide. Supports custom fonts, colors, alignment, and text formatting.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "color": {
+        "description": "Text fill color as hex (e.g., '#FFFFFF')",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "fontFamily": {
+        "default": "Inter",
+        "description": "Font family (e.g., 'Manrope', 'IBM Plex Sans')",
+        "type": "string"
+      },
+      "fontSize": {
+        "default": 24,
+        "description": "Font size in pixels",
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "fontStyle": {
+        "default": "Regular",
+        "description": "Font style/weight (e.g., 'Bold', 'SemiBold', 'Medium')",
+        "type": "string"
+      },
+      "letterSpacing": {
+        "description": "Letter spacing in pixels",
+        "type": "number"
+      },
+      "lineHeight": {
+        "description": "Line height in pixels",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "number"
+      },
+      "slideId": {
+        "description": "The node ID of the slide",
+        "maxLength": 50,
+        "type": "string"
+      },
+      "text": {
+        "description": "The text content",
+        "maxLength": 10000,
+        "type": "string"
+      },
+      "textAlign": {
+        "description": "Horizontal text alignment",
+        "enum": [
+          "LEFT",
+          "CENTER",
+          "RIGHT"
+        ],
+        "type": "string"
+      },
+      "textCase": {
+        "description": "Text case transformation",
+        "enum": [
+          "ORIGINAL",
+          "UPPER",
+          "LOWER",
+          "TITLE"
+        ],
+        "type": "string"
+      },
+      "width": {
+        "description": "Text box width for wrapping. When set, enables text wrapping.",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "default": 100,
+        "description": "X position",
+        "type": "number"
+      },
+      "y": {
+        "default": 100,
+        "description": "Y position",
+        "type": "number"
+      }
+    },
+    "required": [
+      "slideId",
+      "text"
+    ],
+    "type": "object"
+  },
+  "name": "figma_add_text_to_slide"
+}

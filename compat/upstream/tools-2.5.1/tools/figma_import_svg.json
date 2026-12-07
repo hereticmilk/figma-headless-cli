@@ -1,0 +1,309 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Import SVG markup as editable vector layers: one SVG or a batch (Local Mode can also read .svg files or a whole folder). Use it for icons, logos and illustrations, and to draw new ones: write the SVG yourself (give it a viewBox, use paths instead of <text>, and fill=\"currentColor\" or stroke=\"currentColor\" for single-color icons) and import it. This covers Figma's generate_vector_illustration without AI credits.\n- size: fit inside size×size (icons: 16, 20, 24). With asComponent, icons get an exact size×size frame with the art centered. width/height: fit within, keeping the aspect ratio.\n- asComponent: make each SVG an icon component whose artwork scales with the instance. variants.pattern builds component sets from names, e.g. \"{name}-{Size}\" or \"{Size}/{Style}/{name}\".\n- color: bind currentColor paints (or every paint of a single-color icon) to a COLOR variable, or set a color. Multi-color art is left alone unless color.apply is \"all\".\n- flatten: merge an icon into one vector, so later updates keep instance overrides.\n- A component with the same name is updated in place by default, so its instances get the new artwork. The person is asked first when it has instances or is published, and a restore version is saved first. onExisting and keepOverrides change this.\nScripts, foreignObject and external links are removed. SVGs Figma can't read are reported with the reason; the rest of the batch still imports. dryRun previews names, sets and updates without changing Figma. Design files support everything; FigJam and Slides import plain vectors. Check the result with figma_capture_screenshot. Call this tool directly.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "asComponent": {
+        "description": "Make each SVG a component (Design files only). Default false; implied by variants.",
+        "type": "boolean"
+      },
+      "color": {
+        "properties": {
+          "apply": {
+            "description": "auto (default): currentColor paints, else every paint of a single-color SVG. currentColor: only currentColor paints. all: every solid paint.",
+            "enum": [
+              "auto",
+              "currentColor",
+              "all"
+            ],
+            "type": "string"
+          },
+          "targets": {
+            "description": "Which paints to recolor. Default both.",
+            "items": {
+              "enum": [
+                "fills",
+                "strokes"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": "array"
+          },
+          "value": {
+            "description": "Literal color instead of a variable (hex or CSS color).",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "variable": {
+            "description": "Local COLOR variable by name ('icon/default' or 'Collection/icon/default') or id.",
+            "maxLength": 300,
+            "type": "string"
+          },
+          "variableKey": {
+            "description": "Key of a COLOR variable in a library this file uses (from figma_get_library_variables). Imported automatically.",
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "description": {
+        "description": "Description for every component or component set created or updated.",
+        "maxLength": 2000,
+        "type": "string"
+      },
+      "directory": {
+        "description": "Local Mode only: absolute path of a folder of .svg files.",
+        "maxLength": 4096,
+        "type": "string"
+      },
+      "dryRun": {
+        "description": "Report names, sets, updates and problems without changing Figma. Default false.",
+        "type": "boolean"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file. Rejected in Cloud Mode.",
+        "maxLength": 100,
+        "type": "string"
+      },
+      "flatten": {
+        "description": "Merge all layers into one vector named 'Vector' when they share the same paint and stroke. Default false.",
+        "type": "boolean"
+      },
+      "focus": {
+        "description": "Select the result and scroll to it when it's on the current page. Default true.",
+        "type": "boolean"
+      },
+      "force": {
+        "description": "Re-apply artwork even when it matches the last import (e.g. after manual edits in Figma). Default false.",
+        "type": "boolean"
+      },
+      "height": {
+        "description": "Fit within this height, keeping aspect ratio.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "number"
+      },
+      "keepOverrides": {
+        "description": "Only update components whose layer structure is unchanged, so instance overrides survive; skip the rest. Default false.",
+        "type": "boolean"
+      },
+      "layout": {
+        "properties": {
+          "columns": {
+            "description": "Default min(count, 12).",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "container": {
+            "description": "auto (default): a section for components, an auto-layout frame for vectors, none for a single SVG or an auto-layout parent.",
+            "enum": [
+              "auto",
+              "section",
+              "frame",
+              "none"
+            ],
+            "type": "string"
+          },
+          "containerName": {
+            "description": "Default 'Icons' for components, 'SVG import' for vectors. An existing section/frame with this name in the parent is reused.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "gap": {
+            "description": "Default 24.",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "padding": {
+            "description": "Default 40.",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "limit": {
+        "description": "Import about this many files of directory per call (variant sets are never split). Default 200.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "matchScope": {
+        "description": "Where to look for existing components with the same name. Default file.",
+        "enum": [
+          "page",
+          "file"
+        ],
+        "type": "string"
+      },
+      "name": {
+        "description": "Name for a single SVG (when exactly one is given).",
+        "maxLength": 200,
+        "type": "string"
+      },
+      "namePrefix": {
+        "description": "Prepended to every name, e.g. 'Icon/' to file components in a folder.",
+        "maxLength": 100,
+        "type": "string"
+      },
+      "offset": {
+        "description": "Paging through a big folder: start at this file index. Use remaining.nextOffset from the previous call. Default 0.",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "onExisting": {
+        "description": "When a component or set with the same name exists: update its artwork in place (default; instances update), skip, or create a duplicate.",
+        "enum": [
+          "update",
+          "skip",
+          "duplicate"
+        ],
+        "type": "string"
+      },
+      "parentId": {
+        "description": "Frame, section, group, page or slide to put the result in. Default: current page (Slides: the focused slide).",
+        "maxLength": 500,
+        "type": "string"
+      },
+      "paths": {
+        "description": "Local Mode only: absolute paths of .svg files.",
+        "items": {
+          "maxLength": 4096,
+          "type": "string"
+        },
+        "maxItems": 500,
+        "type": "array"
+      },
+      "recursive": {
+        "description": "Include subfolders of directory (up to 6 levels). Default false.",
+        "type": "boolean"
+      },
+      "resumeRunId": {
+        "description": "After an interrupted import: the incomplete.runId it returned. SVGs that run already imported are reported, not imported twice.",
+        "pattern": "^[0-9a-f]{12}$",
+        "type": "string"
+      },
+      "scaleStrokes": {
+        "description": "Scale stroke widths with the artwork when fitting (default true). false keeps stroke widths.",
+        "type": "boolean"
+      },
+      "size": {
+        "description": "Fit inside a size×size box, keeping aspect ratio. With asComponent the component frame is exactly size×size, art centered.",
+        "maximum": 4096,
+        "minimum": 1,
+        "type": "number"
+      },
+      "svgs": {
+        "description": "SVGs given as markup (16 MB in total per call).",
+        "items": {
+          "properties": {
+            "description": {
+              "description": "Component description (asComponent only).",
+              "maxLength": 2000,
+              "type": "string"
+            },
+            "markup": {
+              "description": "SVG markup, starting with <svg (an <?xml?> prolog is fine).",
+              "maxLength": 5242880,
+              "minLength": 1,
+              "type": "string"
+            },
+            "name": {
+              "description": "Layer/component name. Default: the SVG's <title>, else 'SVG'.",
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          "required": [
+            "markup"
+          ],
+          "type": "object"
+        },
+        "maxItems": 200,
+        "type": "array"
+      },
+      "variants": {
+        "description": "Build component sets: SVGs whose names share {name} become variants of one set.",
+        "properties": {
+          "axes": {
+            "description": "Optional allowed values per axis, to disambiguate and order variants.",
+            "items": {
+              "properties": {
+                "name": {
+                  "maxLength": 50,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "values": {
+                  "description": "Allowed values in display order; the first value is the default variant.",
+                  "items": {
+                    "maxLength": 50,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "maxItems": 50,
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "name",
+                "values"
+              ],
+              "type": "object"
+            },
+            "maxItems": 6,
+            "type": "array"
+          },
+          "pattern": {
+            "description": "Template over each name (or file path relative to directory, without .svg): {name} plus one {Axis} per variant property, e.g. '{name}-{Size}', '{name}_{Style}', '{Size}/{Style}/{name}'.",
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object"
+      },
+      "verbose": {
+        "description": "Return full details for every item, not only problems and updates. Default false.",
+        "type": "boolean"
+      },
+      "width": {
+        "description": "Fit within this width, keeping aspect ratio.",
+        "maximum": 8192,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X of the result (one SVG) or of the new container, relative to the parent. Default: clear space.",
+        "maximum": 1000000,
+        "minimum": -1000000,
+        "type": "number"
+      },
+      "y": {
+        "maximum": 1000000,
+        "minimum": -1000000,
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_import_svg"
+}

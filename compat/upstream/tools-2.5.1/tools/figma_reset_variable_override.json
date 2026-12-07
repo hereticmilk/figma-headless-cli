@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Put a variable in an extended collection back to the value it inherits, removing the extension's override. Without modeId, resets every mode; with modeId, only that mode. Get ids from figma_get_variables filtered by the extension (overriddenModeIds).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "The extended collection's id.",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file without changing the active file.",
+        "type": "string"
+      },
+      "modeId": {
+        "description": "One of the extension's mode ids (omit to reset every mode).",
+        "type": "string"
+      },
+      "variableId": {
+        "description": "The variable's id.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collectionId",
+      "variableId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_reset_variable_override"
+}

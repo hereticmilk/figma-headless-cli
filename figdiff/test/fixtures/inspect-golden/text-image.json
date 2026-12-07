@@ -1,0 +1,82 @@
+{
+  "fixtureVersion": 2,
+  "editorVersion": "126.7.10",
+  "pluginApiVersion": "1.132.0",
+  "captureStatus": "synthetic-reference",
+  "description": "Mixed-text layer and stable image identity: unsupported mixed styles stay explicit projection evidence instead of a fabricated font declaration, and image fills compare by stable reference rather than a temporary signed URL.",
+  "provenance": {
+    "css": {
+      "method": "synthetic-reference",
+      "note": "Hand-authored regression reference for projectSnapshot. A real getCSSAsync() capture recorded with scripts/inspect-golden-capture must replace it before normative acceptance."
+    },
+    "localAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real .fig capture of this node yet."
+    },
+    "remoteAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real REST capture of this node yet."
+    }
+  },
+  "nodes": [
+    {
+      "id": "container",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "container",
+      "input": {
+        "layout": { "state": "value", "value": { "mode": "horizontal", "wrap": "no-wrap", "itemSpacing": null, "counterAxisSpacing": null, "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 }, "primaryAxisAlign": "min", "counterAxisAlign": "min" } }
+      }
+    },
+    {
+      "id": "title",
+      "parentId": "container",
+      "type": "TEXT",
+      "name": "title",
+      "text": { "state": "value", "value": "Hello" },
+      "projectionEvidence": [{ "feature": "text-mixed-styles", "fingerprint": "sha256:2222222222222222222222222222222222222222222222222222222222222222" }],
+      "input": {
+        "size": { "state": "value", "value": { "x": 120, "y": 24 } },
+        "sizing": { "state": "value", "value": { "horizontal": "fill", "vertical": "fixed", "grow": null, "align": null, "positioning": "auto" } },
+        "fills": { "state": "value", "value": [
+          { "kind": "solid", "visible": true, "opacity": 1, "blendMode": "normal", "color": { "r": 0, "g": 1, "b": 0, "a": 1 }, "gradientStops": null, "gradientTransform": null, "imageRef": null, "scaleMode": null },
+          { "kind": "image", "visible": false, "opacity": 1, "blendMode": "normal", "color": null, "gradientStops": null, "gradientTransform": null, "imageRef": "sha256:stable-image", "scaleMode": "fill" }
+        ] },
+        "typography": { "state": "value", "value": { "fontFamily": "Inter", "fontStyle": "Italic", "fontSize": 16, "fontWeight": 600, "lineHeight": { "unit": "percent", "value": 120 }, "letterSpacing": { "unit": "pixels", "value": 0.5 }, "textCase": "upper", "textDecoration": "underline", "alignHorizontal": "center", "alignVertical": "top", "autoResize": "none", "mixed": true } },
+        "opacity": { "state": "value", "value": 0.75 },
+        "blendMode": { "state": "value", "value": "multiply" },
+        "visible": { "state": "value", "value": false }
+      }
+    },
+    {
+      "id": "image",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "image",
+      "input": {
+        "fills": { "state": "value", "value": [{ "kind": "image", "visible": true, "opacity": 1, "blendMode": "normal", "color": null, "gradientStops": null, "gradientTransform": null, "imageRef": "sha256:stable-image", "scaleMode": "fill" }] }
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "node": "title",
+      "css": [
+        ["visible", "false"],
+        ["height", "24px"],
+        ["flex", "1 0 0"],
+        ["color", "#00ff00"],
+        ["opacity", "0.75"],
+        ["mix-blend-mode", "multiply"],
+        ["text", "Hello"]
+      ],
+      "unsupportedFeatures": ["text-mixed-styles"]
+    },
+    {
+      "node": "image",
+      "css": [
+        ["background", "url(\"figma-image:sha256:stable-image\")"]
+      ]
+    }
+  ]
+}

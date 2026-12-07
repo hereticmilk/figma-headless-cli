@@ -1,0 +1,15 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "List all Figma files currently connected via the Desktop Bridge plugin. Shows which files have the plugin open, each file's editorType (figma = Design, figjam, slides, dev) and which one is the active target for tool calls. Variable and library tools need a Design file. Use figma_navigate to switch between files. WebSocket multi-client mode — each file with the Desktop Bridge plugin maintains its own connection.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {},
+    "type": "object"
+  },
+  "name": "figma_list_open_files"
+}

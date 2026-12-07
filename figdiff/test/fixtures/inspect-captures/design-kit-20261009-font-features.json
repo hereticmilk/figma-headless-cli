@@ -1,0 +1,1386 @@
+{
+  "captureSchemaVersion": 2,
+  "captureStatus": "captured",
+  "pluginApiVersion": "1.0.0",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-10-09T13:04:04.855Z",
+      "documentColorProfile": "DISPLAY_P3"
+    },
+    "enrichment": {
+      "method": "plugin-read-only-selection-metadata",
+      "description": "Original Plugin properties and selected-binding alias dependencies; not normalized values or a REST revision assertion.",
+      "limits": {
+        "variablesPerNode": 128,
+        "ancestorsPerNode": 32,
+        "metadataDepth": 16,
+        "metadataEntries": 8192
+      }
+    }
+  },
+  "captures": [
+    {
+      "capturedNodeId": "I11948:17535;5626:4374;1932:1443",
+      "name": "text",
+      "type": "TEXT",
+      "css": [
+        [
+          "color",
+          "var(--text-onEmphasis-default, color(display-p3 0.9961 0.9961 0.9961))"
+        ],
+        [
+          "text-align",
+          "center"
+        ],
+        [
+          "font-feature-settings",
+          "'liga' off, 'clig' off"
+        ],
+        [
+          "font-family",
+          "Roboto"
+        ],
+        [
+          "font-size",
+          "14px"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "18px /* 128.571% */"
+        ],
+        [
+          "letter-spacing",
+          "0.4px"
+        ],
+        [
+          "text-transform",
+          "uppercase"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+            }
+          ]
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "effects": [],
+        "openTypeFeatures": {
+          "LIGA": false,
+          "CLIG": false
+        },
+        "visible": true,
+        "opacity": 1,
+        "fontName": {
+          "family": "Roboto",
+          "style": "Medium",
+          "variationSettings": {
+            "wdth": 100,
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "fontWeight": 500,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0.4000000059604645
+        },
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        },
+        "textCase": "UPPER",
+        "textDecoration": "NONE",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "layoutMode": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 36,
+        "height": 18,
+        "x": 24,
+        "y": 7,
+        "constraints": {
+          "horizontal": "SCALE",
+          "vertical": "SCALE"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            24
+          ],
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {
+          "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+        }
+      },
+      "ancestors": [
+        {
+          "id": "I11948:17535;5626:4374",
+          "name": "Button",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 84,
+            "height": 32,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "I11948:17535;5626:1325",
+          "name": "content",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 1,
+            "layoutAlign": "INHERIT",
+            "width": 272,
+            "height": 156,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "11948:17535",
+          "name": "info-banner",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 328,
+            "height": 188,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+            }
+          }
+        },
+        {
+          "id": "11948:17175",
+          "name": "Section 1",
+          "type": "SECTION",
+          "properties": {
+            "visible": true,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": 1518,
+            "height": 1729,
+            "explicitVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            },
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/641:789": "476:20"
+            }
+          }
+        },
+        {
+          "id": "2349:872",
+          "name": "    ❖ Banner",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [
+        {
+          "id": "VariableID:0000000000000000000000000000000000000062/478:570",
+          "name": "text/onEmphasis/default",
+          "key": "0000000000000000000000000000000000000062",
+          "collectionId": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "resolvedType": "COLOR",
+          "remote": true,
+          "codeSyntax": {},
+          "webSyntax": null,
+          "valuesByMode": {
+            "476:19": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927,
+              "a": 1
+            },
+            "476:20": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "aliasIds": []
+        }
+      ],
+      "variableCollections": [
+        {
+          "id": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "name": "Blue Theme",
+          "key": "0000000000000000000000000000000000000073",
+          "remote": true,
+          "defaultModeId": "476:19",
+          "modes": [
+            {
+              "name": "Light",
+              "modeId": "476:19"
+            },
+            {
+              "name": "Dark",
+              "modeId": "476:20"
+            }
+          ]
+        }
+      ],
+      "variableCapture": {
+        "rootIds": [
+          "VariableID:0000000000000000000000000000000000000062/478:570"
+        ],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    },
+    {
+      "capturedNodeId": "I11948:17536;5626:4381;1932:1443",
+      "name": "text",
+      "type": "TEXT",
+      "css": [
+        [
+          "color",
+          "var(--text-onEmphasis-default, color(display-p3 0.9961 0.9961 0.9961))"
+        ],
+        [
+          "text-align",
+          "center"
+        ],
+        [
+          "font-feature-settings",
+          "'liga' off, 'clig' off"
+        ],
+        [
+          "font-family",
+          "Roboto"
+        ],
+        [
+          "font-size",
+          "14px"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "18px /* 128.571% */"
+        ],
+        [
+          "letter-spacing",
+          "0.4px"
+        ],
+        [
+          "text-transform",
+          "uppercase"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+            }
+          ]
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "effects": [],
+        "openTypeFeatures": {
+          "LIGA": false,
+          "CLIG": false
+        },
+        "visible": true,
+        "opacity": 1,
+        "fontName": {
+          "family": "Roboto",
+          "style": "Medium",
+          "variationSettings": {
+            "wdth": 100,
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "fontWeight": 500,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0.4000000059604645
+        },
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        },
+        "textCase": "UPPER",
+        "textDecoration": "NONE",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "layoutMode": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 36,
+        "height": 18,
+        "x": 24,
+        "y": 7,
+        "constraints": {
+          "horizontal": "SCALE",
+          "vertical": "SCALE"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            24
+          ],
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {
+          "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+        }
+      },
+      "ancestors": [
+        {
+          "id": "I11948:17536;5626:4381",
+          "name": "Button",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 84,
+            "height": 32,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "I11948:17536;5626:1335",
+          "name": "content",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 1,
+            "layoutAlign": "INHERIT",
+            "width": 272,
+            "height": 156,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "11948:17536",
+          "name": "info-banner",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 328,
+            "height": 188,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+            }
+          }
+        },
+        {
+          "id": "11948:17175",
+          "name": "Section 1",
+          "type": "SECTION",
+          "properties": {
+            "visible": true,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": 1518,
+            "height": 1729,
+            "explicitVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            },
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/641:789": "476:20"
+            }
+          }
+        },
+        {
+          "id": "2349:872",
+          "name": "    ❖ Banner",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [
+        {
+          "id": "VariableID:0000000000000000000000000000000000000062/478:570",
+          "name": "text/onEmphasis/default",
+          "key": "0000000000000000000000000000000000000062",
+          "collectionId": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "resolvedType": "COLOR",
+          "remote": true,
+          "codeSyntax": {},
+          "webSyntax": null,
+          "valuesByMode": {
+            "476:19": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927,
+              "a": 1
+            },
+            "476:20": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "aliasIds": []
+        }
+      ],
+      "variableCollections": [
+        {
+          "id": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "name": "Blue Theme",
+          "key": "0000000000000000000000000000000000000073",
+          "remote": true,
+          "defaultModeId": "476:19",
+          "modes": [
+            {
+              "name": "Light",
+              "modeId": "476:19"
+            },
+            {
+              "name": "Dark",
+              "modeId": "476:20"
+            }
+          ]
+        }
+      ],
+      "variableCapture": {
+        "rootIds": [
+          "VariableID:0000000000000000000000000000000000000062/478:570"
+        ],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    },
+    {
+      "capturedNodeId": "I11948:17537;5626:4378;1932:1443",
+      "name": "text",
+      "type": "TEXT",
+      "css": [
+        [
+          "color",
+          "var(--text-onEmphasis-default, color(display-p3 0.9961 0.9961 0.9961))"
+        ],
+        [
+          "text-align",
+          "center"
+        ],
+        [
+          "font-feature-settings",
+          "'liga' off, 'clig' off"
+        ],
+        [
+          "font-family",
+          "Roboto"
+        ],
+        [
+          "font-size",
+          "14px"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "18px /* 128.571% */"
+        ],
+        [
+          "letter-spacing",
+          "0.4px"
+        ],
+        [
+          "text-transform",
+          "uppercase"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+            }
+          ]
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "effects": [],
+        "openTypeFeatures": {
+          "LIGA": false,
+          "CLIG": false
+        },
+        "visible": true,
+        "opacity": 1,
+        "fontName": {
+          "family": "Roboto",
+          "style": "Medium",
+          "variationSettings": {
+            "wdth": 100,
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "fontWeight": 500,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0.4000000059604645
+        },
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        },
+        "textCase": "UPPER",
+        "textDecoration": "NONE",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "layoutMode": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 36,
+        "height": 18,
+        "x": 24,
+        "y": 7,
+        "constraints": {
+          "horizontal": "SCALE",
+          "vertical": "SCALE"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            24
+          ],
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {
+          "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+        }
+      },
+      "ancestors": [
+        {
+          "id": "I11948:17537;5626:4378",
+          "name": "Button",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 84,
+            "height": 32,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "I11948:17537;5626:1345",
+          "name": "content",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 1,
+            "layoutAlign": "INHERIT",
+            "width": 272,
+            "height": 156,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "11948:17537",
+          "name": "info-banner",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 328,
+            "height": 188,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+            }
+          }
+        },
+        {
+          "id": "11948:17175",
+          "name": "Section 1",
+          "type": "SECTION",
+          "properties": {
+            "visible": true,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": 1518,
+            "height": 1729,
+            "explicitVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            },
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/641:789": "476:20"
+            }
+          }
+        },
+        {
+          "id": "2349:872",
+          "name": "    ❖ Banner",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [
+        {
+          "id": "VariableID:0000000000000000000000000000000000000062/478:570",
+          "name": "text/onEmphasis/default",
+          "key": "0000000000000000000000000000000000000062",
+          "collectionId": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "resolvedType": "COLOR",
+          "remote": true,
+          "codeSyntax": {},
+          "webSyntax": null,
+          "valuesByMode": {
+            "476:19": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927,
+              "a": 1
+            },
+            "476:20": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "aliasIds": []
+        }
+      ],
+      "variableCollections": [
+        {
+          "id": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "name": "Blue Theme",
+          "key": "0000000000000000000000000000000000000073",
+          "remote": true,
+          "defaultModeId": "476:19",
+          "modes": [
+            {
+              "name": "Light",
+              "modeId": "476:19"
+            },
+            {
+              "name": "Dark",
+              "modeId": "476:20"
+            }
+          ]
+        }
+      ],
+      "variableCapture": {
+        "rootIds": [
+          "VariableID:0000000000000000000000000000000000000062/478:570"
+        ],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    },
+    {
+      "capturedNodeId": "I11948:17538;5626:4384;1932:1443",
+      "name": "text",
+      "type": "TEXT",
+      "css": [
+        [
+          "color",
+          "var(--text-onEmphasis-default, color(display-p3 0.9961 0.9961 0.9961))"
+        ],
+        [
+          "text-align",
+          "center"
+        ],
+        [
+          "font-feature-settings",
+          "'liga' off, 'clig' off"
+        ],
+        [
+          "font-family",
+          "Roboto"
+        ],
+        [
+          "font-size",
+          "14px"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "18px /* 128.571% */"
+        ],
+        [
+          "letter-spacing",
+          "0.4px"
+        ],
+        [
+          "text-transform",
+          "uppercase"
+        ]
+      ],
+      "properties": {
+        "boundVariables": {
+          "fills": [
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+            }
+          ]
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927
+            },
+            "boundVariables": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:0000000000000000000000000000000000000062/478:570"
+              }
+            }
+          }
+        ],
+        "strokes": [],
+        "effects": [],
+        "openTypeFeatures": {
+          "LIGA": false,
+          "CLIG": false
+        },
+        "visible": true,
+        "opacity": 1,
+        "fontName": {
+          "family": "Roboto",
+          "style": "Medium",
+          "variationSettings": {
+            "wdth": 100,
+            "wght": 500
+          }
+        },
+        "fontSize": 14,
+        "fontWeight": 500,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0.4000000059604645
+        },
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        },
+        "textCase": "UPPER",
+        "textDecoration": "NONE",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "layoutMode": null,
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG",
+        "layoutPositioning": "AUTO",
+        "layoutWrap": null,
+        "layoutGrow": 0,
+        "layoutAlign": "INHERIT",
+        "primaryAxisAlignItems": null,
+        "counterAxisAlignItems": null,
+        "counterAxisAlignContent": null,
+        "itemSpacing": null,
+        "counterAxisSpacing": null,
+        "paddingTop": null,
+        "paddingRight": null,
+        "paddingBottom": null,
+        "paddingLeft": null,
+        "width": 36,
+        "height": 18,
+        "x": 24,
+        "y": 7,
+        "constraints": {
+          "horizontal": "SCALE",
+          "vertical": "SCALE"
+        },
+        "relativeTransform": [
+          [
+            1,
+            0,
+            24
+          ],
+          [
+            0,
+            1,
+            7
+          ]
+        ],
+        "explicitVariableModes": {},
+        "resolvedVariableModes": {
+          "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+        }
+      },
+      "ancestors": [
+        {
+          "id": "I11948:17538;5626:4384",
+          "name": "Button",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 84,
+            "height": 32,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "I11948:17538;5626:1355",
+          "name": "content",
+          "type": "FRAME",
+          "properties": {
+            "visible": true,
+            "layoutMode": "VERTICAL",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 1,
+            "layoutAlign": "INHERIT",
+            "width": 272,
+            "height": 156,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0"
+            }
+          }
+        },
+        {
+          "id": "11948:17538",
+          "name": "info-banner",
+          "type": "INSTANCE",
+          "properties": {
+            "visible": true,
+            "layoutMode": "HORIZONTAL",
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG",
+            "layoutPositioning": "AUTO",
+            "layoutWrap": "NO_WRAP",
+            "layoutGrow": 0,
+            "layoutAlign": "INHERIT",
+            "width": 328,
+            "height": 188,
+            "explicitVariableModes": {},
+            "resolvedVariableModes": {
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19"
+            }
+          }
+        },
+        {
+          "id": "11948:17175",
+          "name": "Section 1",
+          "type": "SECTION",
+          "properties": {
+            "visible": true,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": 1518,
+            "height": 1729,
+            "explicitVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13"
+            },
+            "resolvedVariableModes": {
+              "VariableCollectionId:0000000000000000000000000000000000000059/3124:7574": "2003:13",
+              "VariableCollectionId:11739:11": "11739:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/476:37380": "476:19",
+              "VariableCollectionId:000000000000000000000000000000000000100e/1:15": "1:0",
+              "VariableCollectionId:0000000000000000000000000000000000000073/641:789": "476:20"
+            }
+          }
+        },
+        {
+          "id": "2349:872",
+          "name": "    ❖ Banner",
+          "type": "PAGE",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": {
+              "VariableCollectionId:2031:431": "13:3"
+            },
+            "resolvedVariableModes": null
+          }
+        },
+        {
+          "id": "0:0",
+          "name": "Example Design Kit / Web v: 1.22",
+          "type": "DOCUMENT",
+          "properties": {
+            "visible": null,
+            "layoutMode": null,
+            "layoutSizingHorizontal": null,
+            "layoutSizingVertical": null,
+            "layoutPositioning": null,
+            "layoutWrap": null,
+            "layoutGrow": null,
+            "layoutAlign": null,
+            "width": null,
+            "height": null,
+            "explicitVariableModes": null,
+            "resolvedVariableModes": null
+          }
+        }
+      ],
+      "ancestorContextComplete": true,
+      "variables": [
+        {
+          "id": "VariableID:0000000000000000000000000000000000000062/478:570",
+          "name": "text/onEmphasis/default",
+          "key": "0000000000000000000000000000000000000062",
+          "collectionId": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "resolvedType": "COLOR",
+          "remote": true,
+          "codeSyntax": {},
+          "webSyntax": null,
+          "valuesByMode": {
+            "476:19": {
+              "r": 0.9960784316062927,
+              "g": 0.9960784316062927,
+              "b": 0.9960784316062927,
+              "a": 1
+            },
+            "476:20": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "aliasIds": []
+        }
+      ],
+      "variableCollections": [
+        {
+          "id": "VariableCollectionId:0000000000000000000000000000000000000073/476:37380",
+          "name": "Blue Theme",
+          "key": "0000000000000000000000000000000000000073",
+          "remote": true,
+          "defaultModeId": "476:19",
+          "modes": [
+            {
+              "name": "Light",
+              "modeId": "476:19"
+            },
+            {
+              "name": "Dark",
+              "modeId": "476:20"
+            }
+          ]
+        }
+      ],
+      "variableCapture": {
+        "rootIds": [
+          "VariableID:0000000000000000000000000000000000000062/478:570"
+        ],
+        "unavailableBindingFields": [],
+        "skippedVariableIds": [],
+        "inaccessibleVariableIds": [],
+        "inaccessibleCollectionIds": [],
+        "complete": true
+      },
+      "metadataLimitReached": false
+    }
+  ]
+}

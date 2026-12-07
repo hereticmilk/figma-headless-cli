@@ -1,0 +1,81 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a complete design token structure in one operation: collection, modes, and all variables. Ideal for importing CSS custom properties or design tokens into Figma. Values may be literals OR DTCG-style brace references ('{color.blue.600}', or set-qualified '{primitives.color.blue.600}') that resolve to variable ALIASES — first against variables created in this same call, then against existing local variables. Unresolvable references skip that value with a per-item warning (the rest of the batch still applies), so semantic collections referencing primitives no longer need raw figma_execute. Requires Desktop Bridge plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionName": {
+        "description": "Name for the token collection (e.g., 'Brand Tokens')",
+        "type": "string"
+      },
+      "modes": {
+        "description": "Mode names (first becomes default). Example: ['Light', 'Dark']",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4,
+        "minItems": 1,
+        "type": "array"
+      },
+      "tokens": {
+        "description": "Token definitions (1-100)",
+        "items": {
+          "properties": {
+            "description": {
+              "description": "Optional description",
+              "type": "string"
+            },
+            "name": {
+              "description": "Token name (e.g., 'color/primary')",
+              "type": "string"
+            },
+            "resolvedType": {
+              "description": "Token type. TIMING values are seconds (a number like 0.3, or '300ms' / '0.3s'). EASING values are 'cubic-bezier(x1, y1, x2, y2)', a Figma easing name (EASE_IN, EASE_OUT, EASE_IN_AND_OUT, LINEAR, EASE_IN_BACK, EASE_OUT_BACK, EASE_IN_AND_OUT_BACK, GENTLE, QUICK, BOUNCY, SLOW, HOLD) or 'spring(bounce)' with bounce 0–1.",
+              "enum": [
+                "COLOR",
+                "FLOAT",
+                "STRING",
+                "BOOLEAN",
+                "TIMING",
+                "EASING"
+              ],
+              "type": "string"
+            },
+            "values": {
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "description": "Values keyed by mode NAME (not ID). Example: { 'Light': '#FFFFFF', 'Dark': '#000000' }. A string value wrapped in braces is an ALIAS reference resolved to another variable: '{color.blue.600}' matches variable name 'color/blue/600' — first among variables created in THIS call, then existing local variables (exact match, then case-insensitive). Set-qualified references ('{primitives.color.blue.600}') strip the leading collection name. Unresolvable references skip that value and surface in the response's warnings[].",
+              "type": "object"
+            }
+          },
+          "required": [
+            "name",
+            "resolvedType",
+            "values"
+          ],
+          "type": "object"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "collectionName",
+      "modes",
+      "tokens"
+    ],
+    "type": "object"
+  },
+  "name": "figma_setup_design_tokens"
+}

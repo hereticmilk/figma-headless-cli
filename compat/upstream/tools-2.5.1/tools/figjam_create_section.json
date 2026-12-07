@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a section on a FigJam board. Sections are containers that can hold other elements. Use for grouping related content.\n\n**Note:** After creating a section, place elements inside it by setting their x/y coordinates within the section's bounds, then use figma_execute to call section.appendChild(node) to parent them.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fillColor": {
+        "description": "Fill color as hex",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "height": {
+        "default": 800,
+        "description": "Section height in pixels",
+        "maximum": 20000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "name": {
+        "description": "Section name/title",
+        "maxLength": 500,
+        "type": "string"
+      },
+      "width": {
+        "default": 1000,
+        "description": "Section width in pixels",
+        "maximum": 20000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X position on canvas",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position on canvas",
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figjam_create_section"
+}

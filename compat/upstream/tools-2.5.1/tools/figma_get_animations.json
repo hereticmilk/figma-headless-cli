@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Read a node's Motion animations: applied animation styles (Figma presets and custom styles, with their entries), manual keyframe tracks, timelines and the playhead. Easing comes back with a CSS equivalent (cubic-bezier) where one exists, and token bindings come back as EASING/TIMING variable references. Set includeDescendants to also list animated layers inside it. Requires Desktop Bridge and Figma Desktop with the Motion API (beta).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "includeDescendants": {
+        "default": false,
+        "description": "Also return animated layers inside the node",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 100,
+        "description": "Max descendants to return",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "nodeId": {
+        "description": "Node to read. Defaults to the current selection",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_animations"
+}

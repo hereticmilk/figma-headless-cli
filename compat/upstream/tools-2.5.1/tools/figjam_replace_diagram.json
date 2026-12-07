@@ -1,0 +1,397 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Redraw a diagram made by figjam_generate_diagram from new Mermaid or JSON, in the same place and keeping its diagramId. Pass neither to redraw it from its stored source (for example with a new style). Only the nodes this tool created for that diagram are removed; anything people added inside it is kept, and connectors people drew to its shapes are re-attached. Copies people made of the diagram are never touched; pass a copy's section id to give that copy its own diagramId. If people edited the diagram since it was drawn (labels, positions, colors), the user is asked to confirm, because those edits are replaced. To keep them, read the diagram first with figjam_read_diagram and include the changes in the new source. Style options default to the ones the diagram was made with. FigJam boards only. Call this tool directly.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "container": {
+        "description": "Default section: the diagram sits in one section you can move, replace or delete as a unit.",
+        "enum": [
+          "section",
+          "none"
+        ],
+        "type": "string"
+      },
+      "diagramId": {
+        "description": "The diagramId from figjam_generate_diagram (dgm_…), or the node id of the diagram's section (or of a copy of it).",
+        "maxLength": 64,
+        "type": "string"
+      },
+      "direction": {
+        "description": "Overrides the source's direction (flowchart, state, ER, JSON).",
+        "enum": [
+          "TB",
+          "TD",
+          "BT",
+          "LR",
+          "RL"
+        ],
+        "type": "string"
+      },
+      "discardEdits": {
+        "description": "Only used by clients that can't show a confirmation: replace even if people edited the diagram. Ignored when the user can be asked. Set it only after checking with the user.",
+        "type": "boolean"
+      },
+      "dryRun": {
+        "description": "Parse and lay out without drawing. Needs no connection, so it can't read the diagram: it uses only the source and options passed in this call (not the diagram's stored style, container, direction, title or er/sequence/gantt options). Returns counts, size and warnings.",
+        "type": "boolean"
+      },
+      "er": {
+        "properties": {
+          "entityStyle": {
+            "description": "table (default) draws FigJam tables; shape draws one shape per entity.",
+            "enum": [
+              "table",
+              "shape"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "fileKey": {
+        "description": "Draw in this connected board instead of the active file.",
+        "maxLength": 128,
+        "type": "string"
+      },
+      "gantt": {
+        "properties": {
+          "pixelsPerDay": {
+            "maximum": 400,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "showDependencies": {
+            "description": "Draw arrows for 'after' dependencies. Default false.",
+            "type": "boolean"
+          },
+          "today": {
+            "description": "Date for the today marker. Default: current UTC date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "graph": {
+        "description": "JSON graph instead of Mermaid. Groups become FigJam sections.",
+        "properties": {
+          "direction": {
+            "description": "Default TB.",
+            "enum": [
+              "TB",
+              "TD",
+              "BT",
+              "LR",
+              "RL"
+            ],
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "properties": {
+                "arrow": {
+                  "description": "Default end.",
+                  "enum": [
+                    "end",
+                    "start",
+                    "both",
+                    "none"
+                  ],
+                  "type": "string"
+                },
+                "color": {
+                  "description": "Hex (#rgb, #rgba, #rrggbb, #rrggbbaa) or a name. Names resolve to a FigJam palette color first (lightBlue, yellow, violet, ...), then to a CSS color name.",
+                  "pattern": "^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[A-Za-z][A-Za-z_-]{2,30})$",
+                  "type": "string"
+                },
+                "endCap": {
+                  "description": "Overrides arrow at the end.",
+                  "enum": [
+                    "NONE",
+                    "ARROW_LINES",
+                    "ARROW_EQUILATERAL",
+                    "TRIANGLE_FILLED",
+                    "DIAMOND_FILLED",
+                    "CIRCLE_FILLED",
+                    "ERD_ZERO_OR_ONE",
+                    "ERD_EXACTLY_ONE",
+                    "ERD_ZERO_OR_MORE",
+                    "ERD_ONE_OR_MORE",
+                    "ERD_ONE",
+                    "ERD_MANY"
+                  ],
+                  "type": "string"
+                },
+                "from": {
+                  "description": "Node or group id.",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 300,
+                  "type": "string"
+                },
+                "line": {
+                  "enum": [
+                    "solid",
+                    "dotted",
+                    "thick"
+                  ],
+                  "type": "string"
+                },
+                "lineType": {
+                  "enum": [
+                    "elbowed",
+                    "straight",
+                    "curved"
+                  ],
+                  "type": "string"
+                },
+                "minLength": {
+                  "description": "Minimum ranks between the two ends.",
+                  "maximum": 8,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "startCap": {
+                  "description": "Overrides arrow at the start. ERD_* caps draw crow's-foot cardinality.",
+                  "enum": [
+                    "NONE",
+                    "ARROW_LINES",
+                    "ARROW_EQUILATERAL",
+                    "TRIANGLE_FILLED",
+                    "DIAMOND_FILLED",
+                    "CIRCLE_FILLED",
+                    "ERD_ZERO_OR_ONE",
+                    "ERD_EXACTLY_ONE",
+                    "ERD_ZERO_OR_MORE",
+                    "ERD_ONE_OR_MORE",
+                    "ERD_ONE",
+                    "ERD_MANY"
+                  ],
+                  "type": "string"
+                },
+                "to": {
+                  "description": "Node or group id.",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "groups": {
+            "items": {
+              "properties": {
+                "color": {
+                  "description": "Hex (#rgb, #rgba, #rrggbb, #rrggbbaa) or a name. Names resolve to a FigJam palette color first (lightBlue, yellow, violet, ...), then to a CSS color name.",
+                  "pattern": "^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[A-Za-z][A-Za-z_-]{2,30})$",
+                  "type": "string"
+                },
+                "direction": {
+                  "description": "Used when no edge crosses this group's border.",
+                  "enum": [
+                    "TB",
+                    "TD",
+                    "BT",
+                    "LR",
+                    "RL"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                },
+                "label": {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "Enclosing group id.",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "markdown": {
+            "description": "Parse **bold** and *italic* in labels (CommonMark rules). Default false: labels are literal apart from \\n and <br> line breaks.",
+            "type": "boolean"
+          },
+          "nodes": {
+            "items": {
+              "properties": {
+                "color": {
+                  "description": "Hex (#rgb, #rgba, #rrggbb, #rrggbbaa) or a name. Names resolve to a FigJam palette color first (lightBlue, yellow, violet, ...), then to a CSS color name.",
+                  "pattern": "^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[A-Za-z][A-Za-z_-]{2,30})$",
+                  "type": "string"
+                },
+                "group": {
+                  "description": "Id of the group (section) the node sits in.",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Unique id (letters, digits, _ . -). Edges refer to it; the result maps it to the Figma node id.",
+                  "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$",
+                  "type": "string"
+                },
+                "kind": {
+                  "description": "shape (default), sticky note, or plain text (still connectable).",
+                  "enum": [
+                    "shape",
+                    "sticky",
+                    "text"
+                  ],
+                  "type": "string"
+                },
+                "label": {
+                  "description": "Text shown (defaults to id). \\n or <br> for line breaks.",
+                  "maxLength": 1000,
+                  "type": "string"
+                },
+                "link": {
+                  "description": "https://, http:// or mailto: link set on the label.",
+                  "maxLength": 2000,
+                  "type": "string"
+                },
+                "shape": {
+                  "description": "Mermaid shape name (rect, rounded, stadium, diamond, circle, cyl, hex, lean-r, trap-b, doc, docs, folder, h-cyl, text, ...) or a FigJam shapeType (DIAMOND, ENG_DATABASE, ...). Default rounded.",
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                "textColor": {
+                  "description": "Hex (#rgb, #rgba, #rrggbb, #rrggbbaa) or a name. Names resolve to a FigJam palette color first (lightBlue, yellow, violet, ...), then to a CSS color name.",
+                  "pattern": "^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[A-Za-z][A-Za-z_-]{2,30})$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "nodes"
+        ],
+        "type": "object"
+      },
+      "mermaid": {
+        "description": "Mermaid source: flowchart/graph, stateDiagram(-v2), sequenceDiagram, erDiagram, gantt or architecture-beta. Code fences are fine.",
+        "maxLength": 50000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "select": {
+        "description": "Select the new diagram. Default false.",
+        "type": "boolean"
+      },
+      "sequence": {
+        "properties": {
+          "mirrorParticipants": {
+            "description": "Repeat participant boxes at the bottom. Default true.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "style": {
+        "properties": {
+          "arrowhead": {
+            "description": "Flowchart/JSON arrowheads. Default open (FigJam's default).",
+            "enum": [
+              "open",
+              "filled"
+            ],
+            "type": "string"
+          },
+          "colorMode": {
+            "description": "palette (default) snaps colors to FigJam's palette; exact keeps your colors, including alpha.",
+            "enum": [
+              "palette",
+              "exact"
+            ],
+            "type": "string"
+          },
+          "fontSize": {
+            "description": "Node text size. Default 16.",
+            "maximum": 32,
+            "minimum": 10,
+            "type": "integer"
+          },
+          "lineType": {
+            "description": "Default elbowed (curved for state diagrams).",
+            "enum": [
+              "elbowed",
+              "straight",
+              "curved"
+            ],
+            "type": "string"
+          },
+          "maxNodeWidth": {
+            "description": "Text wraps beyond this. Default 260. Diamonds and ellipses wrap narrower and may come out wider.",
+            "maximum": 640,
+            "minimum": 120,
+            "type": "integer"
+          },
+          "spacing": {
+            "enum": [
+              "compact",
+              "normal",
+              "roomy"
+            ],
+            "type": "string"
+          },
+          "theme": {
+            "description": "Default figjam.",
+            "enum": [
+              "figjam",
+              "mono",
+              "mermaid"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "title": {
+        "description": "The diagram's section name (a text title when container is none). Defaults to the Mermaid title.",
+        "maxLength": 200,
+        "type": "string"
+      },
+      "zoomToFit": {
+        "description": "Scroll and zoom to the new diagram. Default true.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "diagramId"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_replace_diagram"
+}

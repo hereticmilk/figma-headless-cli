@@ -1,0 +1,23 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Delete a Figma variable. WARNING: This is a destructive operation that cannot be undone (except with Figma's undo). Use figma_get_variables first to get variable IDs. Requires the Desktop Bridge plugin to be running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "variableId": {
+        "description": "The variable ID to delete (e.g., 'VariableID:123:456'). Get this from figma_get_variables.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "variableId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_delete_variable"
+}

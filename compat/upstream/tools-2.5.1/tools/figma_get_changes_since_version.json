@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Convenience wrapper for figma_diff_versions: compares a given version against the current HEAD. Same output shape as figma_diff_versions, with to_version implicitly 'current'. Useful for 'what's changed since the last code-sync' workflows.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "component_ids": {
+        "description": "Optional. Node IDs to diff in detail. If omitted, falls back to the current Figma selection. Same semantics as figma_diff_versions otherwise.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "mode": {
+        "default": "standard",
+        "enum": [
+          "summary",
+          "standard",
+          "detailed"
+        ],
+        "type": "string"
+      },
+      "since_version": {
+        "description": "The version_id to compare against the current HEAD.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "since_version"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_changes_since_version"
+}

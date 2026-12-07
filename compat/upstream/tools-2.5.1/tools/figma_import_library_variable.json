@@ -1,0 +1,24 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Import a single variable from a subscribed team library into the current file.\n\nAfter import, the variable becomes locally addressable by its returned 'id' and can be passed to any tool that binds variables to nodes (fills, strokes, paddings, etc.). The import is idempotent — calling it twice returns the same local id.\n\n**WORKFLOW**:\n1. Run figma_get_library_variables to find the variable key\n2. Call this tool with that key\n3. Use the returned 'id' with figma_set_fills (boundVariables), figma_update_variable, or other binding tools\n\n**REQUIRES** the Desktop Bridge plugin and that the source library is subscribed by the current file (otherwise importVariableByKeyAsync rejects).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "variableKey": {
+        "description": "The variable key from figma_get_library_variables (collections[].variables[].key). Distinct from the variable's local id.",
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "variableKey"
+    ],
+    "type": "object"
+  },
+  "name": "figma_import_library_variable"
+}

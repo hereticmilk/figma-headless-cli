@@ -1,0 +1,1117 @@
+{
+  "fixtureVersion": 2,
+  "captureStatus": "captured",
+  "editorVersion": "126.9.11",
+  "pluginApiVersion": "1.0.0",
+  "description": "Complete captured Inspect CSS for two real Inter text labels. Both original source adapters reproduce every captured declaration; residual typography-detail evidence is retained. The remote color profile is explicitly supplied from the same Plugin API capture because REST omits it.",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-10-08T10:30:36.131Z",
+      "documentColorProfile": "DISPLAY_P3"
+    },
+    "localAdapter": {
+      "method": "local-fig",
+      "snapshotFile": "../inspect-captures/design-kit-20261008-filter-button.fig",
+      "pageId": "6148:6866",
+      "sourceArchiveSha256": "6e68725a946f7befb9b34a3cf325f46379c030b26264ad3b43ec54dc35a5a62d",
+      "exportedAt": "2026-10-08T10:29:49.684Z"
+    },
+    "remoteAdapter": {
+      "method": "rest-file",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "versionId": "1000000000000000104",
+      "lastModified": "2026-10-08T10:23:06Z",
+      "snapshotFile": "../inspect-captures/design-kit-20261008-remote.json",
+      "request": "GET /v1/files/:key?branch_data=true&geometry=paths&ids=:pages",
+      "trimmed": "Captured nodes and all ancestors retained; unrelated siblings removed; thumbnails stripped. Unreferenced component/style map entries removed.",
+      "colorProfile": "display-p3",
+      "colorProfileProvenance": {
+        "method": "plugin-document-color-profile",
+        "sourceFile": "../inspect-captures/design-kit-20261008.json",
+        "fileKey": "FFFFFFFFFFFFFF00000001",
+        "capturedAt": "2026-10-08T10:30:36.131Z",
+        "documentColorProfile": "DISPLAY_P3"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "0:0",
+      "parentId": null,
+      "type": "DOCUMENT",
+      "name": "Document",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "absent"
+        },
+        "constraints": {
+          "state": "absent"
+        },
+        "size": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "absent"
+        },
+        "transform": {
+          "state": "absent"
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "absent"
+        },
+        "opacity": {
+          "state": "absent"
+        },
+        "visible": {
+          "state": "absent"
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:6866",
+      "parentId": "0:0",
+      "type": "PAGE",
+      "name": "    ❖ Filter Button",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "absent"
+        },
+        "constraints": {
+          "state": "absent"
+        },
+        "size": {
+          "state": "absent"
+        },
+        "absoluteBounds": {
+          "state": "absent"
+        },
+        "transform": {
+          "state": "absent"
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "absent"
+        },
+        "opacity": {
+          "state": "absent"
+        },
+        "visible": {
+          "state": "absent"
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": [
+        {
+          "feature": "variable-binding",
+          "fingerprint": "sha256:76a1cbf2b6c2a187f233bd78194ada0c957e5890122ed7e852703c631f027f67"
+        }
+      ]
+    },
+    {
+      "id": "6148:6867",
+      "parentId": "6148:6866",
+      "type": "SECTION",
+      "name": "Filter Button",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 844,
+            "y": 619
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -1063,
+            "y": 654,
+            "width": 844,
+            "height": 619
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": -1063,
+            "m10": 0,
+            "m11": 1,
+            "m12": 654
+          }
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.04313725605607033,
+                "g": 0.07450980693101883,
+                "b": 0.15294118225574493,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "value",
+          "value": {
+            "paints": [
+              {
+                "kind": "solid",
+                "visible": true,
+                "opacity": 0.10000000149011612,
+                "blendMode": "normal",
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "gradientStops": null,
+                "gradientTransform": null,
+                "imageRef": null,
+                "scaleMode": null
+              }
+            ],
+            "weight": 1,
+            "individualWeights": null,
+            "align": "inside",
+            "dashPattern": null
+          }
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "unavailable",
+          "reason": "not-in-source-format"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "value",
+          "value": [
+            {
+              "field": "fills",
+              "target": "paint[0]",
+              "variableId": "VariableID:0000000000000000000000000000000000001031/3124:7575",
+              "name": null
+            }
+          ]
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:13468",
+      "parentId": "6148:6867",
+      "type": "FRAME",
+      "name": " ",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "none",
+            "wrap": "no-wrap",
+            "itemSpacing": 0,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "min",
+            "counterAxisAlign": "min"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 644,
+            "y": 419
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -963,
+            "y": 754,
+            "width": 644,
+            "height": 419
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 100,
+            "m10": 0,
+            "m11": 1,
+            "m12": 100
+          }
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": false
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:13947",
+      "parentId": "6148:13468",
+      "type": "GROUP",
+      "name": "Labels",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "fixed",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 634,
+            "y": 409
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -963,
+            "y": 754,
+            "width": 634,
+            "height": 409
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:13909",
+      "parentId": "6148:13947",
+      "type": "FRAME",
+      "name": "Label",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "horizontal",
+            "wrap": "no-wrap",
+            "itemSpacing": 8,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "max",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "hug",
+            "vertical": "fixed",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 42,
+            "y": 332
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -963,
+            "y": 831,
+            "width": 42,
+            "height": 332
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 77
+          }
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": true
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:13910",
+      "parentId": "6148:13909",
+      "type": "TEXT",
+      "name": "Text",
+      "text": {
+        "state": "value",
+        "value": "MD"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "hug",
+            "vertical": "hug",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 20,
+            "y": 15
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -963,
+            "y": 989.5,
+            "width": 20,
+            "height": 15
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 0,
+            "m10": 0,
+            "m11": 1,
+            "m12": 158.5
+          }
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.5921568870544434,
+                "g": 0.27843138575553894,
+                "b": 1,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "value",
+          "value": {
+            "fontFamily": "Inter",
+            "fontStyle": "Medium",
+            "fontSize": 12,
+            "fontWeight": 500,
+            "lineHeight": {
+              "unit": "auto",
+              "value": null
+            },
+            "letterSpacing": {
+              "unit": "pixels",
+              "value": 0
+            },
+            "textCase": "original",
+            "textDecoration": "none",
+            "alignHorizontal": "left",
+            "alignVertical": "top",
+            "autoResize": "width-and-height",
+            "mixed": false
+          }
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": [
+        {
+          "feature": "typography-detail",
+          "fingerprint": "sha256:35a09f821e1db6b3409b35eb9d7e0ac922ba40b368ab2e5c9c14f7a2081842c9"
+        }
+      ]
+    },
+    {
+      "id": "6148:13927",
+      "parentId": "6148:13947",
+      "type": "FRAME",
+      "name": "Label",
+      "text": {
+        "state": "absent"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "value",
+          "value": {
+            "mode": "vertical",
+            "wrap": "no-wrap",
+            "itemSpacing": 8,
+            "counterAxisSpacing": null,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "primaryAxisAlign": "max",
+            "counterAxisAlign": "center"
+          }
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "fixed",
+            "vertical": "hug",
+            "grow": null,
+            "align": null,
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 264,
+            "y": 37
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -859,
+            "y": 754,
+            "width": 264,
+            "height": 37
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 104,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        "fills": {
+          "state": "absent"
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "value",
+          "value": true
+        },
+        "typography": {
+          "state": "absent"
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": []
+    },
+    {
+      "id": "6148:13928",
+      "parentId": "6148:13927",
+      "type": "TEXT",
+      "name": "Text",
+      "text": {
+        "state": "value",
+        "value": "Collapsed: False"
+      },
+      "componentProperties": {
+        "state": "absent"
+      },
+      "definitionKey": {
+        "state": "absent"
+      },
+      "input": {
+        "layout": {
+          "state": "absent"
+        },
+        "sizing": {
+          "state": "value",
+          "value": {
+            "horizontal": "hug",
+            "vertical": "hug",
+            "grow": 0,
+            "align": "inherit",
+            "positioning": "auto"
+          }
+        },
+        "constraints": {
+          "state": "value",
+          "value": {
+            "horizontal": "min",
+            "vertical": "min"
+          }
+        },
+        "size": {
+          "state": "value",
+          "value": {
+            "x": 95,
+            "y": 15
+          }
+        },
+        "absoluteBounds": {
+          "state": "value",
+          "value": {
+            "x": -774.5,
+            "y": 754,
+            "width": 95,
+            "height": 15
+          }
+        },
+        "transform": {
+          "state": "value",
+          "value": {
+            "m00": 1,
+            "m01": 0,
+            "m02": 84.5,
+            "m10": 0,
+            "m11": 1,
+            "m12": 0
+          }
+        },
+        "fills": {
+          "state": "value",
+          "value": [
+            {
+              "kind": "solid",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "normal",
+              "color": {
+                "r": 0.5921568870544434,
+                "g": 0.27843138575553894,
+                "b": 1,
+                "a": 1
+              },
+              "gradientStops": null,
+              "gradientTransform": null,
+              "imageRef": null,
+              "scaleMode": null
+            }
+          ]
+        },
+        "strokes": {
+          "state": "absent"
+        },
+        "cornerRadii": {
+          "state": "absent"
+        },
+        "effects": {
+          "state": "absent"
+        },
+        "blendMode": {
+          "state": "value",
+          "value": "pass-through"
+        },
+        "opacity": {
+          "state": "value",
+          "value": 1
+        },
+        "visible": {
+          "state": "value",
+          "value": true
+        },
+        "clipsContent": {
+          "state": "absent"
+        },
+        "typography": {
+          "state": "value",
+          "value": {
+            "fontFamily": "Inter",
+            "fontStyle": "Medium",
+            "fontSize": 12,
+            "fontWeight": 500,
+            "lineHeight": {
+              "unit": "auto",
+              "value": null
+            },
+            "letterSpacing": {
+              "unit": "pixels",
+              "value": 0
+            },
+            "textCase": "original",
+            "textDecoration": "none",
+            "alignHorizontal": "left",
+            "alignVertical": "top",
+            "autoResize": "width-and-height",
+            "mixed": false
+          }
+        },
+        "boundVariables": {
+          "state": "absent"
+        }
+      },
+      "projectionEvidence": [
+        {
+          "feature": "typography-detail",
+          "fingerprint": "sha256:35a09f821e1db6b3409b35eb9d7e0ac922ba40b368ab2e5c9c14f7a2081842c9"
+        }
+      ]
+    }
+  ],
+  "expectations": [
+    {
+      "node": "6148:13910",
+      "capturedNodeId": "6148:13910",
+      "css": [
+        [
+          "font-family",
+          "Inter"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-size",
+          "12px"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "normal"
+        ],
+        [
+          "color",
+          "color(display-p3 0.5922 0.2784 1)"
+        ]
+      ],
+      "unsupportedFeatures": [
+        "typography-detail"
+      ]
+    },
+    {
+      "node": "6148:13928",
+      "capturedNodeId": "6148:13928",
+      "css": [
+        [
+          "font-family",
+          "Inter"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-size",
+          "12px"
+        ],
+        [
+          "font-weight",
+          "500"
+        ],
+        [
+          "line-height",
+          "normal"
+        ],
+        [
+          "color",
+          "color(display-p3 0.5922 0.2784 1)"
+        ]
+      ],
+      "unsupportedFeatures": [
+        "typography-detail"
+      ]
+    }
+  ]
+}

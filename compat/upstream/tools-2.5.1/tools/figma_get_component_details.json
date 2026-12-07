@@ -1,0 +1,24 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Get full details for a specific component including all variants, properties, and keys needed for instantiation. Use the component key or name from figma_search_components.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "componentKey": {
+        "description": "The component key (preferred for exact match)",
+        "type": "string"
+      },
+      "componentName": {
+        "description": "The component name (used if key not provided)",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_component_details"
+}

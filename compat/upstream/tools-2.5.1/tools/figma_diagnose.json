@@ -1,0 +1,21 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Designer-readable health check for figma-console-mcp. Use this when something seems wrong — it self-identifies the server, reports plugin connection / file / token status in plain language, and disambiguates errors that may be coming from a different Figma-related MCP server. Recommended as the first step when a user reports a \"token expired\" or \"plugin disconnected\" issue.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "verbose": {
+        "default": false,
+        "description": "Include the raw structured state alongside the human-readable report.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_diagnose"
+}

@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Analyze one or more production app codebases as the first step of design system extraction. Detects framework (React/Next/Angular/Web Components), styling methods (Tailwind v3/v4, CSS Modules, SCSS, Emotion, styled-components), and vendor component layers (shadcn/ui, Radix, MUI, Chakra, etc.); builds a component inventory with per-component classification (vendored / wrapped / pure-vendor / bespoke), prop contracts, real usage counts (porting rank), observed prop values (variant inference), and duplicate detection. Pass multiple targets to find the shared design language across several apps. Writes the full manifest to <outDir>/.extraction/analysis.json and returns a compressed summary — read slices of the manifest for detail. Run this before figma_ds_extract_tokens and figma_ds_scaffold. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "exclude": {
+        "description": "Substring filters on relative paths to skip (node_modules, dist, .next etc. are always skipped).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "include": {
+        "description": "Substring filters on relative paths — when set, only matching files are scanned (e.g. ['src/', 'app/']).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxFiles": {
+        "default": 5000,
+        "description": "Hard cap on files scanned per target (default 5000).",
+        "maximum": 20000,
+        "minimum": 100,
+        "type": "number"
+      },
+      "outDir": {
+        "description": "Directory where the design-system package will be generated (manifests persist under <outDir>/.extraction/). Default: '<first target>/design-system'.",
+        "type": "string"
+      },
+      "targets": {
+        "description": "App root directories to analyze. Absolute paths strongly recommended (the MCP server's working directory is not the project). Multiple targets = cross-app extraction: the inventory merges and duplicate components across apps are flagged.",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "targets"
+    ],
+    "type": "object"
+  },
+  "name": "figma_ds_analyze"
+}

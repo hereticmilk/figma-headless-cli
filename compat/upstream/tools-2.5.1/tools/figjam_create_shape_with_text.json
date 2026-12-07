@@ -1,0 +1,78 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a labeled shape on a FigJam board with optional size, colors, and font control. Use for flowchart nodes, process diagrams, and visual organization.\n\n**Shape types:** ROUNDED_RECTANGLE (default), DIAMOND, ELLIPSE, TRIANGLE_UP, TRIANGLE_DOWN, PARALLELOGRAM_RIGHT, PARALLELOGRAM_LEFT, ENG_DATABASE, ENG_QUEUE, ENG_FILE, ENG_FOLDER",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fillColor": {
+        "description": "Fill color as hex (e.g., '#E1F5EE')",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "fontSize": {
+        "description": "Text font size in pixels",
+        "maximum": 200,
+        "minimum": 1,
+        "type": "number"
+      },
+      "height": {
+        "description": "Height in pixels",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "shapeType": {
+        "description": "Shape type",
+        "enum": [
+          "ROUNDED_RECTANGLE",
+          "DIAMOND",
+          "ELLIPSE",
+          "TRIANGLE_UP",
+          "TRIANGLE_DOWN",
+          "PARALLELOGRAM_RIGHT",
+          "PARALLELOGRAM_LEFT",
+          "ENG_DATABASE",
+          "ENG_QUEUE",
+          "ENG_FILE",
+          "ENG_FOLDER"
+        ],
+        "type": "string"
+      },
+      "strokeColor": {
+        "description": "Stroke/border color as hex",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "strokeDashPattern": {
+        "description": "Dash pattern as comma-separated numbers (e.g., '10,5' for dashed)",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text label for the shape",
+        "maxLength": 5000,
+        "type": "string"
+      },
+      "width": {
+        "description": "Width in pixels",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X position on canvas",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position on canvas",
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figjam_create_shape_with_text"
+}

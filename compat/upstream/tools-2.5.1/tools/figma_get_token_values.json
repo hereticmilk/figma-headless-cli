@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Get actual values for design tokens (colors, spacing, etc). Use after figma_get_design_system_summary to get specific token values for implementation.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "filter": {
+        "description": "Filter token names (e.g., 'primary' to get all primary colors)",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum tokens to return (default: 50)",
+        "type": "number"
+      },
+      "type": {
+        "default": "all",
+        "description": "Type of tokens to retrieve",
+        "enum": [
+          "colors",
+          "spacing",
+          "all"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_token_values"
+}

@@ -1,0 +1,11 @@
+{
+  "capturedAt": "2026-10-08T10:44:57.044Z",
+  "method": "rest-file",
+  "fileKey": "FFFFFFFFFFFFFF00000001",
+  "before": "1000000000000000103",
+  "after": "1000000000000000104",
+  "nodeId": "6148:6995",
+  "nodeName": "Size=MD, Collapsed=False, State=Rest, Disabled=False",
+  "trimmed": "A real changed Filter Button component and its ancestors. Siblings and descendants removed; thumbnails stripped. Both bodies came from the CLI immutable version cache. Unreferenced component/style map entries removed.",
+  "expectedChange": "Corner radii changed from 1000px to 12px and variable identities changed; token names are absent from REST."
+}

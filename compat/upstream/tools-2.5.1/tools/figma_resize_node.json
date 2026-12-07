@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Resize a node to specific dimensions. By default respects child constraints; use withConstraints=false to ignore them.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "height": {
+        "description": "New height in pixels",
+        "type": "number"
+      },
+      "nodeId": {
+        "description": "The node ID to resize",
+        "type": "string"
+      },
+      "width": {
+        "description": "New width in pixels",
+        "type": "number"
+      },
+      "withConstraints": {
+        "default": true,
+        "description": "Whether to apply child constraints during resize (default: true)",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "nodeId",
+      "width",
+      "height"
+    ],
+    "type": "object"
+  },
+  "name": "figma_resize_node"
+}

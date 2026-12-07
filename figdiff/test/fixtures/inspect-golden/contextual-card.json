@@ -1,0 +1,60 @@
+{
+  "fixtureVersion": 2,
+  "editorVersion": "126.7.10",
+  "pluginApiVersion": "1.132.0",
+  "captureStatus": "synthetic-reference",
+  "description": "Contextual layout and style corpus for an auto-layout card: fixed/hug sizing, wrap and gaps, per-edge padding, fill, stroke, radii, shadow, opacity and clipping. The stored normalized input is the projector input; the css list is a synthetic getCSSAsync-style regression reference until a real capture replaces it.",
+  "provenance": {
+    "css": {
+      "method": "synthetic-reference",
+      "note": "Hand-authored regression reference for projectSnapshot. A real getCSSAsync() capture recorded with scripts/inspect-golden-capture must replace it before normative acceptance."
+    },
+    "localAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real .fig capture of this node yet."
+    },
+    "remoteAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real REST capture of this node yet."
+    }
+  },
+  "nodes": [
+    {
+      "id": "card",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "card",
+      "input": {
+        "size": { "state": "value", "value": { "x": 320, "y": 120 } },
+        "sizing": { "state": "value", "value": { "horizontal": "fixed", "vertical": "hug", "grow": null, "align": null, "positioning": "auto" } },
+        "layout": { "state": "value", "value": { "mode": "horizontal", "wrap": "wrap", "itemSpacing": 8, "counterAxisSpacing": 12, "padding": { "top": 4, "right": 8, "bottom": 12, "left": 16 }, "primaryAxisAlign": "min", "counterAxisAlign": "min" } },
+        "fills": { "state": "value", "value": [{ "kind": "solid", "visible": true, "opacity": 1, "blendMode": "normal", "color": { "r": 1, "g": 0, "b": 0, "a": 1 }, "gradientStops": null, "gradientTransform": null, "imageRef": null, "scaleMode": null }] },
+        "strokes": { "state": "value", "value": { "paints": [{ "kind": "solid", "visible": true, "opacity": 1, "blendMode": "normal", "color": { "r": 0, "g": 0, "b": 0, "a": 1 }, "gradientStops": null, "gradientTransform": null, "imageRef": null, "scaleMode": null }], "weight": 1, "individualWeights": null, "align": "inside", "dashPattern": null } },
+        "cornerRadii": { "state": "value", "value": { "topLeft": 4, "topRight": 4, "bottomRight": 4, "bottomLeft": 4, "smoothing": null } },
+        "effects": { "state": "value", "value": [{ "kind": "drop-shadow", "visible": true, "radius": 6, "spread": 0, "offset": { "x": 0, "y": 2 }, "color": { "r": 0, "g": 0, "b": 0, "a": 1 }, "blendMode": "normal" }] },
+        "opacity": { "state": "value", "value": 0.5 },
+        "clipsContent": { "state": "value", "value": true }
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "node": "card",
+      "css": [
+        ["clip content", "true"],
+        ["display", "flex"],
+        ["flex-wrap", "wrap"],
+        ["align-items", "flex-start"],
+        ["gap", "8px"],
+        ["row-gap", "12px"],
+        ["padding", "4px 8px 12px 16px"],
+        ["width", "320px"],
+        ["background", "#ff0000"],
+        ["border", "1px solid #000000"],
+        ["border-radius", "4px"],
+        ["box-shadow", "0 2px 6px 0 #000000"],
+        ["opacity", "0.5"]
+      ]
+    }
+  ]
+}

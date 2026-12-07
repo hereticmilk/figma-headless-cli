@@ -1,0 +1,21 @@
+{
+  "workFiles": {
+    "WorkKitAAAAAAAAAAAAAAA": "Kit",
+    "WorkFileBBBBBBBBBBBBBB": "Test file B",
+    "WorkFileBranchCCCCCCCC": "Test branch",
+    "WorkFileDDDDDDDDDDDDDD": "Test file D"
+  },
+  "scratchKeys": ["ScratchFileEEEEEEEEEEE"],
+  "testFolder": {
+    "id": "111222333",
+    "name": "example_test folder",
+    "url": "https://www.figma.com/files/1000000000000000001/folder/111222333"
+  },
+  "draftsProjectId": "47000001",
+  "draftsFileNames": ["example scratch (bot)"],
+  "testFileNamePattern": "^example test .+ \\(bot\\)$",
+  "branchNames": ["example scratch branch (bot)"],
+  "versionSuffix": " (bot)",
+  "outputRoots": ["../.."],
+  "mcpInstructions": "Test config: work files the example work files."
+}

@@ -1,0 +1,72 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Edit an existing component property. Can change the name, default value, or preferred values (for INSTANCE_SWAP). Use the full property name including the unique suffix.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "newValue": {
+        "description": "Object with the values to update",
+        "properties": {
+          "defaultValue": {
+            "description": "New default value",
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "name": {
+            "description": "New name for the property",
+            "type": "string"
+          },
+          "preferredValues": {
+            "description": "Preferred values (INSTANCE_SWAP only)",
+            "items": {
+              "properties": {
+                "key": {
+                  "description": "Component or component set key",
+                  "type": "string"
+                },
+                "type": {
+                  "description": "Type of preferred value",
+                  "enum": [
+                    "COMPONENT",
+                    "COMPONENT_SET"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "key"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "nodeId": {
+        "description": "The component or component set node ID",
+        "type": "string"
+      },
+      "propertyName": {
+        "description": "The full property name with suffix (e.g., 'Show Icon#123:456')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "propertyName",
+      "newValue"
+    ],
+    "type": "object"
+  },
+  "name": "figma_edit_component_property"
+}

@@ -1,0 +1,46 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Arrange nodes on a FigJam board in a grid, horizontal row, or vertical column layout. Use after batch-creating elements to organize them neatly.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "columns": {
+        "description": "Number of columns for grid layout (defaults to sqrt of node count)",
+        "type": "number"
+      },
+      "layout": {
+        "default": "grid",
+        "description": "Layout type: grid, horizontal, or vertical",
+        "enum": [
+          "grid",
+          "horizontal",
+          "vertical"
+        ],
+        "type": "string"
+      },
+      "nodeIds": {
+        "description": "Array of node IDs to arrange (max 500)",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 500,
+        "type": "array"
+      },
+      "spacing": {
+        "default": 40,
+        "description": "Spacing between nodes in pixels",
+        "type": "number"
+      }
+    },
+    "required": [
+      "nodeIds"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_auto_arrange"
+}

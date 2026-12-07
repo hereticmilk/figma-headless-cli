@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "noCheck": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "rewriteRelativeImportExtensions": true,
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["src/**/*.ts", "compat/src/**/*.ts", "figdiff/src/**/*.ts"],
+  "exclude": ["figdiff/src/inspect/merge.ts", "figdiff/src/inspect/merge-render.ts"]
+}

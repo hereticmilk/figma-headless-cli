@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Where is a style, variable or component used in this file? Use before renaming, changing or retiring a design-system asset. Returns the total and a sample of the nodes (with page and bound field).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileKey": {
+        "description": "Local Mode: run in this open file without changing the active file.",
+        "type": "string"
+      },
+      "id": {
+        "description": "Style id, variable id (VariableID:…), or component / component set node id.",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "style",
+          "variable",
+          "component"
+        ],
+        "type": "string"
+      },
+      "maxNodes": {
+        "description": "variable: nodes to scan before stopping (default 50000).",
+        "maximum": 500000,
+        "minimum": 1000,
+        "type": "integer"
+      },
+      "sample": {
+        "description": "Nodes to list (default 25).",
+        "maximum": 200,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "kind",
+      "id"
+    ],
+    "type": "object"
+  },
+  "name": "figma_find_usages"
+}

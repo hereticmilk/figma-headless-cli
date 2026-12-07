@@ -1,0 +1,66 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Manually add a SLOT component property and bind it to an existing frame (alternative to figma_create_slot). The frame must be a direct child of the component, must not use GRID layout, and must not be nested inside another slot. Supports description and preferredValues.\n\n**MULTI-FILE (Local Mode only):** Pass fileKey to run this against a specific connected file without switching the active file/target lock (see figma_list_open_files). Does not change the active file or target lock. Cloud Mode pairs with a single plugin instance and rejects fileKey.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "description": {
+        "description": "Slot property description (SLOT-only)",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "frameNodeId": {
+        "description": "Frame node ID to bind as the slot content area",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "COMPONENT or COMPONENT_SET node ID",
+        "type": "string"
+      },
+      "preferredValues": {
+        "description": "Preferred components for slot content (SLOT-only)",
+        "items": {
+          "properties": {
+            "key": {
+              "description": "Component or component set key",
+              "type": "string"
+            },
+            "type": {
+              "description": "Type of preferred value",
+              "enum": [
+                "COMPONENT",
+                "COMPONENT_SET"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "propertyName": {
+        "description": "Slot property name (e.g. 'Content')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "propertyName",
+      "frameNodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_add_slot_property"
+}

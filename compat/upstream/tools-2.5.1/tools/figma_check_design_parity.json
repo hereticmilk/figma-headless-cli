@@ -1,0 +1,404 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Compare a Figma component's design specs against code-side data to find discrepancies. Returns a parity score, categorized discrepancies, and actionable fix items for both design-side (Figma tool calls) and code-side (file edits). Read the component source code first, then pass the data in codeSpec.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "canonicalSource": {
+        "default": "design",
+        "description": "Which source is the canonical truth. Fixes will target the other side. Default: 'design'",
+        "enum": [
+          "design",
+          "code"
+        ],
+        "type": "string"
+      },
+      "codeSpec": {
+        "description": "Structured code-side component data. Read the component source code first, then fill in the relevant sections.",
+        "properties": {
+          "accessibility": {
+            "description": "Accessibility properties from code. Tip: use figma_scan_code_accessibility with mapToCodeSpec:true to auto-generate this from component HTML.",
+            "properties": {
+              "ariaLabel": {
+                "type": "string"
+              },
+              "ariaRequired": {
+                "type": "boolean"
+              },
+              "contrastRatio": {
+                "type": "number"
+              },
+              "focusVisible": {
+                "type": "boolean"
+              },
+              "keyboardInteractions": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "renderedSize": {
+                "description": "Rendered size [width, height] in px",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "role": {
+                "type": "string"
+              },
+              "semanticElement": {
+                "description": "Semantic HTML element (e.g., 'button', 'a', 'input')",
+                "type": "string"
+              },
+              "supportsDisabled": {
+                "description": "Whether code supports disabled/aria-disabled state",
+                "type": "boolean"
+              },
+              "supportsError": {
+                "description": "Whether code supports aria-invalid/error state",
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "componentAPI": {
+            "description": "Component API (props, events, slots)",
+            "properties": {
+              "events": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "props": {
+                "items": {
+                  "properties": {
+                    "defaultValue": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "values": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "slots": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "filePath": {
+            "description": "Path to the component source file",
+            "type": "string"
+          },
+          "metadata": {
+            "description": "Component metadata from code",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "spacing": {
+            "description": "Spacing and layout properties from code",
+            "properties": {
+              "gap": {
+                "type": "number"
+              },
+              "height": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "layoutDirection": {
+                "enum": [
+                  "horizontal",
+                  "vertical"
+                ],
+                "type": "string"
+              },
+              "maxHeight": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "maxWidth": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "minHeight": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "minWidth": {
+                "description": "px number or CSS length like '320px'",
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "paddingBottom": {
+                "type": "number"
+              },
+              "paddingLeft": {
+                "type": "number"
+              },
+              "paddingRight": {
+                "type": "number"
+              },
+              "paddingTop": {
+                "type": "number"
+              },
+              "width": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "tokens": {
+            "description": "Design token usage in code",
+            "properties": {
+              "hardcodedValues": {
+                "items": {
+                  "properties": {
+                    "property": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "property",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "tokenPrefix": {
+                "type": "string"
+              },
+              "usedTokens": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "typography": {
+            "description": "Typography properties from code",
+            "properties": {
+              "fontFamily": {
+                "type": "string"
+              },
+              "fontSize": {
+                "type": "number"
+              },
+              "fontWeight": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "letterSpacing": {
+                "type": "number"
+              },
+              "lineHeight": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "textAlign": {
+                "type": "string"
+              },
+              "textDecoration": {
+                "type": "string"
+              },
+              "textTransform": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "visual": {
+            "description": "Visual properties from code (colors, borders, effects)",
+            "properties": {
+              "backgroundColor": {
+                "type": "string"
+              },
+              "borderColor": {
+                "type": "string"
+              },
+              "borderRadius": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "borderWidth": {
+                "type": "number"
+              },
+              "effects": {
+                "items": {
+                  "properties": {
+                    "blur": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "type": "object"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "fills": {
+                "items": {
+                  "properties": {
+                    "color": {
+                      "type": "string"
+                    },
+                    "opacity": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "opacity": {
+                "type": "number"
+              },
+              "strokes": {
+                "items": {
+                  "properties": {
+                    "color": {
+                      "type": "string"
+                    },
+                    "width": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "enrich": {
+        "default": true,
+        "description": "Enable token coverage and enrichment analysis. Default: true",
+        "type": "boolean"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Component node ID (e.g., '695:313')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "codeSpec"
+    ],
+    "type": "object"
+  },
+  "name": "figma_check_design_parity"
+}

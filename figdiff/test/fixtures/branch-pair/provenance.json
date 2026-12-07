@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-08-17T11:54:30.098Z",
+  "request": "GET /v1/files/:key?branch_data=true&depth=2",
+  "mainFileKey": "FFFFFFFFFFFFFF00000001",
+  "branchFileKey": "FFFFFFFFFFFFFF00000002",
+  "mainVersion": "1000000000000000101",
+  "branchVersion": "1000000000000000100",
+  "mainNodeCount": 173,
+  "branchNodeCount": 173,
+  "sharedNodeIds": 173,
+  "stripped": "all keys containing \"thumbnail\" (signed, expiring image URLs)"
+}

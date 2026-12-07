@@ -1,0 +1,159 @@
+{
+  "captureSchemaVersion": 2,
+  "captureStatus": "captured",
+  "pluginApiVersion": "1.0.0",
+  "provenance": {
+    "css": {
+      "method": "plugin-getcssasync",
+      "fileKey": "FFFFFFFFFFFFFF00000001",
+      "fileName": "Example Design Kit / Web v: 1.22",
+      "capturedAt": "2026-11-10T13:58:19.640Z",
+      "documentColorProfile": "DISPLAY_P3"
+    },
+    "editorVersion": "126.10.13",
+    "editorVersionProvenance": {
+      "method": "installed-app-Info.plist",
+      "field": "CFBundleShortVersionString"
+    },
+    "bridge": {
+      "method": "figma-console-mcp/figma_execute",
+      "verifiedFileKey": "FFFFFFFFFFFFFF00000001"
+    },
+    "scope": "Read-only live observation of one text layer whose only OpenType features are lining and tabular numerals and whose weight is bound to a token. The live revision is newer than every committed local export and REST snapshot, so this file proves the feature-to-CSS rule and the stale REST weight only; it is not replayed through either adapter. CSS entries keep their original order and values."
+  },
+  "captures": [
+    {
+      "capturedNodeId": "I8313:1388;8289:3036;2086:10",
+      "name": "Content",
+      "type": "TEXT",
+      "css": [
+        [
+          "display",
+          "-webkit-box"
+        ],
+        [
+          "-webkit-box-orient",
+          "vertical"
+        ],
+        [
+          "-webkit-line-clamp",
+          "1"
+        ],
+        [
+          "overflow",
+          "hidden"
+        ],
+        [
+          "color",
+          "var(--badge-profile-label-fg-color, color(display-p3 0 0 0))"
+        ],
+        [
+          "font-variant-numeric",
+          "lining-nums tabular-nums"
+        ],
+        [
+          "text-overflow",
+          "ellipsis"
+        ],
+        [
+          "font-family",
+          "var(--text-font, Inter)"
+        ],
+        [
+          "font-size",
+          "var(--badge-profile-label-font-size-xs, 10px)"
+        ],
+        [
+          "font-style",
+          "normal"
+        ],
+        [
+          "font-weight",
+          "var(--badge-profile-label-font-weight-xs, 500)"
+        ],
+        [
+          "line-height",
+          "var(--badge-profile-label-line-height-xs, 12px) /* 120% */"
+        ],
+        [
+          "letter-spacing",
+          "var(--badge-profile-label-letter-spacing-xs, 0)"
+        ]
+      ],
+      "properties": {
+        "openTypeFeatures": {
+          "LNUM": true,
+          "TNUM": true
+        },
+        "fontName": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 500
+          }
+        },
+        "fontWeight": 500,
+        "textTruncation": "ENDING",
+        "maxLines": 1,
+        "textAutoResize": "WIDTH_AND_HEIGHT"
+      }
+    }
+  ],
+  "weightTokenObservation": {
+    "description": "The same layer read through both APIs at one revision. The Plugin resolves the bound weight token to 500 and names the Medium style; the REST nodes response still states the stored Regular 400.",
+    "plugin": {
+      "capturedNodeId": "I8313:1388;8289:3036;2086:10",
+      "capturedAt": "2026-11-10T13:58:19.640Z",
+      "fontName": {
+        "family": "Inter",
+        "style": "Medium"
+      },
+      "fontWeight": 500,
+      "cssFontWeight": "var(--badge-profile-label-font-weight-xs, 500)",
+      "boundVariables": {
+        "fontWeight": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:11785:27900"
+          }
+        ]
+      }
+    },
+    "rest": {
+      "method": "rest-file-nodes",
+      "nodeId": "I8313:1388;8289:3036;2086:10",
+      "versionId": "1000000000000000106",
+      "lastModified": "2026-11-10T12:08:31Z",
+      "boundVariables": {
+        "fontWeight": [
+          {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:11785:27900"
+          }
+        ]
+      },
+      "style": {
+        "fontFamily": "Inter",
+        "fontPostScriptName": null,
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textTruncation": "ENDING",
+        "maxLines": 1,
+        "fontSize": 10,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "CENTER",
+        "opentypeFlags": {
+          "LNUM": 1,
+          "TNUM": 1
+        },
+        "letterSpacing": 0,
+        "lineHeightPx": 12,
+        "lineHeightPercent": 102.4000015258789,
+        "lineHeightPercentFontSize": 120,
+        "lineHeightUnit": "PIXELS"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Retrieve console logs captured by the Desktop Bridge plugin: console output from code run through it (figma_execute and the other write tools) and from the bridge itself. It does NOT capture another plugin's console — Figma runs one plugin at a time in a file, each in its own sandbox, so the bridge cannot see a plugin you are developing. To debug your own plugin's logic, run that code through figma_execute and read the logs here, or use Figma's own developer console for the plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "count": {
+        "default": 100,
+        "description": "Number of recent logs to retrieve",
+        "type": "number"
+      },
+      "level": {
+        "default": "all",
+        "description": "Filter by log level",
+        "enum": [
+          "log",
+          "info",
+          "warn",
+          "error",
+          "debug",
+          "all"
+        ],
+        "type": "string"
+      },
+      "since": {
+        "description": "Only logs after this timestamp (Unix ms)",
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_console_logs"
+}

@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Rename an existing mode in a Figma variable collection. Requires the Desktop Bridge plugin to be running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "The collection ID containing the mode (e.g., 'VariableCollectionId:123:456'). Get this from figma_get_variables.",
+        "type": "string"
+      },
+      "modeId": {
+        "description": "The mode ID to rename (e.g., '123:0'). Get this from the collection's modes array in figma_get_variables.",
+        "type": "string"
+      },
+      "newName": {
+        "description": "The new name for the mode (e.g., 'Dark Theme', 'Tablet').",
+        "type": "string"
+      }
+    },
+    "required": [
+      "collectionId",
+      "modeId",
+      "newName"
+    ],
+    "type": "object"
+  },
+  "name": "figma_rename_mode"
+}

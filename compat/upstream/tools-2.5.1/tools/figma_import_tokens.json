@@ -1,0 +1,102 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Push design tokens from your codebase into Figma as variables. Bidirectional with figma_export_tokens.\n\nACCEPTS: DTCG JSON (canonical, fully supported including round-trip metadata preservation). Tokens Studio JSON, CSS custom properties, Tailwind v4 @theme, SCSS, and Style Dictionary v3 are scaffolded but return a NotImplementedError — convert to DTCG first via figma_export_tokens or hand-author DTCG. Use `format: \"auto\"` to sniff the input.\n\nAPPLY PHASE (full bidirectional sync): toCreate entries create missing collections (with the token file's full mode list) and missing variables in one batched plugin round-trip — literal values first, alias values in a second pass so aliases between newly-created variables resolve. toUpdate entries push value updates in a batched round-trip, INCLUDING alias-target updates: when a token's value is a reference, it's written as a Figma variable alias if the reference resolves to an existing or just-created variable (unresolvable references skip with a warning). toDelete entries are STRICTLY gated behind `strategy: \"replace\"` — in replace mode, Figma variables absent from the token file are permanently deleted (a loud warning lists the count); merge (default) preserves them and only reports. Deletes only ever touch collections the token files contain: variables in collections the import doesn't include are left alone. An import that parses 0 tokens is refused, and the diff is computed against live Figma state. Motion tokens are written as TIMING (DTCG duration; a bare number is milliseconds) and EASING (DTCG cubicBezier) variables; springs and holds round-trip through $extensions[\"figma-console-mcp\"].spring. Variable scopes and per-platform codeSyntax (from `$extensions[\"figma-console-mcp\"].scopes/.codeSyntax`) are diffed and applied too — absent fields mean \"no opinion\" (Figma-side metadata is preserved), an explicit value is authoritative. Partial-success semantics: per-item errors surface in applyResult.errors[] without failing the batch.\n\nDIFF-AWARE: Default `strategy: \"merge\"` diffs against current Figma state and applies only deltas. The hacked-color scenario — designer edits one hex value in their CSS — produces exactly one Figma API update, not a full collection rewrite. Match priority: Figma variable ID (in `$extensions[\"figma-console-mcp\"].variableId`), then exact token path, then value fingerprint.\n\nCONFLICT HANDLING: When BOTH Figma and code changed the same token since the last sync, `onConflict: \"ask\"` (default) surfaces the conflict and writes nothing. Use `figma-wins` / `code-wins` to auto-resolve, or `skip` to leave conflicts alone and proceed with the rest.\n\nDRY-RUN: Default first call after detecting changes is dry-run for safety. The response includes the full diff plan; user confirms, then call again with `dryRun: false` (or `strategy` other than dry-run) to apply.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionMapping": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map input token set names to Figma collection names. Example: {'primitives': 'Primitive Tokens'}. When omitted, set names map 1:1 to collection names.",
+        "type": "object"
+      },
+      "configPath": {
+        "description": "Explicit path to tokens.config.json. When omitted, the tool autodiscovers and uses the config's source.dir to find files. Mutually exclusive with `payload` and `files`.",
+        "type": "string"
+      },
+      "dryRun": {
+        "description": "Shorthand for strategy: 'dry-run'. Computes the diff and returns a preview without applying any changes to Figma.",
+        "type": "boolean"
+      },
+      "files": {
+        "description": "Multi-file import (used for Tokens Studio's split-set format, or for projects with many DTCG source files). Mutually exclusive with `payload` and `configPath`.",
+        "items": {
+          "properties": {
+            "content": {
+              "description": "File contents.",
+              "type": "string"
+            },
+            "path": {
+              "description": "Relative or absolute filesystem path.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "format": {
+        "description": "Format of the input payload. 'auto' (default) detects from payload shape or file extension. Pass an explicit format if auto-detection misfires.",
+        "enum": [
+          "auto",
+          "dtcg",
+          "tokens-studio",
+          "css-vars",
+          "tailwind-v4",
+          "tailwind-v3-config",
+          "scss",
+          "style-dictionary-v3",
+          "json-flat",
+          "json-nested"
+        ],
+        "type": "string"
+      },
+      "modeMapping": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map input mode names to Figma mode names. Useful when source uses 'light'/'dark' and Figma uses 'Light'/'Dark'. Defaults to 1:1 mapping with case preservation.",
+        "type": "object"
+      },
+      "onConflict": {
+        "description": "How to resolve true two-sided conflicts (both Figma and code changed the same token since last sync). 'ask' (default) surfaces the conflict and writes nothing. 'figma-wins' / 'code-wins' apply the corresponding side. 'skip' leaves conflicted tokens alone but proceeds with the rest.",
+        "enum": [
+          "ask",
+          "figma-wins",
+          "code-wins",
+          "skip"
+        ],
+        "type": "string"
+      },
+      "payload": {
+        "description": "Single-file content to import. Use this for one-shot imports without setting up tokens.config.json. Mutually exclusive with `files` and `configPath`.",
+        "type": "string"
+      },
+      "prefix": {
+        "description": "Prefix to strip from input token names on import. E.g. with prefix 'ds-', a token named '--ds-color-primary' becomes 'color/primary'.",
+        "type": "string"
+      },
+      "strategy": {
+        "description": "How to apply changes. 'merge' (default) diffs against current Figma state and applies only deltas, preserving Figma-only variables. 'replace' wipes the target collections and rewrites. 'dry-run' computes the diff and reports without touching Figma.",
+        "enum": [
+          "merge",
+          "replace",
+          "dry-run"
+        ],
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_import_tokens"
+}

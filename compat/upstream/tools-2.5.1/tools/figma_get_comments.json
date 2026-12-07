@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Get comment threads on a Figma file. Returns threads (root comment + replies) sorted by latest activity, in a compact format by default (author handle, message, timestamps, pinned node, reaction counts). Narrow the result with an explicit node_id (includes comments pinned to nested nodes), thread_id or since, and page with limit/offset — files often have hundreds of comments. Use include_resolved to also see resolved threads and format='full' for raw Figma API objects.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "as_md": {
+        "default": false,
+        "description": "Return comment message bodies as markdown. Default: false",
+        "type": "boolean"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted. A node-id in the URL does not filter comments; use node_id explicitly.",
+        "format": "uri",
+        "type": "string"
+      },
+      "format": {
+        "default": "compact",
+        "description": "'compact' (default) — trimmed fields; 'full' — raw Figma API comment objects.",
+        "enum": [
+          "compact",
+          "full"
+        ],
+        "type": "string"
+      },
+      "include_nested": {
+        "default": true,
+        "description": "With node_id: also match threads pinned to descendants of the node (one extra REST call). Default: true",
+        "type": "boolean"
+      },
+      "include_resolved": {
+        "default": false,
+        "description": "Include resolved (completed) comment threads. Default: false (only active threads unless thread_id is given)",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 30,
+        "description": "Maximum threads to return. Default: 30",
+        "maximum": 200,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "node_id": {
+        "description": "Only threads pinned to this node (e.g. '695:313' or '695-313') or, with include_nested, to any node inside it. Omit or pass an empty string to return threads across the file.",
+        "type": "string"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Threads to skip, for paging. Default: 0",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "since": {
+        "description": "ISO date/time: only threads with a comment or reply created at or after it.",
+        "type": "string"
+      },
+      "thread_id": {
+        "description": "Return only the thread containing this comment ID (root or reply), including resolved threads.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_comments"
+}

@@ -1,0 +1,66 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "How a published library is used across the organization: instances per component/style/variable and which are unused (usages), or insertions and detachments over time — high detach rates point at components that don't meet teams' needs (actions). Enterprise only; the token needs library_analytics:read. Returns totals and top rows.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "all": {
+        "description": "Return every row instead of a summary.",
+        "type": "boolean"
+      },
+      "asset": {
+        "enum": [
+          "component",
+          "style",
+          "variable"
+        ],
+        "type": "string"
+      },
+      "endDate": {
+        "description": "actions: ISO date, default today.",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "The library file (default: the active file).",
+        "type": "string"
+      },
+      "groupBy": {
+        "description": "asset (default), team (actions) or file (usages).",
+        "enum": [
+          "asset",
+          "team",
+          "file"
+        ],
+        "type": "string"
+      },
+      "metric": {
+        "enum": [
+          "usages",
+          "actions"
+        ],
+        "type": "string"
+      },
+      "startDate": {
+        "description": "actions: ISO date, default one year ago.",
+        "type": "string"
+      },
+      "top": {
+        "description": "Rows to return per ranking (default 25).",
+        "maximum": 200,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "asset",
+      "metric"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_library_analytics"
+}

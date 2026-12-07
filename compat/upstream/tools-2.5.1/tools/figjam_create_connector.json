@@ -1,0 +1,57 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Connect two nodes with a connector line in FigJam. Use to create flowcharts, diagrams, and relationship maps.\n\nNodes must exist on the board (stickies, shapes, etc.). Use their node IDs from creation results.\n\n**Magnet positions:** AUTO (default), TOP, BOTTOM, LEFT, RIGHT — controls where the connector attaches to each node.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "endMagnet": {
+        "default": "AUTO",
+        "description": "Magnet position on the end node",
+        "enum": [
+          "AUTO",
+          "TOP",
+          "BOTTOM",
+          "LEFT",
+          "RIGHT"
+        ],
+        "type": "string"
+      },
+      "endNodeId": {
+        "description": "Node ID of the end element",
+        "type": "string"
+      },
+      "label": {
+        "description": "Optional text label on the connector",
+        "maxLength": 5000,
+        "type": "string"
+      },
+      "startMagnet": {
+        "default": "AUTO",
+        "description": "Magnet position on the start node",
+        "enum": [
+          "AUTO",
+          "TOP",
+          "BOTTOM",
+          "LEFT",
+          "RIGHT"
+        ],
+        "type": "string"
+      },
+      "startNodeId": {
+        "description": "Node ID of the start element",
+        "type": "string"
+      }
+    },
+    "required": [
+      "startNodeId",
+      "endNodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_create_connector"
+}

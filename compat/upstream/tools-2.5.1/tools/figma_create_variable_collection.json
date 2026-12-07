@@ -1,0 +1,34 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create an empty variable collection. To create a collection WITH variables and modes in one step, use figma_setup_design_tokens instead. Requires Desktop Bridge plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "additionalModes": {
+        "description": "Additional mode names to create. Example: ['Dark', 'High Contrast']",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "initialModeName": {
+        "description": "Name for the initial mode (default mode is created automatically). Example: 'Light'",
+        "type": "string"
+      },
+      "name": {
+        "description": "Name for the new collection (e.g., 'Brand Colors')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "name": "figma_create_variable_collection"
+}

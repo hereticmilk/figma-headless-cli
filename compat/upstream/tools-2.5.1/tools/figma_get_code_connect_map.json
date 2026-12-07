@@ -1,0 +1,109 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "For the instances in a frame (or the current selection), return the code component each one maps to through your repo's Code Connect files, with a snippet rendered from that instance's actual property values (Size=Large, Label=\"Save\", swapped icon…) and the imports it needs. Call this before writing code from a design so the code uses your real components. Pass nodeId with the file open in Figma, or a figmaUrl (read over REST when the file isn't open). Instances with no Code Connect are listed under `unmapped` — don't invent components for them; build them from the design or ask. Connected instances inside unmapped ones are returned too. Snippets are rendered locally from the templates; slots show as placeholders and anything not exact is listed under `approximations` (for Figma-rendered snippets, use figma_preview_code_connect). Source of truth is your repo (Local Mode: repoRoot; Cloud Mode: pass files): mappings published from another repo or made in Figma's UI can't be read through Figma's public APIs.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "configs": {
+        "anyOf": [
+          {
+            "const": "auto",
+            "type": "string"
+          },
+          {
+            "items": {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "type": "array"
+          }
+        ],
+        "description": "Which figma.config.json files to index: \"auto\" finds up to 20 under repoRoot (skipping node_modules and .git), or list their repo-relative paths."
+      },
+      "expandSlots": {
+        "description": "Render slot contents through their Code Connect instead of placeholders (approximate). Default false.",
+        "type": "boolean"
+      },
+      "figmaSource": {
+        "description": "Where to read Figma from: \"auto\" (bridge when it is on the file, else REST), \"bridge\" or \"rest\".",
+        "enum": [
+          "auto",
+          "bridge",
+          "rest"
+        ],
+        "type": "string"
+      },
+      "figmaUrl": {
+        "description": "Figma node URL with node-id, e.g. https://www.figma.com/design/<key>/<name>?node-id=42-100",
+        "maxLength": 2048,
+        "pattern": "^https:\\/\\/",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "With nodeId: the file it is in. Default: the active file.",
+        "pattern": "^[A-Za-z0-9]{10,128}$",
+        "type": "string"
+      },
+      "files": {
+        "description": "File contents when there's no repoRoot (Cloud Mode): Code Connect files and optionally figma.config.json files. Max 300 files, 256 KB each, 4 MB total.",
+        "items": {
+          "properties": {
+            "content": {
+              "maxLength": 262144,
+              "type": "string"
+            },
+            "path": {
+              "description": "Repo-relative path, e.g. src/figma/Button.figma.ts or figma.config.json",
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "type": "object"
+        },
+        "maxItems": 300,
+        "type": "array"
+      },
+      "includeNested": {
+        "description": "Also list instances nested inside mapped instances. Default false.",
+        "type": "boolean"
+      },
+      "label": {
+        "description": "Which label to show when a component has Code Connect for several. Default: the first config's label.",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "maxInstances": {
+        "description": "Default 100.",
+        "maximum": 500,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "nodeId": {
+        "description": "Frame, instance, component or set. Default: the current selection.",
+        "maxLength": 64,
+        "pattern": "^I?\\d+[:-]\\d+(;\\d+[:-]\\d+)*$",
+        "type": "string"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_code_connect_map"
+}

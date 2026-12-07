@@ -1,0 +1,12 @@
+node_modules/
+spec/openapi.yaml
+# Generated from spec/openapi.yaml by scripts/gen-optable.ts (npm run spec:check compares the text).
+src/optable.gen.ts
+package-lock.json
+# figdiff/: the ported figdiff engine keeps the code style of figdiff 0.2.0 (a reformat would hide the diff to the
+# original); its checks are its own typecheck and tests (figdiff/package.json, MIGRATION.md).
+figdiff/
+# compat/upstream/tools-<version>/: pinned upstream tool list, written byte-exact by compat/scripts/dump-upstream-tools.ts
+# (--check compares the text).
+compat/upstream/
+dist/

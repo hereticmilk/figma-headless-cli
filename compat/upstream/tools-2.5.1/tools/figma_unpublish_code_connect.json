@@ -1,0 +1,76 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Remove published Code Connect from Figma using the repo's @figma/code-connect CLI: either every component in your Code Connect files (mode: \"files\"), or one component and label (mode: \"node\"). Dry run first (default) returns what would be removed and a planId; removing needs the same arguments plus dryRun: false and that planId, and the person's confirmation. Developers stop seeing these snippets in Dev Mode for everyone using the library. Node mode removes whatever is published for that node and label, which may have come from another repo or Figma's UI. Runs code from your repo with FIGMA_ACCESS_TOKEN from the server environment. Call this tool directly. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "configPath": {
+        "description": "figma.config.json to use (repo-relative). Default: <project>/figma.config.json.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "dryRun": {
+        "description": "Default true: list what would be removed and return a planId.",
+        "type": "boolean"
+      },
+      "figmaUrl": {
+        "description": "Node mode: the component's Figma URL (with node-id).",
+        "maxLength": 2048,
+        "pattern": "^https:\\/\\/",
+        "type": "string"
+      },
+      "files": {
+        "description": "Repo-relative Code Connect files of the project (at most 200). Default: every file the project's include matches.",
+        "items": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 200,
+        "minItems": 1,
+        "type": "array"
+      },
+      "label": {
+        "description": "Node mode: required. Files mode: CLI --label (default: the config's or each file's label).",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+()-]{0,39}$",
+        "type": "string"
+      },
+      "mode": {
+        "description": "\"files\": every component in the project's Code Connect files; \"node\": one component (figmaUrl) and label.",
+        "enum": [
+          "files",
+          "node"
+        ],
+        "type": "string"
+      },
+      "planId": {
+        "description": "The planId a dry run returned (required with dryRun: false).",
+        "pattern": "^ccp_[0-9a-f]{20}$",
+        "type": "string"
+      },
+      "project": {
+        "description": "Code Connect project folder inside repoRoot, where figma.config.json lives (the folder you'd run `figma connect` in). Default: repoRoot.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      },
+      "repoRoot": {
+        "description": "Absolute path of the repository (the outer boundary for every read and write). Local Mode. Defaults to FIGMA_CODE_CONNECT_ROOT.",
+        "maxLength": 1024,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "type": "object"
+  },
+  "name": "figma_unpublish_code_connect"
+}

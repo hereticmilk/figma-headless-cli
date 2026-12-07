@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Rename a node in the layer panel.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "newName": {
+        "description": "The new name for the node",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "The node ID to rename",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "newName"
+    ],
+    "type": "object"
+  },
+  "name": "figma_rename_node"
+}

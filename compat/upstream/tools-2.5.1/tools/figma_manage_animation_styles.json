@@ -1,0 +1,148 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Manage reusable Motion animation styles, the motion layer of a design system.\n- list_presets: Figma's built-in animation styles with each one's props and defaults.\n- list: local custom animation styles and their entries.\n- create: a custom style (name, description) from entries, each a preset with duration, offset, easing and props. Durations and easings can bind to TIMING/EASING variables.\n- update: rename, change the description, or append entries.\n- remove_entry: drop one entry (entryId from list).\n- delete: remove the style.\nApply a custom style with figma_apply_animation customStyleId.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "action": {
+        "enum": [
+          "list_presets",
+          "list",
+          "create",
+          "update",
+          "remove_entry",
+          "delete"
+        ],
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "entries": {
+        "description": "Entries to add (create, update)",
+        "items": {
+          "properties": {
+            "duration": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "durationVariableId": {
+              "description": "Bind duration to a TIMING variable",
+              "type": "string"
+            },
+            "easing": {
+              "description": "Easing: a literal curve, or an EASING variable to bind",
+              "properties": {
+                "bezier": {
+                  "description": "Control points for CUSTOM_CUBIC_BEZIER, as in CSS cubic-bezier(x1, y1, x2, y2)",
+                  "properties": {
+                    "x1": {
+                      "type": "number"
+                    },
+                    "x2": {
+                      "type": "number"
+                    },
+                    "y1": {
+                      "type": "number"
+                    },
+                    "y2": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x1",
+                    "y1",
+                    "x2",
+                    "y2"
+                  ],
+                  "type": "object"
+                },
+                "bounce": {
+                  "description": "Spring bounce (0–1) for CUSTOM_SPRING",
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "type": {
+                  "description": "Easing curve. CUSTOM_CUBIC_BEZIER needs `bezier`; CUSTOM_SPRING needs `bounce`.",
+                  "enum": [
+                    "EASE_IN",
+                    "EASE_OUT",
+                    "EASE_IN_AND_OUT",
+                    "LINEAR",
+                    "EASE_IN_BACK",
+                    "EASE_OUT_BACK",
+                    "EASE_IN_AND_OUT_BACK",
+                    "CUSTOM_CUBIC_BEZIER",
+                    "GENTLE",
+                    "QUICK",
+                    "BOUNCY",
+                    "SLOW",
+                    "CUSTOM_SPRING",
+                    "HOLD"
+                  ],
+                  "type": "string"
+                },
+                "variableId": {
+                  "description": "Bind an EASING variable instead of a literal curve (the other fields are then ignored)",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "preset": {
+              "description": "Figma animation style id, e.g. 'Opacity'",
+              "type": "string"
+            },
+            "props": {
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "description": "Preset-specific options (e.g. {type:'fadeIn'}, {direction:'right', distance:120}). Valid keys and defaults per preset: figma_manage_animation_styles action 'list_presets'.",
+              "type": "object"
+            },
+            "timelineOffset": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "preset"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "entryId": {
+        "description": "Entry id to remove (remove_entry)",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "name": {
+        "description": "Style name; use '/' for folders, e.g. 'Motion/Enter'",
+        "type": "string"
+      },
+      "styleId": {
+        "description": "Custom animation style id (update, remove_entry, delete)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
+  "name": "figma_manage_animation_styles"
+}

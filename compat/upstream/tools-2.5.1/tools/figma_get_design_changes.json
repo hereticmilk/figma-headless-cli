@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Get recent document changes detected in Figma. Returns buffered change events including which nodes changed, whether styles were modified, and change counts. WebSocket-only — events are captured via Desktop Bridge plugin. Use this to understand what changed since you last checked.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "clear": {
+        "default": false,
+        "description": "Clear the change buffer after reading. Set to true for polling workflows.",
+        "type": "boolean"
+      },
+      "count": {
+        "description": "Maximum number of change events to return (chronological order, oldest to newest; returns the last N events)",
+        "type": "number"
+      },
+      "since": {
+        "description": "Only return changes after this Unix timestamp (ms). Useful for incremental polling.",
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_design_changes"
+}

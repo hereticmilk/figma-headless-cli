@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create a table on a FigJam board with optional cell data. Use for structured data display, comparison matrices, and organized information.\n\n**Data format:** 2D array of strings, e.g. [[\"Header1\", \"Header2\"], [\"Row1Col1\", \"Row1Col2\"]]",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "columns": {
+        "description": "Number of columns (1-50)",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "number"
+      },
+      "data": {
+        "description": "2D array of cell text content (row-major order)",
+        "items": {
+          "items": {
+            "maxLength": 5000,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "rows": {
+        "description": "Number of rows (1-100)",
+        "maximum": 100,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X position on canvas",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position on canvas",
+        "type": "number"
+      }
+    },
+    "required": [
+      "rows",
+      "columns"
+    ],
+    "type": "object"
+  },
+  "name": "figjam_create_table"
+}

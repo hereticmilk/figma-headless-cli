@@ -1,0 +1,63 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Add a rectangle or ellipse shape to a specific slide with optional fill color.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fillColor": {
+        "default": "#CCCCCC",
+        "description": "Hex color e.g. '#FF5733'",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "height": {
+        "description": "Height in pixels",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "shapeType": {
+        "description": "Shape type",
+        "enum": [
+          "RECTANGLE",
+          "ELLIPSE"
+        ],
+        "type": "string"
+      },
+      "slideId": {
+        "description": "The node ID of the slide",
+        "maxLength": 50,
+        "type": "string"
+      },
+      "width": {
+        "description": "Width in pixels",
+        "maximum": 10000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "x": {
+        "description": "X position",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y position",
+        "type": "number"
+      }
+    },
+    "required": [
+      "slideId",
+      "shapeType",
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "type": "object"
+  },
+  "name": "figma_add_shape_to_slide"
+}

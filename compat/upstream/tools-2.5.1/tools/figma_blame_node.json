@@ -1,0 +1,50 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Find the version that introduced a specific change to a node — answers 'who/when added this'. Walks version history backward via binary search (~log2(N) API calls instead of N) to localize the introduction point. Returns the version's metadata (label/author/timestamp). Default includes autosaves for finer attribution; system 'Figma' user appears occasionally for scheduled snapshots and is flagged via attribution_certainty='system_attributed'. Specify EXACTLY ONE of target_component_property or target_child_node_id. node_id is optional — if omitted, falls back to the first node in the current Figma selection.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      },
+      "include_autosaves": {
+        "default": true,
+        "description": "Include auto-saved versions in the search range. Default true (better attribution accuracy; most autosaves carry the real human user).",
+        "type": "boolean"
+      },
+      "max_versions_to_walk": {
+        "default": 200,
+        "description": "Lookback cap. Binary search probes ~log2(N) of these. Default 200, max 500.",
+        "maximum": 500,
+        "minimum": 2,
+        "type": "integer"
+      },
+      "node_id": {
+        "description": "The parent node ID to inspect (typically a COMPONENT_SET). If omitted, falls back to the first node in the current Figma selection.",
+        "type": "string"
+      },
+      "start_version": {
+        "default": "current",
+        "description": "Version to walk backward from. Default 'current' (HEAD).",
+        "type": "string"
+      },
+      "target_child_node_id": {
+        "description": "A descendant node ID — find when this child was first added under node_id.",
+        "type": "string"
+      },
+      "target_component_property": {
+        "description": "A componentPropertyDefinitions key (e.g. 'Disabled#1:2') — find when this property was first added to the node.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_blame_node"
+}

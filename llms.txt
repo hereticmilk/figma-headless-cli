@@ -1,0 +1,30 @@
+# figma-headless-cli
+
+> Read and change Figma files through a CLI, a local HTTP API, or a stdio MCP server. The daemon runs the Figma web editor in Chrome with the owner's session.
+
+Ask the owner to run `figma-headless-cli auth login` if the session expires. Ordinary reads with the default configuration need no REST token.
+
+Use `variables_list` on MCP for the core operation `variables.list`. Bridge tools keep their names. Select the target with `figma_navigate` for calls that use the active file. For a multi-file write, specify `fileKeys`. The option `allFiles: true` targets all attached files.
+
+For CLI or HTTP operations, read `ok`. A bridge tool error gives `TOOL_ERROR` with the tool result in `error.details.result`. For MCP, inspect `isError` and read `content`.
+
+For a gate, show the owner the plan and the full arguments. A bridge plan truncates each argument value to 500 UTF-16 code units. Confirm only after the owner approves. If a write loses its response, inspect the file and journal before you retry.
+
+A snapshot saves the current page by default. Before editing, pass all relevant page IDs with `--ids` to `snapshot save`. Report changes only for the saved scope. A `nodeId` overrides that scope in a comparison. Select a node from a saved page.
+
+## Guides
+
+- [Start here](README.md): MCP setup for agents, install, sign in, script and CI examples, and the table of commands
+- [Call operations](docs/clients.md): CLI options, HTTP authentication, MCP setup, and result formats
+- [Change and compare files](docs/operations.md): write permissions, gate confirmations, compact reads, and snapshot scope
+- [Configure the daemon](docs/configuration.md): configuration fields, token requirements, page load limits, and error codes
+- [Compare with other tools](docs/comparison.md): a feature table of figma-headless-cli, other Figma tools, the REST API and the Plugin API, with sources
+
+## Reference
+
+- [Core API contract](spec/openapi.yaml): routes, input schemas, and operation classes
+
+## Optional
+
+- [License](LICENSE): Apache License 2.0
+- [Notices](NOTICE): third-party licenses and notices

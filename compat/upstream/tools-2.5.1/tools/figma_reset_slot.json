@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Reset a slot on a component instance to its default (empty) state from the main component. Uses SlotNode.resetSlot().\n\n**MULTI-FILE (Local Mode only):** Pass fileKey to run this against a specific connected file without switching the active file/target lock (see figma_list_open_files). Does not change the active file or target lock. Cloud Mode pairs with a single plugin instance and rejects fileKey.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "instanceId": {
+        "description": "Instance ID — use with slotName when slotId is unknown",
+        "type": "string"
+      },
+      "slotId": {
+        "description": "Direct SlotNode ID",
+        "type": "string"
+      },
+      "slotName": {
+        "description": "Slot layer name on the instance",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_reset_slot"
+}

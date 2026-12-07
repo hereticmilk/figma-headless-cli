@@ -1,0 +1,34 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Set an instance's component properties (TEXT, BOOLEAN, INSTANCE_SWAP, VARIANT) by name — the way to change content inside an instance, since editing its text layers directly fails silently. #id suffixes are handled. Slots: use figma_append_to_slot (components toolset).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "nodeId": {
+        "description": "Instance node ID.",
+        "type": "string"
+      },
+      "properties": {
+        "additionalProperties": {
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "description": "Properties to set. Keys are property names (e.g., 'Label', 'Show Icon', 'Size'). Values are strings for TEXT/VARIANT properties, booleans for BOOLEAN properties. The tool automatically handles the #nodeId suffix for TEXT/BOOLEAN/INSTANCE_SWAP properties.",
+        "type": "object"
+      }
+    },
+    "required": [
+      "nodeId",
+      "properties"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_instance_properties"
+}

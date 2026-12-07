@@ -1,0 +1,79 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Export an animated frame as MP4, GIF or WebM. The node should be the frame that holds the Motion timeline (its top-level frame). The file is written to outputPath (default: the OS temp folder) and the path is returned. An existing file is never replaced unless overwrite is true.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileKey": {
+        "description": "Local Mode: run in this open file (see figma_list_open_files) without changing the active file.",
+        "type": "string"
+      },
+      "format": {
+        "enum": [
+          "MP4",
+          "GIF",
+          "WEBM"
+        ],
+        "type": "string"
+      },
+      "fps": {
+        "description": "MP4/WebM: 12, 24, 30 or 60. GIF: 8, 12, 15, 24 or 30",
+        "maximum": 9007199254740991,
+        "minimum": -9007199254740991,
+        "type": "integer"
+      },
+      "height": {
+        "description": "Output height in px",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "loopCount": {
+        "description": "GIF loops (0 = forever)",
+        "maximum": 9007199254740991,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "nodeId": {
+        "description": "Frame to export. Defaults to the current selection",
+        "type": "string"
+      },
+      "outputPath": {
+        "description": "Where to write the file. Default: OS temp folder",
+        "type": "string"
+      },
+      "overwrite": {
+        "default": false,
+        "description": "Replace a file that already exists at outputPath",
+        "type": "boolean"
+      },
+      "quality": {
+        "description": "MP4/WebM quality",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ],
+        "type": "string"
+      },
+      "scale": {
+        "description": "0.5, 0.75, 1, 1.5, 2, 3 or 4. Use scale, width or height, not several",
+        "type": "number"
+      },
+      "width": {
+        "description": "Output width in px",
+        "exclusiveMinimum": 0,
+        "type": "number"
+      }
+    },
+    "required": [
+      "format"
+    ],
+    "type": "object"
+  },
+  "name": "figma_export_animation"
+}

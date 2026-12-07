@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Create an extended collection (Enterprise): it inherits every variable of a library collection (collectionKey) or of one of this file's own collections (collectionId), and overrides values per mode, e.g. a brand or product theme. With neither, lists both kinds. Set override values afterwards with figma_update_variable on the extension's modes; undo one with figma_reset_variable_override.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "collectionId": {
+        "description": "Id of one of this file's own collections (from the listing).",
+        "type": "string"
+      },
+      "collectionKey": {
+        "description": "Library collection key (from the listing).",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Local Mode: run in this open file without changing the active file.",
+        "type": "string"
+      },
+      "name": {
+        "description": "Name for the extended collection.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_extend_library_collection"
+}

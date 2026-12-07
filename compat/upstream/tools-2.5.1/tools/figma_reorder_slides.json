@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Reorder slides by providing a new 2D array of slide IDs. Each inner array represents a row in the grid. WARNING: This is a destructive operation.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "grid": {
+        "description": "2D array of slide IDs representing the new order, e.g. [['1:2','1:3'],['1:4']]",
+        "items": {
+          "items": {
+            "maxLength": 50,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "maxItems": 50,
+        "type": "array"
+      }
+    },
+    "required": [
+      "grid"
+    ],
+    "type": "object"
+  },
+  "name": "figma_reorder_slides"
+}

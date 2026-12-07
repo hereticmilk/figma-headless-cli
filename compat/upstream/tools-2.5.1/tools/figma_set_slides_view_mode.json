@@ -1,0 +1,27 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Toggle the Figma Slides viewport between grid view and single-slide view.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "mode": {
+        "description": "View mode",
+        "enum": [
+          "grid",
+          "single-slide"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_slides_view_mode"
+}

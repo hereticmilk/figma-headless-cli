@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Before building from a design system, map each UI element the request needs (plain words, e.g. [\"primary button\", \"date picker\"]) to a REAL component. Each item comes back matched (build with it), possible (a person confirms), or gap (the system lacks it: put the returned GAP note where it belongs, never a look-alike). Pass parts to check a matched component has what's needed (e.g. a card's image). Searches the active file; pass libraryFileKeys for published libraries. Verify the build with figma_audit_adherence.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "askUser": {
+        "description": "Ask the person about unclear matches and gaps when the client can show a form (default true).",
+        "type": "boolean"
+      },
+      "fileKey": {
+        "description": "Read local components from this open file instead of the active one.",
+        "type": "string"
+      },
+      "includeLocal": {
+        "description": "Search the active file's components (default true).",
+        "type": "boolean"
+      },
+      "libraryFileKeys": {
+        "description": "Published library file keys to search (REST).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "libraryFileUrls": {
+        "description": "Published library file URLs (alternative to keys).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "needs": {
+        "description": "The UI elements the request needs, in plain words, one per entry.",
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 40,
+        "minItems": 1,
+        "type": "array"
+      },
+      "onUnclear": {
+        "description": "\"ask\" (default) stops on unclear matches; \"placeholder\" marks them with a GAP note naming the candidates.",
+        "enum": [
+          "ask",
+          "placeholder"
+        ],
+        "type": "string"
+      },
+      "parts": {
+        "description": "Parts a need must have, e.g. [{ need: \"article card\", parts: [\"image\", \"title\"] }]; missing ones come back as part gaps.",
+        "items": {
+          "properties": {
+            "need": {
+              "type": "string"
+            },
+            "parts": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 12,
+              "type": "array"
+            }
+          },
+          "required": [
+            "need",
+            "parts"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "needs"
+    ],
+    "type": "object"
+  },
+  "name": "figma_resolve_components"
+}

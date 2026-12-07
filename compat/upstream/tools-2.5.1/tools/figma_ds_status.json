@@ -1,0 +1,55 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Read or update design-system extraction porting progress (persisted in <outDir>/.extraction/status.json so long engagements survive session boundaries). Call with only outDir to get a progress summary; pass update to record a component's porting status. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "outDir": {
+        "description": "The outDir used in figma_ds_analyze.",
+        "type": "string"
+      },
+      "update": {
+        "description": "Status update to record. Omit to just read progress.",
+        "properties": {
+          "component": {
+            "description": "Component name from the inventory.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Why skipped / consolidation decisions / gotchas.",
+            "type": "string"
+          },
+          "status": {
+            "description": "New porting status.",
+            "enum": [
+              "pending",
+              "in-progress",
+              "ported",
+              "skipped"
+            ],
+            "type": "string"
+          },
+          "storyFile": {
+            "description": "Relative path of the story file, once written.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "component",
+          "status"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "outDir"
+    ],
+    "type": "object"
+  },
+  "name": "figma_ds_status"
+}

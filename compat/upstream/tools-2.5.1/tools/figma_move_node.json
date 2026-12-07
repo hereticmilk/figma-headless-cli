@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Move a node to a new position within its parent.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "nodeId": {
+        "description": "The node ID to move",
+        "type": "string"
+      },
+      "x": {
+        "description": "New X position",
+        "type": "number"
+      },
+      "y": {
+        "description": "New Y position",
+        "type": "number"
+      }
+    },
+    "required": [
+      "nodeId",
+      "x",
+      "y"
+    ],
+    "type": "object"
+  },
+  "name": "figma_move_node"
+}

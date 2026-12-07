@@ -1,0 +1,80 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Library-level parity between a Figma component library and its code counterpart: which components exist on both sides, which are only in Figma, and which are only in code. Pairs by exact name, then the same words ignoring case/punctuation/folders, then the same UI concept (only when unambiguous, so nothing is force-paired). Archived/deprecated/private Figma components are listed separately, not counted as missing. Figma side: the active file's components (default) and/or published libraries (libraryFileKeys, REST). Code side: componentsDir (file names, Local Mode) and/or a components list. With manifestPath (Custom Elements Manifest) or — for React libraries — componentsDir alone (cva variants and literal-union/boolean props read from source), each pair is also compared prop by prop. Then use figma_check_design_parity on a pair for visual specs. Deterministic; it reports differences and decides nothing.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "classPrefixes": {
+        "description": "Class-name prefixes to strip when matching, e.g. [\"AL\"] for ALButton → Button.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "components": {
+        "description": "Code component names (alternative or addition to componentsDir).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "componentsDir": {
+        "description": "Folder of the code library's component files, e.g. \"src/components/ui\" (Local Mode).",
+        "type": "string"
+      },
+      "contractsDir": {
+        "description": "Folder of component contract files (*.contract.json with props[].bindings.figma.omit / pairWith) — decisions already on record: omitted props aren't drift, and recorded pairings beat automatic matching. Local Mode.",
+        "type": "string"
+      },
+      "decisions": {
+        "additionalProperties": {
+          "properties": {
+            "omit": {
+              "description": "Code props deliberately not in Figma.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "pairWith": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Code prop → Figma axis/property name.",
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "description": "Inline decisions per component (key: code component or tag name), e.g. { \"button\": { \"omit\": [\"fullWidth\"], \"pairWith\": { \"isPill\": \"Shape\" } } }.",
+        "type": "object"
+      },
+      "includeLocal": {
+        "description": "Include components defined in the active Figma file. Default true.",
+        "type": "boolean"
+      },
+      "libraryFileKeys": {
+        "description": "Published Figma library file keys (REST).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "manifestJson": {
+        "description": "The manifest's contents, as an alternative to manifestPath (any mode).",
+        "type": "string"
+      },
+      "manifestPath": {
+        "description": "custom-elements.json (Custom Elements Manifest) of the code library — enables property-level parity: Figma variant axes and component properties vs. code props and slots. React wrappers built with @lit/react share these props. Local Mode.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_check_library_parity"
+}

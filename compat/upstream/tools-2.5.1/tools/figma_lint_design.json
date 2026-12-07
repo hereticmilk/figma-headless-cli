@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Check a node tree (or the current page) for WCAG 2.2 problems — contrast, non-text contrast, color-only meaning, focus indicators, target size, alt text, headings, reflow, reading order, disabled context — plus design-system issues (hardcoded colors, missing text styles, detached components, wrong-role tokens) and layout issues. Findings carry severity and WCAG level. Readability hints (line height, letter spacing…) are opt-in via rules ['best-practice']; they are not WCAG failures.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "maxDepth": {
+        "description": "Maximum tree depth to traverse (default: 10)",
+        "type": "number"
+      },
+      "maxFindings": {
+        "description": "Maximum findings before stopping (default: 100)",
+        "type": "number"
+      },
+      "nodeId": {
+        "description": "Node to lint (default: current page).",
+        "type": "string"
+      },
+      "rules": {
+        "description": "Groups or rule IDs. Default ['wcag','design-system','layout']; also 'best-practice', 'all', or IDs like 'wcag-contrast'.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_lint_design"
+}

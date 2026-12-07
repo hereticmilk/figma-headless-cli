@@ -1,0 +1,62 @@
+{
+  "fixtureVersion": 2,
+  "editorVersion": "126.7.10",
+  "pluginApiVersion": "1.132.0",
+  "captureStatus": "synthetic-reference",
+  "description": "Tri-state matrix: a proven value projects CSS, an explicitly absent field never invents a property, and an unavailable field keeps the applicable properties indeterminate with the source reason instead of a guessed default.",
+  "provenance": {
+    "css": {
+      "method": "synthetic-reference",
+      "note": "Hand-authored regression reference for projectSnapshot. Indeterminate entries are projection states, not getCSSAsync output; only the value entries participate in capture parity."
+    },
+    "localAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real .fig capture of this node yet."
+    },
+    "remoteAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real REST capture of this node yet."
+    }
+  },
+  "nodes": [
+    {
+      "id": "known",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "known",
+      "input": {
+        "size": { "state": "value", "value": { "x": 20, "y": 10 } },
+        "sizing": { "state": "value", "value": { "horizontal": "fixed", "vertical": "fixed", "grow": null, "align": null, "positioning": "auto" } },
+        "opacity": { "state": "absent" }
+      }
+    },
+    {
+      "id": "unknown",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "unknown",
+      "input": {
+        "sizing": { "state": "value", "value": { "horizontal": "fixed", "vertical": "fixed", "grow": null, "align": null, "positioning": "auto" } },
+        "size": { "state": "unavailable", "reason": "not-in-source-format" }
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "node": "known",
+      "css": [
+        ["width", "20px"],
+        ["height", "10px"]
+      ],
+      "absentProperties": ["opacity"]
+    },
+    {
+      "node": "unknown",
+      "css": [
+        ["width", { "state": "unavailable", "reason": "not-in-source-format" }],
+        ["height", { "state": "unavailable", "reason": "not-in-source-format" }]
+      ],
+      "absentProperties": ["opacity"]
+    }
+  ]
+}

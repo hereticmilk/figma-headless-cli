@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Deep-extract ONE component from the inventory for porting into the design system: returns its source (capped), local import closure (relative imports to follow), prop contract, observed call-site variants, vendor classification, style touchpoints (classNames, CSS-module imports, custom properties referenced), and a ready-to-adapt CSF3 story scaffold with variant stories inferred from real usage. The agent then ports the component into <outDir>/src/components/<Name>/ and records progress with figma_ds_status. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "component": {
+        "description": "Component name from the inventory (see figma_ds_analyze topByUsage, or the analysis manifest for the full list).",
+        "type": "string"
+      },
+      "outDir": {
+        "description": "The outDir used in figma_ds_analyze (manifest is read from it).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "outDir",
+      "component"
+    ],
+    "type": "object"
+  },
+  "name": "figma_ds_extract_component"
+}

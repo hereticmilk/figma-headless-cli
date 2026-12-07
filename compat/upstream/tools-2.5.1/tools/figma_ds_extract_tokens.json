@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Extract design tokens from analyzed codebases into canonical DTCG JSON (plus optional CSS variables / Tailwind / SCSS / TypeScript projections). Mines declared styling intent first — :root and @theme custom properties (light+dark → multi-mode tokens), SCSS variables, tailwind.config theme values, shadcn HSL triples — then promotes recurring raw values (hex colors, spacing/radius/font sizes) above a frequency threshold. Every token carries provenance (source file:line, confidence, frequency) in $extensions. Names are structural as-mined; do a semantic-naming review pass with the user afterwards. The DTCG output is directly importable into Figma variables with figma_import_tokens (top-level groups become collections). Requires figma_ds_analyze to have run for the same outDir. Local Mode only.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "dtcgDialect": {
+        "default": "legacy",
+        "description": "DTCG dialect: 'legacy' hex-string colors (max compatibility) or '2025' DTCG 2025.10 object colors/dimensions.",
+        "enum": [
+          "2025",
+          "legacy"
+        ],
+        "type": "string"
+      },
+      "formats": {
+        "default": [
+          "dtcg",
+          "css-vars"
+        ],
+        "description": "Token file formats to write under <outDir>/tokens/. 'dtcg' (canonical) is always written. Match the app's styling method — e.g. add 'tailwind-v4' for a Tailwind app, 'scss' for SCSS.",
+        "items": {
+          "enum": [
+            "dtcg",
+            "css-vars",
+            "tailwind-v4",
+            "tailwind-v3",
+            "scss",
+            "ts-module",
+            "json-nested",
+            "json-flat",
+            "tokens-studio",
+            "style-dictionary-v3"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "minFrequency": {
+        "default": 4,
+        "description": "How often a raw (undeclared) value must recur to be promoted to a token (default 4). Values below the threshold are listed in the report for review.",
+        "maximum": 100,
+        "minimum": 2,
+        "type": "number"
+      },
+      "outDir": {
+        "description": "The outDir used in figma_ds_analyze (reads .extraction/analysis.json from it). Default: '<first target of the analysis run>/design-system' — pass explicitly when in doubt.",
+        "type": "string"
+      },
+      "targets": {
+        "description": "Override: scan these app roots instead of the analysis manifest's targets (rarely needed).",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "write": {
+        "default": true,
+        "description": "Write token files to <outDir>/tokens/ (default true). False returns the DTCG document inline instead (dry run).",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_ds_extract_tokens"
+}

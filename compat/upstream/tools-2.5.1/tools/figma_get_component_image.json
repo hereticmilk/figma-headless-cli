@@ -1,0 +1,46 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Render a specific component or node as an image (PNG, JPG, SVG, PDF). Returns image URL valid for 30 days. Use when user asks for: component screenshot, visual preview, rendered output, or 'show me'. NOT for component metadata/properties (use figma_get_component). NOT for getting code/layout data (use figma_get_component_for_development). Best for: visual references, design review, documentation. For files to use in code, use figma_export_assets.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "fileUrl": {
+        "description": "Figma file URL (e.g., https://figma.com/design/abc123). Auto-detected from WebSocket Desktop Bridge connection. Only required if not connected.",
+        "format": "uri",
+        "type": "string"
+      },
+      "format": {
+        "default": "png",
+        "description": "Image format (default: png)",
+        "enum": [
+          "png",
+          "jpg",
+          "svg",
+          "pdf"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Component node ID to render as image (e.g., '695:313')",
+        "type": "string"
+      },
+      "scale": {
+        "default": 2,
+        "description": "Image scale factor (0.01-4, default: 2 for high quality)",
+        "maximum": 4,
+        "minimum": 0.01,
+        "type": "number"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_component_image"
+}

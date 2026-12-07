@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Screenshot a node (or the current page) from the live plugin state, so it reflects changes made a moment ago. PNG at 1x by default, capped at 1568px on the longest side. For files to use in code, use figma_export_assets.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "format": {
+        "default": "PNG",
+        "description": "PNG (default), JPG for photos/gradients, or SVG.",
+        "enum": [
+          "PNG",
+          "JPG",
+          "SVG"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Node to capture (default: current page).",
+        "type": "string"
+      },
+      "scale": {
+        "default": 1,
+        "description": "Scale (default 1; capped at 1568px).",
+        "maximum": 4,
+        "minimum": 0.5,
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_capture_screenshot"
+}

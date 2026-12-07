@@ -1,0 +1,44 @@
+{
+  "fixtureVersion": 2,
+  "editorVersion": "126.7.10",
+  "pluginApiVersion": "1.132.0",
+  "captureStatus": "synthetic-reference",
+  "description": "Bound variable identity attached to a resolved CSS value: proven token metadata yields WEB syntax on the same property without rewriting the resolved value and without inventing a *-token property.",
+  "provenance": {
+    "css": {
+      "method": "synthetic-reference",
+      "note": "Hand-authored regression reference for projectSnapshot. A real getCSSAsync() capture recorded with scripts/inspect-golden-capture must replace it before normative acceptance."
+    },
+    "localAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real .fig capture of this node yet."
+    },
+    "remoteAdapter": {
+      "method": "synthetic-reference",
+      "note": "Normalized input hand-authored to the normalize/model contract; no committed real REST capture of this node yet."
+    }
+  },
+  "nodes": [
+    {
+      "id": "known",
+      "parentId": null,
+      "type": "FRAME",
+      "name": "known",
+      "input": {
+        "size": { "state": "value", "value": { "x": 20, "y": 10 } },
+        "sizing": { "state": "value", "value": { "horizontal": "fixed", "vertical": "fixed", "grow": null, "align": null, "positioning": "auto" } },
+        "boundVariables": { "state": "value", "value": [{ "field": "size", "target": "width", "variableId": "opaque-id", "name": "--surface-width" }] }
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "node": "known",
+      "css": [
+        ["width", "20px"],
+        ["height", "10px"]
+      ],
+      "variables": { "width": ["--surface-width"] }
+    }
+  ]
+}

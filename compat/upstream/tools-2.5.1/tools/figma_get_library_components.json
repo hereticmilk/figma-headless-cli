@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+  },
+  "description": "Discover published components from a shared/team library file.\n\n**USE THIS when you need to use components from a published design system library** (a different file than the one currently open). This bridges the gap between library discovery and instantiation.\n\n**WORKFLOW:**\n1. Call this tool with the library file's URL or file key\n2. Browse the returned components — results include COMPONENT_SET (with variants array) and standalone COMPONENT types\n3. Use figma_instantiate_component with a VARIANT key (from the variants array inside a COMPONENT_SET result, NOT the component set key itself)\n\n**SEARCH NOTE:** The query filter matches both component names AND descriptions. If you get unexpected results (e.g., \"Accordion\" when searching \"Button\"), verify the result name matches what you need — it may have matched on a description mention.\n\n**MULTI-FILE TIP:** If you need to find a specific component and REST API search returns too many results, you can switch to the library file via figma_navigate, use figma_execute to find the exact component and its variant key, then switch back.\n\n**NOTE:** Requires FIGMA_ACCESS_TOKEN to be set (uses the Figma REST API to read the library file).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "includeVariants": {
+        "default": false,
+        "description": "Include individual variant components (default: false, only returns component sets)",
+        "type": "boolean"
+      },
+      "libraryFileKey": {
+        "description": "The file key of the library file (e.g., 'abc123'). Either this or libraryFileUrl is required.",
+        "type": "string"
+      },
+      "libraryFileUrl": {
+        "description": "The URL of the library file (e.g., https://www.figma.com/design/abc123/My-Design-System). Either this or libraryFileKey is required.",
+        "type": "string"
+      },
+      "limit": {
+        "default": 25,
+        "description": "Maximum results to return (default: 25, max: 100)",
+        "type": "number"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Offset for pagination",
+        "type": "number"
+      },
+      "query": {
+        "description": "Search query to filter components by name (e.g., 'Button', 'Card'). Leave empty to get all components.",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figma_get_library_components"
+}

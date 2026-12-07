@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+  },
+  "description": "Delete a comment from a Figma file by its comment ID. Use figma_get_comments to find comment IDs first.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "comment_id": {
+        "description": "The ID of the comment to delete. Get IDs from figma_get_comments.",
+        "type": "string"
+      },
+      "fileUrl": {
+        "description": "Figma file URL. Uses current URL if omitted.",
+        "format": "uri",
+        "type": "string"
+      }
+    },
+    "required": [
+      "comment_id"
+    ],
+    "type": "object"
+  },
+  "name": "figma_delete_comment"
+}

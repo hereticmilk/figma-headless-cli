@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Bind a node's spacing, radius, size, stroke weight, opacity and typography to EXISTING variables, and apply a text or effect style, by name or id. Fields: padding, paddingX, paddingY, gap, cornerRadius (shorthands) or exact ones (paddingLeft, itemSpacing, topLeftRadius, width, minWidth, strokeWeight, opacity; on text fontSize, fontFamily, lineHeight, letterSpacing…). Colors go through figma_set_fills / figma_set_strokes. Never creates tokens: an unknown name fails with the closest real names — report the missing token instead of using a raw value. Local variables only (import library ones first).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "bindings": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Field → variable name or id, e.g. { \"padding\": \"spacing/md\", \"gap\": \"spacing/sm\", \"cornerRadius\": \"radius/lg\" }.",
+        "type": "object"
+      },
+      "effectStyle": {
+        "description": "Local effect style name or id.",
+        "type": "string"
+      },
+      "fileKey": {
+        "description": "Run against this connected file instead of the active one.",
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Node to bind.",
+        "type": "string"
+      },
+      "textStyle": {
+        "description": "Local text style name or id (text nodes).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_bind_tokens"
+}

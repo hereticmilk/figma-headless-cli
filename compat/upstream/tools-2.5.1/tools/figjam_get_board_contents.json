@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Read all content from a FigJam board. Returns stickies, shapes, connectors, tables, code blocks, and sections with their text content and positions.\n\nUse this to understand what's on a board before modifying it, or to extract structured data from collaborative sessions.\n\n**Filters:** Pass nodeTypes to limit results (e.g., [\"STICKY\"] for only stickies). Omit for everything.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "maxNodes": {
+        "default": 500,
+        "description": "Maximum nodes to return (1-1000, default: 500)",
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "number"
+      },
+      "nodeTypes": {
+        "description": "Filter by node types. Omit for all.",
+        "items": {
+          "enum": [
+            "STICKY",
+            "SHAPE_WITH_TEXT",
+            "CONNECTOR",
+            "TABLE",
+            "CODE_BLOCK",
+            "SECTION",
+            "FRAME",
+            "TEXT"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "name": "figjam_get_board_contents"
+}

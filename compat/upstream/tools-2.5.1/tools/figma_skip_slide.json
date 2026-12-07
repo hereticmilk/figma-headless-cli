@@ -1,0 +1,29 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Toggle whether a slide is skipped during presentation mode.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "skip": {
+        "description": "True to skip the slide, false to include it",
+        "type": "boolean"
+      },
+      "slideId": {
+        "description": "The node ID of the slide",
+        "maxLength": 50,
+        "type": "string"
+      }
+    },
+    "required": [
+      "slideId",
+      "skip"
+    ],
+    "type": "object"
+  },
+  "name": "figma_skip_slide"
+}

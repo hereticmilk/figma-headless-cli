@@ -1,0 +1,105 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+  },
+  "description": "Write or clear annotations on a Figma node. Annotations communicate design specs to developers — use them to document animation timings, easing curves, interaction behaviors, accessibility requirements, and implementation notes. Supports plain text labels, rich markdown labels, pinned design properties, and annotation categories. Pass an empty array to clear all annotations. Use mode='append' to add to existing annotations, or mode='replace' (default) to overwrite. Requires Desktop Bridge plugin. This operation is undoable in Figma (Cmd+Z).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "annotations": {
+        "description": "Array of annotations to set. Each annotation can have a label (plain or markdown), pinned properties, and a category. Pass an empty array [] to clear all annotations.",
+        "items": {
+          "properties": {
+            "categoryId": {
+              "description": "Annotation category ID. Use figma_get_annotation_categories to list available categories.",
+              "type": "string"
+            },
+            "label": {
+              "description": "Plain text annotation label",
+              "type": "string"
+            },
+            "labelMarkdown": {
+              "description": "Rich text annotation label with markdown formatting. Supports bold, italic, links, lists, code, and headers.",
+              "type": "string"
+            },
+            "properties": {
+              "description": "Design properties to pin to this annotation (e.g., fills, width, fontSize)",
+              "items": {
+                "properties": {
+                  "type": {
+                    "description": "Design property to pin (e.g., 'fills', 'width', 'fontSize')",
+                    "enum": [
+                      "width",
+                      "height",
+                      "maxWidth",
+                      "minWidth",
+                      "maxHeight",
+                      "minHeight",
+                      "fills",
+                      "strokes",
+                      "effects",
+                      "strokeWeight",
+                      "cornerRadius",
+                      "textStyleId",
+                      "textAlignHorizontal",
+                      "fontFamily",
+                      "fontStyle",
+                      "fontSize",
+                      "fontWeight",
+                      "lineHeight",
+                      "letterSpacing",
+                      "itemSpacing",
+                      "padding",
+                      "layoutMode",
+                      "alignItems",
+                      "opacity",
+                      "mainComponent",
+                      "gridRowGap",
+                      "gridColumnGap",
+                      "gridRowCount",
+                      "gridColumnCount",
+                      "gridRowAnchorIndex",
+                      "gridColumnAnchorIndex",
+                      "gridRowSpan",
+                      "gridColumnSpan"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "mode": {
+        "default": "replace",
+        "description": "'replace' (default) overwrites all existing annotations. 'append' adds new annotations while keeping existing ones.",
+        "enum": [
+          "replace",
+          "append"
+        ],
+        "type": "string"
+      },
+      "nodeId": {
+        "description": "Node ID to write annotations to (e.g., '695:313')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId",
+      "annotations"
+    ],
+    "type": "object"
+  },
+  "name": "figma_set_annotations"
+}

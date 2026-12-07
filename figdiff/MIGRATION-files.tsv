@@ -1,0 +1,60 @@
+file	original tests	port tests	state
+canonical.test.mjs	8	5	carried, reduced
+capture-tools.test.mjs	7	-	not carried
+cli.test.mjs	10	-	not carried
+diff.test.mjs	10	-	not carried
+docs.test.mjs	5	-	not carried
+escape.test.mjs	10	10	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-acceptance.test.mjs	5	1	carried, reduced
+inspect-aspect-ratio.test.mjs	5	5	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-changelog.test.mjs	4	4	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-clipping.test.mjs	2	2	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-color-profile.test.mjs	6	4	carried, reduced
+inspect-compare.test.mjs	7	-	not carried
+inspect-dashed-border.test.mjs	5	4	carried, reduced
+inspect-diff.test.mjs	29	29	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-display-context.test.mjs	4	4	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-effect-variables.test.mjs	6	6	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-font-features.test.mjs	10	10	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-format.test.mjs	4	4	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-hidden-text-sizing.test.mjs	3	3	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-inactive-grid.test.mjs	3	-	not carried
+inspect-layout-capture.test.mjs	5	5	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-merge.test.mjs	15	15	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-project.test.mjs	28	28	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-property-families.test.mjs	19	19	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-real-capture.test.mjs	9	8	carried, reduced
+inspect-render.test.mjs	9	9	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-slot-capture.test.mjs	2	1	carried, reduced
+inspect-text-golden.test.mjs	1	1	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-variable-names.test.mjs	13	1	carried, reduced
+inspect-visibility.test.mjs	1	1	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+inspect-wrap-alignment.test.mjs	8	8	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+instance-tree.test.mjs	6	-	not carried
+instance-values.test.mjs	15	-	not carried
+instance-variables.test.mjs	23	-	not carried
+interactive.test.mjs	5	-	not carried
+local-rest-fig-fixture.test.mjs	1	-	not carried
+match.test.mjs	9	9	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+merge-acceptance.test.mjs	2	-	not carried
+normalize-corpus.test.mjs	4	-	not carried
+normalize-equivalence.test.mjs	10	7	carried, reduced
+normalize-instances.test.mjs	16	-	not carried
+normalize-local.test.mjs	64	-	not carried
+normalize-model.test.mjs	22	22	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+normalize-remote.test.mjs	72	72	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+normalize-variables.test.mjs	8	-	not carried
+package.test.mjs	13	-	not carried
+parser.test.mjs	21	-	not carried
+present.test.mjs	44	-	not carried
+reference.test.mjs	9	-	not carried
+release.test.mjs	10	-	not carried
+remote-cache.test.mjs	18	-	not carried
+remote-client.test.mjs	35	-	not carried
+remote-history-acceptance.test.mjs	1	1	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+remote-versions.test.mjs	26	-	not carried
+semantics-corpus.test.mjs	9	-	not carried
+semantics.test.mjs	25	-	not carried
+snapshot.test.mjs	2	-	not carried
+sources.test.mjs	13	13	carried, same count (see MIGRATION-tests.tsv for changed asserts)
+variable-sidecar.test.mjs	6	-	not carried

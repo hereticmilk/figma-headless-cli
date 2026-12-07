@@ -1,0 +1,33 @@
+{
+  "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+  },
+  "description": "Read annotations from a Figma node. Annotations are designer-authored specs attached to nodes — they can include notes (plain text or markdown), pinned design properties (fills, width, fontSize, etc.), and category labels. Use this to discover animation timings, interaction specs, accessibility requirements, and other implementation details that designers annotate directly on the design. Set include_children=true to get annotations from child nodes too (useful for full component documentation). Requires Desktop Bridge plugin.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "depth": {
+        "default": 1,
+        "description": "How many levels deep to traverse when include_children is true (default: 1, max recommended: 5)",
+        "type": "number"
+      },
+      "include_children": {
+        "default": false,
+        "description": "Also read annotations from child nodes. Useful for getting all annotations within a component tree.",
+        "type": "boolean"
+      },
+      "nodeId": {
+        "description": "Node ID to read annotations from (e.g., '695:313')",
+        "type": "string"
+      }
+    },
+    "required": [
+      "nodeId"
+    ],
+    "type": "object"
+  },
+  "name": "figma_get_annotations"
+}
