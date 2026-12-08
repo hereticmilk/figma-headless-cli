@@ -8,8 +8,8 @@
 class FigmaHeadlessCli < Formula
   desc "Drive Figma in headless Chrome from a CLI, a local HTTP daemon or an MCP server"
   homepage "https://www.npmjs.com/package/figma-headless-cli"
-  url "https://registry.npmjs.org/figma-headless-cli/-/figma-headless-cli-0.1.0.tgz"
-  sha256 "3ab8ce75023eef20ecc53de68df752d4dc3debd57dc1d3243d9af3ff1a3aab7a"
+  url "https://registry.npmjs.org/figma-headless-cli/-/figma-headless-cli-0.1.1.tgz"
+  sha256 "87fd4d3b108de704ec4b5b47c7bc658aa10b1ebcecaeaed57346258529e03040"
   license "Apache-2.0"
 
   depends_on "node"

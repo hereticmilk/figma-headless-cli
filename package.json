@@ -1,6 +1,6 @@
 {
   "name": "figma-headless-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drive Figma in a headless Chrome from a CLI, a local HTTP daemon or an MCP server: reads, guarded writes and two-step gates, no Figma Desktop and no plugin.",
   "license": "Apache-2.0",
   "author": "Artur Tretühin",

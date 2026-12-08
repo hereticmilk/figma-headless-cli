@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+- Install with Homebrew: `brew install hereticmilk/tap/figma-headless-cli`. The README shows the command.
+
 ## 0.1.0 (2026-12-07)
 
 First release. The known limits of this version: [Known limitations](docs/operations.md#known-limitations).
