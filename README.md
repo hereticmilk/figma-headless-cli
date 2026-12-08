@@ -1,5 +1,7 @@
 # figma-headless-cli
 
+<img src="https://raw.githubusercontent.com/hereticmilk/figma-headless-cli/main/docs/assets/cover.png" alt="An AI agent, scripts and CI, and a design tokens repo work with a Figma file through figma-headless-cli, while you edit the same file" width="100%">
+
 **Headless Figma automation for agents and scripts.**
 No plugin. No desktop app.
 

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#161616" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8z" fill="#8f8f8f"/>
+    </marker>
+    <style>
+      .sans{font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+      .mono{font-family:"Geist Mono","SF Mono",Menlo,Consolas,monospace}
+      .box{fill:#0a0a0a;stroke:#2e2e2e;stroke-width:1}
+      .t1{fill:#ededed;font-size:14px}
+      .t2{fill:#8f8f8f;font-size:12px}
+      .tag{fill:#8f8f8f;font-size:11px;letter-spacing:.04em}
+      .line{stroke:#5a5a5a;stroke-width:1;fill:none}
+      .plus{stroke:#5a5a5a;stroke-width:1}
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="#000"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- header -->
+  <text x="64" y="84" class="mono" fill="#8f8f8f" font-size="14">figma-headless-cli</text>
+  <text x="64" y="148" class="sans" fill="#ededed" font-size="48" font-weight="600" letter-spacing="-1.5">Headless Figma automation</text>
+  <text x="64" y="204" class="sans" fill="#8f8f8f" font-size="48" font-weight="600" letter-spacing="-1.5">for agents and scripts.</text>
+  <text x="64" y="250" class="mono" fill="#a1a1a1" font-size="15">No files to open. No plugin to run. Keep working in the file yourself.</text>
+
+  <!-- diagram frame corners -->
+  <g class="plus">
+    <path d="M56 284h16M64 276v16"/><path d="M1208 284h16M1216 276v16"/>
+    <path d="M56 548h16M64 540v16"/><path d="M1208 548h16M1216 540v16"/>
+  </g>
+
+  <!-- callers -->
+  <g class="mono">
+    <rect class="box" x="64" y="300" width="272" height="64" rx="6"/>
+    <text x="84" y="327" class="t1">AI agent</text>
+    <text x="84" y="348" class="t2">MCP · Claude Code, Cursor, Codex</text>
+
+    <rect class="box" x="64" y="382" width="272" height="64" rx="6"/>
+    <text x="84" y="409" class="t1">Scripts and CI</text>
+    <text x="84" y="430" class="t2">CLI · HTTP · JSON · exit codes</text>
+
+    <rect class="box" x="64" y="464" width="272" height="64" rx="6"/>
+    <text x="84" y="491" class="t1">Design tokens repo</text>
+    <text x="84" y="512" class="t2">tokens ⇄ variables</text>
+  </g>
+
+  <!-- caller links -->
+  <path class="line" d="M336 332H384V396H430" marker-end="url(#arr)"/>
+  <path class="line" d="M336 414H430" marker-end="url(#arr)"/>
+  <path class="line" d="M336 496H384V432H430" marker-end="url(#arr)"/>
+
+  <!-- core -->
+  <g class="mono">
+    <rect x="432" y="300" width="336" height="228" rx="8" fill="#0a0a0a" stroke="#ededed" stroke-width="1"/>
+    <text x="456" y="330" class="mono" fill="#ededed" font-size="14">figma-headless-cli</text>
+    <rect x="456" y="346" width="288" height="40" rx="4" fill="none" stroke="#2e2e2e" stroke-dasharray="4 4"/>
+    <text x="472" y="371" class="t2">headless Chrome · figma.com</text>
+
+    <text x="456" y="430" fill="#a1a1a1" font-size="13">safe writes</text>
+    <text x="456" y="462" fill="#a1a1a1" font-size="13">compact reads</text>
+    <text x="456" y="494" fill="#a1a1a1" font-size="13">runs anywhere, CI included</text>
+  </g>
+
+  <!-- core to figma -->
+  <path class="line" d="M770 392H860" marker-end="url(#arr)"/>
+  <text x="815" y="384" class="mono tag" text-anchor="middle">write</text>
+  <path class="line" d="M862 448H772" marker-end="url(#arr)"/>
+  <text x="815" y="440" class="mono tag" text-anchor="middle">read</text>
+
+  <!-- figma file -->
+  <g class="mono">
+    <rect class="box" x="864" y="300" width="352" height="228" rx="8"/>
+    <text x="888" y="328" fill="#8f8f8f" font-size="14">Figma file</text>
+    <path d="M864 340H1216" stroke="#2e2e2e"/>
+    <text x="888" y="360" fill="#ededed" font-size="14">Variables</text>
+    <text x="1192" y="360" fill="#8f8f8f" font-size="13" text-anchor="end">Read · Write</text>
+    <path d="M864 371H1216" stroke="#1f1f1f"/>
+    <text x="888" y="391" fill="#ededed" font-size="14">Bindings</text>
+    <text x="1192" y="391" fill="#8f8f8f" font-size="13" text-anchor="end">Audit · Clean · Rebind</text>
+    <path d="M864 402H1216" stroke="#1f1f1f"/>
+    <text x="888" y="422" fill="#ededed" font-size="14">Libraries</text>
+    <text x="1192" y="422" fill="#8f8f8f" font-size="13" text-anchor="end">Publish · Unpublish</text>
+    <path d="M864 433H1216" stroke="#1f1f1f"/>
+    <text x="888" y="453" fill="#ededed" font-size="14">Branches</text>
+    <text x="1192" y="453" fill="#8f8f8f" font-size="13" text-anchor="end">Create · Compare · Merge</text>
+    <path d="M864 464H1216" stroke="#1f1f1f"/>
+    <text x="888" y="484" fill="#ededed" font-size="14">Versions</text>
+    <text x="1192" y="484" fill="#8f8f8f" font-size="13" text-anchor="end">Save · Restore</text>
+    <path d="M864 495H1216" stroke="#1f1f1f"/>
+    <text x="888" y="515" fill="#ededed" font-size="14">Snapshots and diff</text>
+    <text x="1192" y="515" fill="#8f8f8f" font-size="13" text-anchor="end">Save · Compare</text>
+  </g>
+
+  <!-- person in parallel -->
+  <g class="mono">
+    <rect x="864" y="172" width="352" height="64" rx="6" fill="#0a0a0a" stroke="#2e2e2e" stroke-dasharray="4 4"/>
+    <text x="888" y="199" fill="#ededed" font-size="14">You, in Figma</text>
+    <text x="888" y="220" class="t2">edit the same file at the same time</text>
+  </g>
+  <path class="line" d="M1040 238V298" stroke-dasharray="3 3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- footer -->
+  <path d="M64 572H1216" stroke="#1f1f1f"/>
+  <text x="64" y="604" class="mono" fill="#8f8f8f" font-size="13"><tspan fill="#5a5a5a">$ </tspan>npm i -g figma-headless-cli</text>
+  <text x="1216" y="604" class="mono" fill="#8f8f8f" font-size="13" text-anchor="end"><tspan fill="#5a5a5a">$ </tspan>brew install hereticmilk/tap/figma-headless-cli</text>
+</svg>
