@@ -2057,9 +2057,16 @@ export const MAX_DIALOG_TEXT = 200_000;
  * else "unreadable" (the result is then unverified).
  */
 export function publishState(present: boolean, enabled: boolean, text: string): "clean" | "pending" | "unreadable" {
+  if (!present || text.trim() === "") return "unreadable";
+  if (enabled) return "pending";
+  // Live clean form (2026-12-08): the whole dialog is the title, the only section "Unchanged (<n>)", "Publish to"
+  // with the audience, and the buttons "Cancel" and "Publish" (no spaces between the parts). The audience is free
+  // text (a team name can have a change word or "Loading"), so this check comes first and does not search it.
+  // A partial dialog without the buttons does not match.
+  if (/^Publish library\s*Unchanged \(\d+\)\s*Publish to[\s\S]*Cancel\s*Publish\s*$/i.test(text.trim())) return "clean";
   // A dialog that still loads is not "no changes".
-  if (!present || text.trim() === "" || /Loading/i.test(text)) return "unreadable";
-  if (enabled || /Changes \([1-9]/.test(text)) return "pending";
+  if (/Loading/i.test(text)) return "unreadable";
+  if (/Changes \([1-9]/.test(text)) return "pending";
   // Clean only with an explicit sign: a dialog that shows only its title has not loaded
   // its list yet. The wording was not seen live: another text stays unreadable (not verified). The clean
   // Phrases are taken out before the search for change words: "No changes" has the word Changes.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-08)
+
+- `library.publish` gives `done: true` when the publish dialog, opened again after the click, shows only "Unchanged (<n>)". Before, a good publish gave `done: false` with the status `unverified`.
+- The README has a cover image.
+
 ## 0.1.1 (2026-12-08)
 
 - Install with Homebrew: `brew install hereticmilk/tap/figma-headless-cli`. The README shows the command.

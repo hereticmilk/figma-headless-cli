@@ -1,5 +1,6 @@
 // Scan the source export before release. Usage: node scripts/check-public.ts.
 // Reports matching rules and paths. Reads files only.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -18,6 +19,14 @@ const reviewReferences = [
   /\bN[1-9]\d*(?=\b|_)|\bclaim[ \t]+C\d+\b|\bgate[ \t]+G[1-9]\d*\b|\bP[1-9]\d*(?:,[ \t]*|[ \t]+and[ \t]+)P[1-9]\d*\b|\b[Rr][Tt][1-9]\d*(?=-)/,
   /\b(?:integrate[ \t]+[A-Z]\d+|design-[PR][1-9]\d*|stage\d+-[A-Z]\d+|[NP]\d+\.test\.[cm]?[jt]s)\b/i,
 ];
+// Images that a person checked: their bytes are compressed image data only, so a text search gives random matches.
+// The content check skips a file only when its SHA-256 is the approved one; any change of the file checks it again.
+// docs/assets/cover.png (2026-12-08): chunks IHDR, IDAT and IEND only; the image stream has exactly the size that
+// IHDR gives (2560 x 1280, RGB) and no bytes after it.
+export const approvedBinaries = new Map<string, string>([
+  ["docs/assets/cover.png", "495958002662140386ceca61731af2a7a2b37ec614817103a6c806b5d8384a50"],
+]);
+
 const fixedRules: [string, RegExp][] = [
   ["home directory", /\/(?:Users|home)\/|[A-Z]:[\\/](?:Users|Documents and Settings)[\\/]/i],
   ["email address", /\b[\w.%+-]+@(?!example\.(?:com|org|net)\b)[\w.-]+\.[a-z]{2,}\b/i],
@@ -157,7 +166,11 @@ const publicAttribution = new Map([
   ["package.json", `"author": ${JSON.stringify(publicAuthor)}`],
 ]);
 
-export function scanPublicSource(root: string, privateTerms: readonly string[] = []): string[] {
+export function scanPublicSource(
+  root: string,
+  privateTerms: readonly string[] = [],
+  approved: ReadonlyMap<string, string> = approvedBinaries,
+): string[] {
   const pattern = privateTerms
     .map((term) => {
       // A trailing asterisk marks a prefix. Other terms match in full.
@@ -209,7 +222,10 @@ export function scanPublicSource(root: string, privateTerms: readonly string[] =
       check(entry.isDirectory() ? `${entry.name}/` : entry.name, `${relative} (name)`);
       if (entry.isDirectory()) walk(file);
       else if (entry.isFile()) {
-        const body = fs.readFileSync(file, "utf8");
+        const bytes = fs.readFileSync(file);
+        const hash = approved.get(relative.split(path.sep).join("/"));
+        if (hash !== undefined && crypto.createHash("sha256").update(bytes).digest("hex") === hash) continue;
+        const body = bytes.toString("utf8");
         check(body, relative);
         if (path.extname(file).toLowerCase() === ".json" && body.includes("\\")) {
           const decoded = decodeJsonStrings(body);

@@ -1,5 +1,6 @@
 import "./isolate.ts";
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -327,4 +328,22 @@ test("the release check requires a term list outside a fresh source export", (t)
   const empty = spawnSync(process.execPath, [script], { env: supplied, encoding: "utf8" });
   assert.equal(empty.status, 1);
   assert.match(empty.stderr, /nonempty array/);
+});
+
+test("the public source check skips only an approved image with its exact bytes", (t) => {
+  const root = fs.mkdtempSync(path.join(testRoot(), "public-source-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "docs"));
+  const bytes = Buffer.from("PNG OF" + "12 image bytes", "latin1");
+  fs.writeFileSync(path.join(root, "docs", "image.png"), bytes);
+  const hash = crypto.createHash("sha256").update(bytes).digest("hex");
+  assert.deepEqual(scanPublicSource(root, [], new Map([["docs/image.png", hash]])), []);
+  // Changed bytes: the file is checked again.
+  fs.writeFileSync(path.join(root, "docs", "image.png"), Buffer.concat([bytes, Buffer.from(" ")]));
+  assert.deepEqual(scanPublicSource(root, [], new Map([["docs/image.png", hash]])), [
+    "docs/image.png: internal reference",
+  ]);
+  // Another path with the same bytes is not approved.
+  fs.writeFileSync(path.join(root, "other.png"), bytes);
+  assert.ok(scanPublicSource(root, [], new Map([["docs/image.png", hash]])).includes("other.png: internal reference"));
 });

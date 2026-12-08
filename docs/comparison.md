@@ -39,7 +39,7 @@ figma-headless-cli is an independent project. It is not affiliated with or endor
 
 ## Where figma-headless-cli is weaker
 
-- **Early stage.** The package version is 0.1.1. Some operations use controls of the web editor. A change to the editor can stop them.
+- **Early stage.** The package version is 0.1.2. Some operations use controls of the web editor. A change to the editor can stop them.
 - **Page load limits.** When the Figma CDN shows a block page, the tool stops all page loads of the profile for 60 minutes by default. A rate guard spaces page loads, so the tool opens many files slowly.
 - **Setup.** You need Node.js 26 or later and Google Chrome. The first login opens a Chrome window. Only one login or daemon can use a browser profile at a time.
 - **Old versions.** A Figma version URL can show the live document to the Plugin API. To compare with an old state, save a snapshot of the relevant pages before the change. figma-console-mcp reads a file at a past version through the REST API [1].

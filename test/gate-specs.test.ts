@@ -1782,6 +1782,64 @@ test("a publish dialog with only its title is not clean", async () => {
   assert.equal(publishState(true, false, "Publish library Your library is up to date"), "clean");
 });
 
+// Live form of the publish dialog opened again after a publish (2026-12-08, a test library): the list has only
+// "Unchanged (<n>)", and the parts have no spaces between them. The team name is a sample.
+const LIVE_CLEAN =
+  "Publish libraryUnchanged (2)Publish toeveryone at Example Design Team (Team)everyone at Example Design Team (Team)CancelPublish";
+
+test("the live publish dialog with only 'Unchanged (n)' and a disabled button is clean", async () => {
+  const { publishState } = await import("../src/ui-ops.ts");
+  assert.equal(publishState(true, false, LIVE_CLEAN), "clean");
+  assert.equal(publishState(true, false, "Publish library Unchanged (12) Publish to everyone Cancel Publish"), "clean");
+});
+
+test("'Unchanged (n)' does not make a dialog with changes, an enabled button or other sections clean", async () => {
+  const { publishState } = await import("../src/ui-ops.ts");
+  // An enabled button stays pending.
+  assert.equal(publishState(true, true, LIVE_CLEAN), "pending");
+  // A change list stays pending.
+  assert.equal(
+    publishState(
+      true,
+      false,
+      "Publish libraryChanges (1 of 1)ComponentsXAddedUnchanged (2)Publish toteamCancelPublish",
+    ),
+    "pending",
+  );
+  // A change word in the audience (a team name) does not change the clean form.
+  assert.equal(
+    publishState(true, false, "Publish libraryUnchanged (2)Publish toPlatform Changes (Team)CancelPublish"),
+    "clean",
+  );
+  assert.equal(
+    publishState(true, false, "Publish libraryUnchanged (2)Publish toPlatform Changes (2026) (Team)CancelPublish"),
+    "clean",
+  );
+  assert.equal(
+    publishState(true, false, "Publish libraryUnchanged (2)Publish toLoading Design (Team)CancelPublish"),
+    "clean",
+  );
+  // A partial dialog without the buttons is not clean.
+  assert.equal(publishState(true, false, "Publish libraryUnchanged (2)Publish to"), "unreadable");
+  // Another section or a change word next to "Unchanged (n)" stays unreadable.
+  assert.equal(
+    publishState(true, false, "Publish libraryUnchanged (2)Deleted (1)XPublish toteamCancelPublish"),
+    "unreadable",
+  );
+  assert.equal(
+    publishState(true, false, "Publish libraryRemoved XUnchanged (2)Publish toteamCancelPublish"),
+    "unreadable",
+  );
+  // Text after "Publish to" is the audience, not a change list: the live dialog lists its change sections before
+  // "Publish to" (live plan text 2026-12-08: "Publish libraryChanges (2 of 2)...AddedPublish to..."). A change word
+  // there is a part of a team name.
+  assert.equal(publishState(true, false, "Publish libraryUnchanged (2)Publish toteam Added CancelPublish"), "clean");
+  // "Unchanged" without its count, or a dialog that still loads, is not clean.
+  assert.equal(publishState(true, false, "Publish libraryUnchangedPublish toteamCancelPublish"), "unreadable");
+  assert.equal(publishState(true, false, "Publish libraryUnchanged (2)Loading…"), "unreadable");
+  assert.equal(publishState(false, false, LIVE_CLEAN), "unreadable");
+});
+
 // REST has no published variables, so with a token a removal of
 // published variables is not excluded either; the confirm needs the owner's words in both modes (spec change: before,
 // a token made the words optional).
