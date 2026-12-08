@@ -46,7 +46,13 @@ More clients and options: [MCP setup](docs/clients.md#use-an-mcp-client).
 npm i -g figma-headless-cli
 ```
 
-You need Node.js 26 or later, Google Chrome, and a Figma account with access to the file. Homebrew: coming later.
+Or with Homebrew:
+
+```sh
+brew install hereticmilk/tap/figma-headless-cli
+```
+
+You need Node.js 26 or later, Google Chrome, and a Figma account with access to the file.
 
 ## Sign in
 

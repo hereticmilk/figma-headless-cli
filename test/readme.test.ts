@@ -525,6 +525,9 @@ test("README: tagline, independence line, install line and requirements", () => 
   const install = fenced(ownReadme).filter((b) => b.lang === "sh" && /^npm i -g /m.test(b.body));
   assert.equal(install.length, 1, "one install block");
   assert.equal(install[0]?.body.trim(), `npm i -g ${pkg.name}`);
+  const brew = fenced(ownReadme).filter((b) => b.lang === "sh" && /^brew install /m.test(b.body));
+  assert.equal(brew[0]?.body.trim(), `brew install hereticmilk/tap/${pkg.name}`, "the Homebrew install line");
+  assert.doesNotMatch(ownReadme, /coming later/i);
   const node = /Node\.js (\d+) or later/.exec(ownReadme);
   assert.equal(`>=${node?.[1] ?? "?"}.0.0`, pkg.engines.node);
   // The H2 order of the owner's skeleton.

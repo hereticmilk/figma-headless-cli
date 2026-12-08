@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 # Copyright (c) 2026 Artur Tretühin
 
-# Homebrew formula of figma-headless-cli, for a future tap repo (for example <owner>/homebrew-tap).
+# Homebrew formula of figma-headless-cli. The published copy is in the tap hereticmilk/homebrew-tap.
 # It installs the npm tarball with the Homebrew node. url and sha256 come from `npm run formula` (scripts/formula.ts:
 # the npm pack tarball of this tree); `npm run release:check` fails when they do not match. After `npm publish`, check
 # them against the registry tarball: `node scripts/formula.ts --check --tarball <npm pack figma-headless-cli@<version>>`.
