@@ -65,6 +65,8 @@ function fakePage(st: {
     getByRole: (r: string, o?: { name?: string | RegExp }) => loc(r, String(o?.name ?? "")),
     locator: () => loc("locator", ""),
     keyboard: { press: () => Promise.resolve() },
+    on: () => undefined,
+    off: () => undefined,
     mouse: { click: () => Promise.resolve() },
     waitForTimeout: () => Promise.resolve(),
     url: () =>
@@ -113,6 +115,8 @@ async function withIo(patch: Partial<typeof gateIo>, fn: () => Promise<void>): P
     gateIo,
     {
       verifyTiming: fastTiming,
+      // The result check of an unpublish reads statuses only; the tests give one reader for both.
+      readStatuses: (tab: Parameters<typeof gateIo.readStatuses>[0]) => gateIo.readAssets(tab),
       readDigest: () => Promise.resolve({ digest: "x", pages: 1, nodes: 1, styles: 0, variables: 0 }),
       withFreshBranch: ((tab, _url, use) => use(tab)) satisfies typeof gateIo.withFreshBranch,
       // REST defaults: a token, no published components or styles, no active branches, no journaled variables.
@@ -123,6 +127,8 @@ async function withIo(patch: Partial<typeof gateIo>, fn: () => Promise<void>): P
       variablesDigest: () => Promise.resolve("vars-x"),
       journaledVariableIds: () => undefined,
       variableIdsDigest: () => Promise.resolve("ids-x"),
+      // Figma ended the publish at once (the tests below give their own runs).
+      publishWait: () => Promise.resolve({ end: "finished" as const, ms: 0, last: "idle" }),
     },
     patch,
   );
@@ -221,6 +227,244 @@ test("publish: an edit during the version save refuses before the click", async 
     );
   });
   assert.ok(!clicks.includes("Publish"));
+});
+
+// Live 2026-12-08 (Design Kit, test library of 120 sets): after the click Figma assembles the publish in the dialog and
+// then counts the assets ("Publishing library <n> / <m>"). The confirm read the assets for 120 s, then the tab closed;
+// on the kit the dialog still showed "Assembling" and nothing was published. The confirm must wait for the end of the
+// publish before the result check.
+test("publish: the confirm waits until Figma ends the publish, then checks the result", async () => {
+  const { waitPublishEnd } = await import("../src/ui-ops.ts");
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  // Figma: after the click, 100 reads of "Assembling", 100 reads of the counter, then nothing.
+  // The assets are CURRENT only after the end.
+  let reads = 0;
+  const ended = () => reads > 200;
+  const sample = () => {
+    reads++;
+    if (reads <= 100) return Promise.resolve({ dialog: true, dialogBusy: true });
+    if (reads <= 200)
+      return Promise.resolve({ dialog: false, dialogBusy: false, progress: `Publishing library ${reads - 100} / 100` });
+    return Promise.resolve({ dialog: false, dialogBusy: false });
+  };
+  let t = 0;
+  const order: string[] = [];
+  await withIo(
+    {
+      readAssets: () => {
+        if (clicks.includes("Publish")) order.push(ended() ? "read after the end" : "read before the end");
+        return Promise.resolve([asset("1", clicks.includes("Publish") && ended() ? "CURRENT" : "CHANGED")]);
+      },
+      publishDialogState: () => Promise.resolve("clean" as const),
+      publishWait: (_tab, notes) =>
+        waitPublishEnd(
+          sample,
+          {
+            ...gateIo.publishWaitTiming(),
+            now: () => t,
+            sleep: (ms) => ((t += ms), Promise.resolve()),
+          },
+          notes,
+        ),
+    },
+    async () => {
+      const { r } = await planThenConfirm(GATE_SPECS["library.publish"]!, tabOf(page), {}, () => undefined);
+      assert.equal(r.done, true, r.notes.join(" | "));
+      assert.match(r.notes.join(" | "), /Figma ended the publish after \d+ s/);
+    },
+  );
+  assert.ok(!order.includes("read before the end"), order.join(", "));
+  assert.equal(gateIo.publishWaitTiming().limitMs, (await import("../src/deadline.ts")).PUBLISH_WAIT_MS);
+});
+
+// Live 2026-12-08 (test library, 240 sets): Figma ended the publish after 782 s, but the publishing tab still showed 19
+// sets CHANGED for the 120 s of the check; a new tab at once showed all CURRENT. The check opens the file again.
+test("publish: stale statuses in the publishing tab: the check opens the file again and reads there", async () => {
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  const fresh = { ...tabOf(page), fresh: true };
+  const dialogTabs: unknown[] = [];
+  let reopened = 0;
+  await withIo(
+    {
+      readAssets: (t) =>
+        Promise.resolve([
+          asset("1", clicks.includes("Publish") && (t as { fresh?: boolean }).fresh === true ? "CURRENT" : "CHANGED"),
+        ]),
+      publishDialogState: (t) => (dialogTabs.push(t), Promise.resolve("clean" as const)),
+      recheckTab: (_tab, _url, fn) => (reopened++, fn(fresh as never)),
+    },
+    async () => {
+      const { r } = await planThenConfirm(
+        GATE_SPECS["library.publish"]!,
+        tabOf(page),
+        { url: "https://www.figma.com/design/FileKey000000000000001/x" },
+        () => undefined,
+        {},
+      );
+      assert.equal(r.done, true, r.notes.join(" | "));
+      assert.match(r.notes.join(" | "), /opened again for the check/);
+    },
+  );
+  assert.equal(reopened, 1);
+  // The dialog check after the publish runs in the new tab.
+  assert.deepEqual(dialogTabs, [fresh]);
+});
+
+test("publish: a refused reopen keeps the result of the first check and closes nothing it did not open", async () => {
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([asset("1", "CHANGED")]),
+      recheckTab: () => Promise.reject(new CliFailure("BUSY", "navigation rate guard")),
+    },
+    async () => {
+      const { r } = await planThenConfirm(
+        GATE_SPECS["library.publish"]!,
+        tabOf(page),
+        { url: "https://www.figma.com/design/FileKey000000000000001/x" },
+        () => undefined,
+        {},
+      );
+      assert.equal(r.done, false);
+      assert.deepEqual((r.verify as { notDone?: string[] }).notDone, ['component "c1": CHANGED']);
+      assert.match(r.notes.join(" | "), /opening the file again failed: .*navigation rate guard/);
+    },
+  );
+});
+
+test("publish: a second check that does not open in time keeps the first result", async () => {
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([asset("1", "CHANGED")]),
+      // A hung Chrome: the new tab never opens.
+      recheckTab: () => new Promise<never>(() => undefined),
+      publishRecheckMs: () => 20,
+    },
+    async () => {
+      const { r } = await planThenConfirm(
+        GATE_SPECS["library.publish"]!,
+        tabOf(page),
+        { url: "https://www.figma.com/design/FileKey000000000000001/x" },
+        () => undefined,
+        {},
+      );
+      assert.equal(r.done, false);
+      assert.deepEqual((r.verify as { notDone?: string[] }).notDone, ['component "c1": CHANGED']);
+      assert.match(r.notes.join(" | "), /second check failed: .*TIMEOUT/);
+    },
+  );
+});
+
+test("publish: a crash of the tab after the click ends the wait at once", async () => {
+  const out = await gateIo.publishWait(tabOf({ isClosed: () => false }) as never, [], () => true);
+  assert.equal(out.end, "tab closed");
+});
+
+// a second-check tab in the shared tab cache could reach the next command and then be closed under
+// it. The second check uses its own tabs (recheckTab, Tabs.closeAll), never the shared cache (reopenRead).
+test("publish: the second check does not use the shared tab cache", async () => {
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  const fresh = { ...tabOf(page), fresh: true };
+  let shared = 0;
+  let own = 0;
+  await withIo(
+    {
+      readAssets: (t) =>
+        Promise.resolve([asset("1", (t as { fresh?: boolean }).fresh === true ? "CURRENT" : "CHANGED")]),
+      publishDialogState: () => Promise.resolve("clean" as const),
+      reopenRead: () => (shared++, Promise.reject(new Error("shared tab cache"))),
+      recheckTab: (_tab, _url, fn) => (own++, fn(fresh as never)),
+    },
+    async () => {
+      const { r } = await planThenConfirm(
+        GATE_SPECS["library.publish"]!,
+        tabOf(page),
+        { url: "https://www.figma.com/design/FileKey000000000000001/x" },
+        () => undefined,
+        {},
+      );
+      assert.equal(r.done, true, r.notes.join(" | "));
+    },
+  );
+  assert.deepEqual([shared, own], [0, 1]);
+});
+
+test("publish: the crash listener is in place before the click and is removed after the wait", async () => {
+  const dlg = "Publish library Changes";
+  const clicks: string[] = [];
+  const base = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+  const listeners = new Set<() => void>();
+  const page = {
+    ...base,
+    on: (_ev: string, cb: () => void) => void listeners.add(cb),
+    off: (_ev: string, cb: () => void) => void listeners.delete(cb),
+  };
+  let crashedAtWait: boolean | undefined;
+  // The renderer crashes during the click on "Publish" (before the click answers).
+  clicks.push = (...names: string[]) => {
+    if (names.includes("Publish")) for (const cb of listeners) cb();
+    return Array.prototype.push.apply(clicks, names);
+  };
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([asset("1", "CHANGED")]),
+      publishWait: (_tab, _notes, crashed) => {
+        crashedAtWait = crashed();
+        return Promise.resolve({ end: "tab closed" as const, ms: 0, last: "" });
+      },
+    },
+    async () => {
+      const spec = GATE_SPECS["library.publish"]!;
+      const p = await spec.plan(tabOf(page) as never, {});
+      const rec = { bindHash: paramsHash(p.bind) };
+      const r = await spec.confirm(
+        tabOf(page) as never,
+        {},
+        (c) => assertSameBind(rec, c),
+        () => Promise.resolve(),
+      );
+      assert.equal(r.done, false);
+    },
+  );
+  assert.equal(crashedAtWait, true);
+  assert.equal(listeners.size, 0);
+});
+
+test("publish: a publish that does not end in Figma is not done, and the answer says that a part can be published", async () => {
+  const dlg = "Publish library Changes";
+  for (const end of ["timeout", "stalled", "not started"] as const) {
+    const clicks: string[] = [];
+    const page = fakePage({ present: () => 1, clicks, dialog: () => dlg });
+    let dialogChecks = 0;
+    await withIo(
+      {
+        readAssets: () => Promise.resolve([asset("1", "CHANGED")]),
+        publishDialogState: () => (dialogChecks++, Promise.resolve("clean" as const)),
+        publishWait: () => Promise.resolve({ end, ms: 7_200_000, last: 'toast "Publishing library 5 / 9"' }),
+      },
+      async () => {
+        const { r } = await planThenConfirm(GATE_SPECS["library.publish"]!, tabOf(page), {}, () => undefined);
+        assert.equal(r.done, false, end);
+        assert.equal((r.verify as { run?: string }).run, end);
+        assert.deepEqual((r.verify as { notDone?: string[] }).notDone, ['component "c1": CHANGED']);
+        assert.match(r.notes.join(" | "), /did not end in Figma .*a part of the assets can be published/);
+      },
+    );
+    assert.ok(clicks.includes("Publish"));
+    // No second dialog open on the page while the publish may still run.
+    assert.equal(dialogChecks, 0);
+  }
 });
 
 // ---------- library.unpublish ----------
@@ -1446,6 +1690,452 @@ test("unpublish: a published style deleted from the file is an item; done only w
       listed = false;
       const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
       assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// Live 2026-12-08: a publish plan on the Design Kit counted 10662 published variants (still in the file) as removed.
+const toggleSet: LibraryAsset = {
+  kind: "component set",
+  id: "4:1",
+  key: "set-key",
+  name: "Toggle",
+  status: "CURRENT",
+  hidden: false,
+  digest: "d",
+  variantKeys: ["on-key", "off-key"],
+};
+const toggleRest = [
+  { kind: "component set" as const, key: "set-key", name: "Toggle" },
+  { kind: "component" as const, key: "on-key", name: "State=On" },
+  { kind: "component" as const, key: "off-key", name: "State=Off" },
+];
+
+test("publish: published variants that are still in the file are not removed; a deleted variant is", async () => {
+  const page = fakePage({ present: () => 1, clicks: [], dialog: () => "Publish library Changes" });
+  let local = toggleSet;
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([local, asset("9", "CHANGED")]),
+      restPublished: () => Promise.resolve(toggleRest),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.publish"]!;
+      const p = await spec.plan(tabOf(page) as never, {});
+      assert.equal(p.counts?.["removed"], 0);
+      assert.equal(p.items.filter((i) => i.change === "removed").length, 0);
+      assert.match(p.notes.join(" "), /3 published components and styles, 0 of them no longer in the file/);
+      local = { ...toggleSet, variantKeys: ["on-key"] };
+      const q = await spec.plan(tabOf(page) as never, {});
+      assert.equal(q.counts?.["removed"], 1);
+      assert.deepEqual(
+        q.items.filter((i) => i.change === "removed"),
+        [{ name: "State=Off", kind: "component", change: "removed" }],
+      );
+      assert.match(q.notes.join(" "), /owner's words/);
+    },
+  );
+});
+
+// Another editor replaces a variant with an exact copy (new key) while the check just before the click reads REST.
+// The publish facts read the file after REST, so the last read before the click sees the new key and the bind refuses.
+test("publish: a variant replaced while the check before the click reads REST refuses the confirm", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => "Publish library Changes" });
+  let local: LibraryAsset = { ...toggleSet, status: "CHANGED" };
+  let restCalls = 0;
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([local]),
+      restPublished: () => {
+        restCalls++;
+        // Call 3: the check after the version save, just before the click.
+        if (restCalls === 3) local = { ...local, variantKeys: ["on-key", "copy-key"] };
+        return Promise.resolve(toggleRest);
+      },
+    },
+    async () => {
+      await assert.rejects(
+        planThenConfirm(GATE_SPECS["library.publish"]!, tabOf(page), {}, () => undefined),
+        {
+          code: "CONFIRM_INVALID",
+        },
+      );
+    },
+  );
+  assert.equal(restCalls, 3);
+  assert.ok(!clicks.includes("Publish"), "Publish must not be clicked");
+});
+
+test("publish: keys swapped between variants after the plan (same set digest) refuse the confirm", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks, dialog: () => "Publish library Changes" });
+  let local: LibraryAsset = { ...toggleSet, status: "CHANGED" };
+  await withIo(
+    { readAssets: () => Promise.resolve([local]), restPublished: () => Promise.resolve(toggleRest) },
+    async () => {
+      await assert.rejects(
+        planThenConfirm(GATE_SPECS["library.publish"]!, tabOf(page), {}, () => {
+          local = { ...local, variantKeys: ["off-key", "on-key"] };
+        }),
+        { code: "CONFIRM_INVALID" },
+      );
+    },
+  );
+  assert.ok(!clicks.includes("Publish"), "Publish must not be clicked");
+});
+
+test("unpublish: published variants of a local set are not items 'not in the file'; done only when REST drops them", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let variantsListed = true;
+  await withIo(
+    {
+      readAssets: () =>
+        Promise.resolve([
+          { ...toggleSet, status: clicks.includes("Remove") ? ("UNPUBLISHED" as const) : ("CURRENT" as const) },
+        ]),
+      restPublished: () =>
+        Promise.resolve(clicks.includes("Remove") ? (variantsListed ? toggleRest.slice(1) : []) : toggleRest),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.deepEqual(
+        bad.p.items.map((i) => i.change),
+        ["unpublish"],
+      );
+      assert.equal(bad.p.counts?.["published"], 1);
+      // The set is UNPUBLISHED, but REST still lists its variants: not done.
+      assert.equal(bad.r.done, false);
+      clicks.length = 0;
+      variantsListed = false;
+      const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// After a partial unpublish the set is UNPUBLISHED, but REST can still list it and its variants: a new plan must
+// offer them, and the result check must need REST to list none of them.
+test("unpublish: assets that REST still lists for an UNPUBLISHED local set are items; done only when REST lists none", async () => {
+  const page = fakePage({ present: () => 1, clicks: [] });
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([{ ...toggleSet, status: "UNPUBLISHED" as const }]),
+      restPublished: () => Promise.resolve(toggleRest.slice(1)),
+    },
+    async () => {
+      const p = await GATE_SPECS["library.unpublish"]!.plan(tabOf(page) as never, {});
+      assert.equal(p.possible, true);
+      assert.deepEqual(p.items, [
+        { name: "State=On", kind: "component", change: "unpublish (still listed by REST)" },
+        { name: "State=Off", kind: "component", change: "unpublish (still listed by REST)" },
+      ]);
+      assert.equal(p.counts?.["published"], 2);
+    },
+  );
+  const clicks: string[] = [];
+  const page2 = fakePage({ present: () => 1, clicks });
+  let setListed = true;
+  await withIo(
+    {
+      readAssets: () => Promise.resolve([{ ...toggleSet, status: "UNPUBLISHED" as const }]),
+      restPublished: () =>
+        Promise.resolve(clicks.includes("Remove") ? (setListed ? toggleRest.slice(0, 1) : []) : toggleRest),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page2), {}, () => undefined);
+      assert.deepEqual(
+        bad.p.items.map((i) => i.name),
+        ["Toggle", "State=On", "State=Off"],
+      );
+      // The variants are gone from REST, the set is still listed: not done.
+      assert.equal(bad.r.done, false);
+      clicks.length = 0;
+      setListed = false;
+      const good = await planThenConfirm(spec, tabOf(page2), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+test("unpublish with a token: a key that REST lists first after the click keeps done false", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let lateListed = true;
+  await withIo(
+    {
+      readAssets: () =>
+        Promise.resolve([
+          { ...toggleSet, status: clicks.includes("Remove") ? ("UNPUBLISHED" as const) : ("CURRENT" as const) },
+        ]),
+      restPublished: () =>
+        Promise.resolve(clicks.includes("Remove") ? (lateListed ? toggleRest.slice(2) : []) : toggleRest.slice(0, 2)),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(bad.r.done, false);
+      clicks.length = 0;
+      lateListed = false;
+      const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// A local set that was UNPUBLISHED in the plan and that the Plugin API shows as published after the click (for
+// example a publish by another editor): the library is not unpublished, even when REST lists no key at that read.
+test("unpublish with a token: a local asset that is published after the click keeps done false", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  const checkbox: LibraryAsset = {
+    kind: "component set",
+    id: "5:1",
+    key: "cb-key",
+    name: "Checkbox",
+    status: "UNPUBLISHED",
+    hidden: false,
+    digest: "c",
+    variantKeys: [],
+  };
+  let lateCurrent = true;
+  await withIo(
+    {
+      readAssets: () =>
+        Promise.resolve(
+          clicks.includes("Remove")
+            ? [
+                { ...toggleSet, status: "UNPUBLISHED" as const },
+                { ...checkbox, status: lateCurrent ? ("CURRENT" as const) : ("UNPUBLISHED" as const) },
+              ]
+            : [toggleSet, checkbox],
+        ),
+      restPublished: () => Promise.resolve(clicks.includes("Remove") ? [] : toggleRest),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.deepEqual(
+        bad.p.items.map((i) => i.name),
+        ["Toggle"],
+      );
+      assert.equal(bad.r.done, false);
+      clicks.length = 0;
+      lateCurrent = false;
+      const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// Known limitation (docs/operations.md, Known limitations): the reads of the result check are not atomic. A publish by
+// another editor during the REST read, after the Plugin API read, passes the check. A pass without that publish is
+// done too; the test pins the limit so that a change to it is seen.
+test("unpublish with a token: known limitation, a publish during the REST read of the result check passes it", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let republish = true;
+  let republished = false;
+  await withIo(
+    {
+      readAssets: () =>
+        Promise.resolve([
+          {
+            ...toggleSet,
+            status: clicks.includes("Remove") && !republished ? ("UNPUBLISHED" as const) : ("CURRENT" as const),
+          },
+        ]),
+      restPublished: () => {
+        if (!clicks.includes("Remove")) return Promise.resolve(toggleRest);
+        if (republish) republished = true;
+        return Promise.resolve([]);
+      },
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(bad.r.done, true);
+      clicks.length = 0;
+      republish = false;
+      republished = false;
+      const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// A publish while the result check reads the Plugin API statuses (the asset was already read UNPUBLISHED, REST gave an
+// empty answer before): the REST read after the Plugin API read shows it, so the check does not pass.
+test("unpublish with a token: a publish during the Plugin API read of the result check keeps done false", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let republish = true;
+  let republished = false;
+  await withIo(
+    {
+      readAssets: () => {
+        if (!clicks.includes("Remove")) return Promise.resolve([toggleSet]);
+        const status = republished ? ("CURRENT" as const) : ("UNPUBLISHED" as const);
+        if (republish) republished = true;
+        return Promise.resolve([{ ...toggleSet, status }]);
+      },
+      restPublished: () =>
+        Promise.resolve(!clicks.includes("Remove") ? toggleRest : republished ? toggleRest.slice(0, 1) : []),
+    },
+    async () => {
+      const spec = GATE_SPECS["library.unpublish"]!;
+      const bad = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(bad.r.done, false);
+      clicks.length = 0;
+      republish = false;
+      republished = false;
+      const good = await planThenConfirm(spec, tabOf(page), {}, () => undefined);
+      assert.equal(good.r.done, true);
+    },
+  );
+});
+
+// A Plugin API read of a large library can end after the poll deadline (the Design Kit read with digests took up to
+// 120 s). The REST read that closes the same pass must still run, else a good unpublish gives done false.
+test("unpublish with a token: a slow Plugin API read does not cut the closing REST read of the pass", async () => {
+  const { assertPollTime } = await import("../src/gate-check.ts");
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let t = 0;
+  await withIo(
+    {
+      verifyTiming: () => ({
+        timeoutMs: 120_000,
+        intervalMs: 5_000,
+        now: () => t,
+        sleep: (ms: number) => ((t += ms), Promise.resolve()),
+      }),
+      readAssets: () => {
+        if (!clicks.includes("Remove")) return Promise.resolve([toggleSet]);
+        t += 121_000;
+        return Promise.resolve([{ ...toggleSet, status: "UNPUBLISHED" as const }]);
+      },
+      restPublished: () => {
+        // As fetchJsonWith: no REST request starts after the poll deadline.
+        assertPollTime("REST /v1/files/x/components");
+        return Promise.resolve(clicks.includes("Remove") ? [] : toggleRest);
+      },
+    },
+    async () => {
+      const r = await planThenConfirm(GATE_SPECS["library.unpublish"]!, tabOf(page), {}, () => undefined);
+      assert.equal(r.r.done, true);
+    },
+  );
+});
+
+// REST lags after the click and the Plugin API read of a large library ends after the poll deadline: the REST keys come
+// from the read after the Plugin API read only, so a good unpublish is done.
+test("unpublish with a token: REST keys come from the read after the slow Plugin API read only", async () => {
+  const { assertPollTime } = await import("../src/gate-check.ts");
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let t = 0;
+  await withIo(
+    {
+      verifyTiming: () => ({
+        timeoutMs: 120_000,
+        intervalMs: 5_000,
+        now: () => t,
+        sleep: (ms: number) => ((t += ms), Promise.resolve()),
+      }),
+      readAssets: () => {
+        if (!clicks.includes("Remove")) return Promise.resolve([toggleSet]);
+        t += 121_000;
+        return Promise.resolve([{ ...toggleSet, status: "UNPUBLISHED" as const }]);
+      },
+      restPublished: () => {
+        assertPollTime("REST /v1/files/x/components");
+        // REST lists the set for 100 s after the click.
+        return Promise.resolve(!clicks.includes("Remove") ? toggleRest : t < 100_000 ? toggleRest.slice(0, 1) : []);
+      },
+    },
+    async () => {
+      const r = await planThenConfirm(GATE_SPECS["library.unpublish"]!, tabOf(page), {}, () => undefined);
+      assert.equal(r.r.done, true);
+    },
+  );
+});
+
+// Figma sets the status UNPUBLISHED a moment after the click. The result check reads statuses only (a full read with
+// digests of a large library takes about 2 minutes), so it reads the status again in time.
+test("unpublish with a token: the result check reads statuses only, so a late status is read again in time", async () => {
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let t = 0;
+  let statusReads = 0;
+  await withIo(
+    {
+      verifyTiming: () => ({
+        timeoutMs: 120_000,
+        intervalMs: 5_000,
+        now: () => t,
+        sleep: (ms: number) => ((t += ms), Promise.resolve()),
+      }),
+      readAssets: () => {
+        if (clicks.includes("Remove")) t += 118_000;
+        return Promise.resolve([toggleSet]);
+      },
+      readStatuses: () => {
+        t += 1_000;
+        statusReads++;
+        return Promise.resolve([
+          { ...toggleSet, digest: "", status: statusReads === 1 ? ("CURRENT" as const) : ("UNPUBLISHED" as const) },
+        ]);
+      },
+      restPublished: () => Promise.resolve(clicks.includes("Remove") ? [] : toggleRest),
+    },
+    async () => {
+      const r = await planThenConfirm(GATE_SPECS["library.unpublish"]!, tabOf(page), {}, () => undefined);
+      assert.equal(r.r.done, true);
+      assert.equal(statusReads, 2);
+    },
+  );
+});
+
+// Figma sets the status UNPUBLISHED a moment after the click, and REST is slow (429 answers with Retry-After): the pass
+// ends after the poll deadline. When REST lists no key and a status still shows a publish, the check reads the statuses
+// once more, so a good unpublish is done.
+test("unpublish with a token: after an empty slow REST read the statuses are read once more", async () => {
+  const { assertPollTime } = await import("../src/gate-check.ts");
+  const clicks: string[] = [];
+  const page = fakePage({ present: () => 1, clicks });
+  let t = 0;
+  let statusReads = 0;
+  await withIo(
+    {
+      verifyTiming: () => ({
+        timeoutMs: 120_000,
+        intervalMs: 5_000,
+        now: () => t,
+        sleep: (ms: number) => ((t += ms), Promise.resolve()),
+      }),
+      readAssets: () => Promise.resolve([toggleSet]),
+      readStatuses: () => {
+        assertPollTime("Plugin API read");
+        t += 3_000;
+        statusReads++;
+        return Promise.resolve([
+          { ...toggleSet, digest: "", status: statusReads === 1 ? ("CURRENT" as const) : ("UNPUBLISHED" as const) },
+        ]);
+      },
+      restPublished: () => {
+        if (!clicks.includes("Remove")) return Promise.resolve(toggleRest);
+        t += 118_000;
+        return Promise.resolve([]);
+      },
+    },
+    async () => {
+      const r = await planThenConfirm(GATE_SPECS["library.unpublish"]!, tabOf(page), {}, () => undefined);
+      assert.equal(r.r.done, true);
+      assert.equal(statusReads, 2);
     },
   );
 });

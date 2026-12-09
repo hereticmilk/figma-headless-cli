@@ -98,7 +98,7 @@ The API obeys these rules:
 - The header `Authorization: Bearer TOKEN` is necessary. A wrong token gives HTTP 401.
 - The header `X-Figma-Headless-Cli-Caller` gives your name for the journal.
 - The header `X-Figma-Headless-Cli-Wait: no` gives `BUSY` (HTTP 409) immediately when the file is busy.
-- The header `X-Figma-Headless-Cli-Protocol` is optional. With a value other than the protocol of the daemon (now `6`), the call gives `CONFIG_MISMATCH`.
+- The header `X-Figma-Headless-Cli-Protocol` is optional. With a value other than the protocol of the daemon (now `7`), the call gives `CONFIG_MISMATCH`.
 
 For authenticated calls to an operation, use this HTTP status mapping.
 

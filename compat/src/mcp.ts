@@ -13,7 +13,7 @@ import { localRefusal, TOKEN_BROWSER_NOT_SUPPORTED, TOKEN_BROWSER_TOOLS, TOKEN_B
 import { expandCompact, isBlock, type Json as CJson } from "../../src/compact.ts";
 import { Server } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
-import { callDaemon, runningDaemon } from "../../src/client.ts";
+import { callDaemon, callTimeoutMs, runningDaemon } from "../../src/client.ts";
 import { readDaemonFile, type DaemonInfo } from "../../src/daemon-file.ts";
 import { assertConfigUnchanged, config } from "../../src/config.ts";
 import { CliFailure } from "../../src/errors.ts";
@@ -388,7 +388,8 @@ export async function serveMcp(): Promise<void> {
       assertMcpConfigCurrent();
       // No status probe before the call. A daemon with another config or protocol, or no daemon: a
       // tool result with the error code.
-      env = (await callDaemon(t.route, daemonArgs(t, args), 15 * 60 * 1000)) as unknown as Json;
+      const body = daemonArgs(t, args);
+      env = (await callDaemon(t.route, body, callTimeoutMs(t.route, body, 15 * 60 * 1000))) as unknown as Json;
     } catch (error) {
       return toCallResult(t, errorEnvelope(t.id, error) as unknown as Json) as never;
     }

@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { Session } from "./browser.ts";
-import { alive, callDaemon, runningDaemon, post } from "./client.ts";
+import { alive, callDaemon, callTimeoutMs, runningDaemon, post } from "./client.ts";
 import { daemonFile, readDaemonFile } from "./daemon-file.ts";
 import { CliFailure } from "./errors.ts";
 import { OP_META as OPS, type OpMeta as OpDef } from "./optable.ts";
@@ -302,7 +302,11 @@ export async function main(argv: string[]): Promise<OkEnvelope<unknown> | ErrorE
   // A tool that the bridge does not support is refused without the daemon.
   const refusal = localRefusal(op.id, body);
   if (refusal !== undefined) return errorEnvelope(op.id, refusal);
-  const timeoutMs = (typeof body["timeoutSec"] === "number" ? body["timeoutSec"] : 90) * 1000 + 600_000;
+  const timeoutMs = callTimeoutMs(
+    op.route,
+    body,
+    (typeof body["timeoutSec"] === "number" ? body["timeoutSec"] : 90) * 1000 + 600_000,
+  );
   try {
     return await callDaemon(op.route, body, timeoutMs);
   } catch (e) {

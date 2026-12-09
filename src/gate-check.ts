@@ -301,20 +301,25 @@ async function remoteAssets() {
   }
   return [...seen.values()].sort((a, b) => (a.kind + a.key < b.kind + b.key ? -1 : a.kind + a.key > b.kind + b.key ? 1 : 0));
 }
-async function libraryAssets() {
-  const m = await uniqueNames();
+// digests false: statuses and keys only, digest "" (the result check of an unpublish; the digests of a large library
+// take minutes).
+async function libraryAssets(digests = true) {
+  const m = digests ? await uniqueNames() : undefined;
+  const dg = async (f) => (digests ? await sha(JSON.stringify(await f())) : "");
   const out = [];
   const comps = figma.root.findAllWithCriteria({ types: ["COMPONENT_SET", "COMPONENT"] });
   for (const c of comps) {
     if (c.type === "COMPONENT" && c.parent && c.parent.type === "COMPONENT_SET") continue;
+    // REST lists each published variant by its own key: the set carries the keys of its variants (not bound).
+    const variants = c.type === "COMPONENT_SET" ? { variantKeys: c.children.filter((v) => v.type === "COMPONENT").map((v) => v.key) } : {};
     out.push({ kind: c.type === "COMPONENT_SET" ? "component set" : "component", id: c.id, key: c.key, name: c.name,
       status: await c.getPublishStatusAsync(), hidden: /^[._]/.test(c.name),
-      digest: await sha(JSON.stringify(await subtreeRows(c, m))) });
+      digest: await dg(() => subtreeRows(c, m)), ...variants });
   }
   for (const s of await localStyles())
     out.push({ kind: "style " + s.type.toLowerCase(), id: s.id, key: s.key, name: s.name, status: await s.getPublishStatusAsync(),
-      hidden: /^[._]/.test(s.name), digest: await sha(JSON.stringify(styleRow(s, m))) });
-  const rows = await variableRowsById(m, true);
+      hidden: /^[._]/.test(s.name), digest: await dg(() => styleRow(s, m)) });
+  const rows = digests ? await variableRowsById(m, true) : [];
   const none = new Map();
   const cols = await figma.variables.getLocalVariableCollectionsAsync();
   const vars = await figma.variables.getLocalVariablesAsync();
@@ -324,17 +329,17 @@ async function libraryAssets() {
     const row = r ? r.row : undefined;
     // The raw override values with the ids of alias targets too (two variables with the same
     // name in two collections with the same name get the same name in the rows).
-    const ext = row && row.extends !== undefined
+    const ext = digests && row && row.extends !== undefined
       ? { extends: row.extends, overrides: row.overrides, raw: canon(read(c, "variableOverrides"), none) } : {};
     out.push({ kind: "variable collection", id: c.id, name: c.name, status: await c.getPublishStatusAsync(),
-      hidden: c.hiddenFromPublishing, digest: await sha(JSON.stringify({ collection: c.name, modes: row ? row.modes : [], ...ext })) });
+      hidden: c.hiddenFromPublishing, digest: await dg(() => ({ collection: c.name, modes: row ? row.modes : [], ...ext })) });
     for (const v of vars.filter((x) => x.variableCollectionId === c.id)) {
       const i = r ? r.varIds.indexOf(v.id) : -1;
       const vr = i >= 0 ? row.variables[i] : undefined;
       // With the raw values: an alias target by id.
       out.push({ kind: "variable", id: v.id, name: c.name + "/" + v.name, status: await v.getPublishStatusAsync(),
         hidden: c.hiddenFromPublishing || v.hiddenFromPublishing,
-        digest: await sha(JSON.stringify([vr || null, canon(v.valuesByMode, none)])) });
+        digest: await dg(() => [vr || null, canon(v.valuesByMode, none)]) });
     }
   }
   return out;
@@ -353,6 +358,8 @@ export const EXPORT_DIGEST = `${DIGEST_LIB}\nreturn await exportDigest();`;
 export const SAME_NAMES = `${DIGEST_LIB}\nreturn (await uniqueNames()) !== (await idNames());`;
 /** Local publishable assets with publish status and a content digest each. */
 export const LIBRARY_ASSETS = `${DIGEST_LIB}\nreturn await libraryAssets();`;
+/** The same local assets with publish status and keys only (digest ""): the result check of an unpublish. */
+export const LIBRARY_STATUSES = `${DIGEST_LIB}\nreturn await libraryAssets(false);`;
 /** Remote (library) assets that the file uses, with a content digest each, and the content digest of the file. */
 export const REMOTE_ASSETS = `${DIGEST_LIB}\nreturn { assets: await remoteAssets(), doc: await docDigest() };`;
 
@@ -468,6 +475,11 @@ export interface LibraryAsset {
   digest: string;
   /** Components, component sets and styles: the library key (REST lists published assets by key). */
   key?: string;
+  /**
+   * Component sets: the keys of their variants. REST lists each published variant by its own key; the variants are not
+   * assets of their own here (the set holds them). Part of the bind (assetBind), in layer order.
+   */
+  variantKeys?: string[];
 }
 
 /** A published component, component set or style of the library file (REST). */
@@ -507,13 +519,23 @@ export async function restPublished(
  * Published components and styles that are no longer in the file: a publish removes them from the library.
  */
 export function removedPublished(published: PublishedRef[], local: LibraryAsset[]): PublishedRef[] {
-  // A hidden local asset (name with . or _) is unpublished by the next publish too.
-  const keys = new Set(
-    local
-      .filter((a) => !a.hidden)
-      .map((a) => a.key)
-      .filter((k): k is string => k !== undefined),
+  // A hidden local asset (name with . or _) is unpublished by the next publish too; the variants of a hidden set too.
+  return notInFile(
+    published,
+    local.filter((a) => !a.hidden),
   );
+}
+
+/**
+ * Published components, component sets and styles whose key is not in the file: not the key of a local asset and not
+ * the key of a variant of a local component set (REST lists each published variant by its own key).
+ */
+export function notInFile(published: PublishedRef[], local: LibraryAsset[]): PublishedRef[] {
+  const keys = new Set<string>();
+  for (const a of local) {
+    if (a.key !== undefined) keys.add(a.key);
+    for (const k of a.variantKeys ?? []) keys.add(k);
+  }
   return published.filter((p) => !keys.has(p.key));
 }
 
@@ -543,7 +565,10 @@ export function assetBind(assets: LibraryAsset[]): [string, string, string, stri
   return assets
     .map((a): [string, string, string, string, boolean, string] => [
       a.kind,
-      `${a.id}${a.key !== undefined ? `|${a.key}` : ""}`,
+      // The variant keys decide which published variants a plan lists (removedPublished, notInFile); an exact copy of a
+      // variant has a new key but the same digest. Layer order, as the rows of the set digest: variants that swap
+      // content, names and places give the same digest, but not the same keys in this order.
+      `${a.id}${a.key !== undefined ? `|${a.key}` : ""}${a.variantKeys !== undefined ? `|${a.variantKeys.join(",")}` : ""}`,
       a.name,
       a.status,
       a.hidden,

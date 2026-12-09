@@ -25,3 +25,9 @@ export function pollTimeLeft(): number | undefined {
 export function outsidePoll<T>(fn: () => T): T {
   return pollDeadline.exit(fn);
 }
+
+/**
+ * The longest wait of a library publish confirm for the end of the publish in Figma, after the click (src/ui-ops.ts
+ * publishWaitTiming). The clients add it to the time limit of a publish confirm (src/client.ts callTimeoutMs).
+ */
+export const PUBLISH_WAIT_MS = 4 * 60 * 60_000;

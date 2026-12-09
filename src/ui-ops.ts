@@ -68,10 +68,12 @@ import {
 import {
   DOC_DIGEST,
   LIBRARY_ASSETS,
+  LIBRARY_STATUSES,
   REMOTE_ASSETS,
   assetBind,
   assetItems,
   notPublished,
+  notInFile,
   removedPublished,
   restPublished,
   notUpdated,
@@ -96,7 +98,7 @@ import {
   type RestVersion,
 } from "./gate-check.ts";
 import { parseFigmaFileUrl, parseFigmaUrl } from "./url.ts";
-import { assertPollTime, outsidePoll, pollTimeLeft } from "./deadline.ts";
+import { PUBLISH_WAIT_MS, assertPollTime, outsidePoll, pollTimeLeft } from "./deadline.ts";
 import { needsToken } from "./rest.ts";
 
 // ---------- gate flow ----------
@@ -934,6 +936,18 @@ async function readAssets(tab: Tab): Promise<LibraryAsset[]> {
   return out.result as LibraryAsset[];
 }
 
+/** The same local assets with publish status and keys only, no digest (digest ""): fast on a large library. */
+async function readStatuses(tab: Tab): Promise<LibraryAsset[]> {
+  const out = await evalInTab(tab, {
+    code: `const P = null;\n${LIBRARY_STATUSES}`,
+    cls: "read",
+    hold: false,
+    timeoutSec: 300,
+    maxBytes: 20 << 20,
+  });
+  return out.result as LibraryAsset[];
+}
+
 /**
  * Readers and timing of the gate facts. The gate specs call them through this object; tests replace them (no browser,
  * no REST, short timing).
@@ -956,6 +970,8 @@ export const gateIo = {
     }
   },
   readAssets: (tab: Tab): Promise<LibraryAsset[]> => readAssets(tab),
+  /** Statuses and keys only (the result check of an unpublish needs no digest). */
+  readStatuses: (tab: Tab): Promise<LibraryAsset[]> => readStatuses(tab),
   readRemote: (tab: Tab): Promise<{ assets: RemoteAsset[]; doc: DocDigest }> => readRemote(tab),
   restDocDigest: (fileKey: string, token: string, version?: string): Promise<string> =>
     restDocDigest(fileKey, token, version),
@@ -991,6 +1007,42 @@ export const gateIo = {
   /** Same-name collections, variables or styles in the file. */
   sameNames: (tab: Tab): Promise<boolean> => sameNames(tab),
   publishDialogState: (tab: Tab, notes: string[], limitMs = 90_000) => publishDialogState(tab, notes, limitMs),
+  /**
+   * Wait for the end of a publish after the click (waitPublishEnd on the page). Limits: 4 h in total, 15 minutes
+   * with the same counter, 60 s with the dialog open before any sign of work; a read every 5 s; 3 idle reads.
+   */
+  publishWaitTiming: (): PublishWaitTiming => ({
+    limitMs: PUBLISH_WAIT_MS,
+    stallMs: 15 * 60_000,
+    startMs: 60_000,
+    intervalMs: 5_000,
+    idleReads: 3,
+    readMs: 30_000,
+  }),
+  /** The longest time of the second check in a new tab (open, read, dialog check). */
+  publishRecheckMs: (): number => 10 * 60_000,
+  /**
+   * Waits for the end of the publish. `crashed` comes from a "crash" listener that the confirm installs before the
+   * click: a crashed renderer does not close the page (isClosed() stays false).
+   */
+  publishWait: (tab: Tab, notes: string[], crashed: () => boolean) =>
+    waitPublishEnd(
+      () => publishSample(tab.page),
+      { ...gateIo.publishWaitTiming(), closed: () => crashed() || tab.page.isClosed() },
+      notes,
+    ),
+  /**
+   * Runs fn in a new tab of the file outside the shared tab cache, and closes it after fn (also a tab that opens
+   * after the caller stopped waiting): the next command never gets this tab.
+   */
+  recheckTab: async <R>(tab: Tab, fileUrl: string, fn: (t: Tab) => Promise<R>): Promise<R> => {
+    const tabs = new Tabs(tab.page.context());
+    try {
+      return (await tabs.run(fileUrl, 120, fn)).value;
+    } finally {
+      await tabs.closeAll();
+    }
+  },
   /** Branch names of the "Branches" dialog of the main file of a branch (its own tab; undefined when not readable). */
   mainBranchNames: async (
     ctx: OpCtx | undefined,
@@ -2020,10 +2072,11 @@ const publishChange = (a: LibraryAsset): string => (a.status === "UNPUBLISHED" ?
 
 /** Facts of a publish: local assets (Plugin API) and the published components and styles (REST). */
 async function publishFacts(tab: Tab, token: string | undefined) {
-  const assets = await gateIo.readAssets(tab);
   // Without REST the published list is not readable: a published asset that is deleted in the file is not listed
-  // (the publish dialog shows it as a change; the result check reads the dialog again).
+  // (the publish dialog shows it as a change; the result check reads the dialog again). REST is read first: the file
+  // is the last read before the click, so an edit during the REST read changes the bind.
   const published = token !== undefined ? await gateIo.restPublished(tab.key, token) : [];
+  const assets = await gateIo.readAssets(tab);
   return { assets, published, pub: toPublish(assets), removed: removedPublished(published, assets) };
 }
 
@@ -2097,6 +2150,117 @@ export async function publishDialogState(
     notes.push(`Publish dialog after the click not readable: ${readError(e)}.`);
     return "unreadable";
   }
+}
+
+/**
+ * One look at the page after the click on "Publish". Live 2026-12-08: Figma first keeps the dialog open with the
+ * footer "Assembling components, styles, and variables" and a disabled "Publish" button (more than 4 minutes on the
+ * Design Kit). Then the dialog closes and a toast "Publishing library <n> / <m>" counts the assets (<m> is the
+ * number of components and variants). Live 2026-12-08, the old confirm closed the tab after its 120 s check: on the kit
+ * the dialog still showed "Assembling" and no asset was published; on a test library of 120 sets (4921 components)
+ * the toast showed 336 / 4921, the check after it found 40 sets published, and all were published some minutes later.
+ */
+export interface PublishSample {
+  /** The dialog "Publish library" is open. */
+  dialog: boolean;
+  /** The open dialog works: its "Publish" button is absent or disabled, or its text has "Assembling". */
+  dialogBusy: boolean;
+  /** Text of the progress toast "Publishing library <n> / <m>", when it shows. */
+  progress?: string;
+}
+
+export interface PublishWaitTiming {
+  /** The longest wait for the end of the publish. */
+  limitMs: number;
+  /** The longest time with the same progress text (the counter does not move). */
+  stallMs: number;
+  /** The longest time with the dialog open and not busy, before any sign of a running publish. */
+  startMs: number;
+  intervalMs: number;
+  /** Reads in a row with no dialog and no progress toast that end the wait. */
+  idleReads: number;
+  /** The longest time of one read of the page; a read that does not answer in it counts as not readable. */
+  readMs?: number;
+  /** True when the tab is closed: the wait ends at once ("tab closed"). */
+  closed?: () => boolean;
+  sleep?: (ms: number) => Promise<void>;
+  now?: () => number;
+}
+
+export type PublishEnd = "finished" | "stalled" | "timeout" | "not started" | "tab closed";
+
+/** Text of one sample for the notes and the stall check; "idle" when nothing of the publish shows. */
+export function publishSampleText(s: PublishSample): string {
+  if (s.progress !== undefined) return `toast "${s.progress}"`;
+  if (s.dialog) return s.dialogBusy ? "dialog busy" : "dialog open, not busy";
+  return "idle";
+}
+
+/**
+ * Waits until Figma ends the publish that the click started: no publish dialog and no progress toast in
+ * `idleReads` reads in a row. A read that throws counts as not idle. Ends early when the counter does not move for
+ * `stallMs` ("stalled"), or when the dialog stays open and not busy for `startMs` before any sign of work
+ * ("not started"). The notes get each new state with the seconds since the click.
+ */
+export async function waitPublishEnd(
+  sample: () => Promise<PublishSample>,
+  timing: PublishWaitTiming,
+  notes: string[],
+): Promise<{ end: PublishEnd; ms: number; last: string }> {
+  const sleep = timing.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const now = timing.now ?? Date.now;
+  const t0 = now();
+  let idle = 0;
+  let started = false;
+  let last = "";
+  let since = t0;
+  let logged = 0;
+  for (;;) {
+    if (timing.closed?.() === true) return { end: "tab closed", ms: now() - t0, last };
+    let text: string;
+    let s: PublishSample | undefined;
+    try {
+      // Each read has its own limit: a hung page must not hold the file queue past the total limit.
+      const readMs = Math.max(1, Math.min(timing.readMs ?? 30_000, timing.limitMs - (now() - t0)));
+      s = await withTimeout(sample(), readMs, "publish state read");
+      text = publishSampleText(s);
+    } catch (e) {
+      text = `not readable (${readError(e).slice(0, 120)})`;
+    }
+    const t = now();
+    if (text !== last) {
+      last = text;
+      since = t;
+      // Bounded notes: the first 40 states (a counter changes often).
+      if (logged++ < 40) notes.push(`Publish after ${Math.round((t - t0) / 1000)} s: ${text}.`);
+    }
+    if (s !== undefined && (s.progress !== undefined || s.dialogBusy)) started = true;
+    idle = text === "idle" ? idle + 1 : 0;
+    if (idle >= timing.idleReads) return { end: "finished", ms: t - t0, last };
+    if (s?.progress !== undefined && t - since >= timing.stallMs) return { end: "stalled", ms: t - t0, last };
+    if (!started && text === "dialog open, not busy" && t - t0 >= timing.startMs)
+      return { end: "not started", ms: t - t0, last };
+    if (t - t0 >= timing.limitMs) return { end: "timeout", ms: t - t0, last };
+    await sleep(Math.min(timing.intervalMs, Math.max(1, timing.limitMs - (t - t0))));
+  }
+}
+
+/** Reads one PublishSample from the page (no click, no key press). */
+async function publishSample(page: Page): Promise<PublishSample> {
+  const dialog = page.getByRole("dialog").filter({ hasText: /^\s*Publish library/ });
+  const open = (await dialog.count()) > 0;
+  let busy = false;
+  if (open) {
+    const d = dialog.last();
+    const text = await d.innerText({ timeout: 5000 });
+    const btn = d.getByRole("button", { name: "Publish", exact: true });
+    const enabled = (await btn.count()) > 0 && (await btn.last().isEnabled({ timeout: 5000 }));
+    busy = !enabled || /Assembling/i.test(text);
+  }
+  const toast = page.getByText(/Publishing library\s*[\d,.\s]+\/\s*[\d,.]+/).first();
+  const progress =
+    (await toast.count()) > 0 ? (await toast.innerText({ timeout: 5000 })).replace(/\s+/g, " ").trim() : undefined;
+  return { dialog: open, dialogBusy: busy, ...(progress !== undefined ? { progress } : {}) };
 }
 
 const publishBind = (f: { assets: LibraryAsset[]; published: PublishedRef[] }) => ({
@@ -2180,7 +2344,7 @@ const LIBRARY_PUBLISH: GateSpec = {
       needsOwnerWord: true,
     };
   },
-  async confirm(tab, input, check, beforeClick) {
+  async confirm(tab, input, check, beforeClick, ctx) {
     const notes: string[] = [];
     const token = gateIo.token();
     const f = await publishFacts(tab, token);
@@ -2204,27 +2368,88 @@ const LIBRARY_PUBLISH: GateSpec = {
     // Again after the version save, just before the click.
     const again = await publishFacts(tab, token);
     check({ ...publishBind(again), dialog: await dialogText(dialog) });
-    await clickConfirm(tab.page, "button", "Publish");
-    notes.push('Clicked "Publish".');
+    // The crash listener is in place before the click: a crash during the click must also end the wait.
+    let crashed = false;
+    const onCrash = (): void => {
+      crashed = true;
+    };
+    tab.page.on("crash", onCrash);
+    let run: Awaited<ReturnType<typeof gateIo.publishWait>>;
+    try {
+      await clickConfirm(tab.page, "button", "Publish");
+      notes.push('Clicked "Publish".');
+      // Figma sends the publish from this tab: wait for its end before the result check and the tab close.
+      run = await gateIo.publishWait(tab, notes, () => crashed);
+    } finally {
+      tab.page.off("crash", onCrash);
+    }
+    if (run.end !== "finished") {
+      const left = await gateIo
+        .readAssets(tab)
+        .then((a) => notPublished(f.pub, a))
+        .catch((e: unknown) => [readError(e)]);
+      notes.push(
+        `NOT verified: the publish did not end in Figma (${run.end} after ${Math.round(run.ms / 1000)} s, last state: ${run.last}). The tab closes now: a publish that is still in the dialog ("Assembling") stops; a publish that already counts its assets can end later, and until then a part of the assets can be published. Make a new plan to see what is left.`,
+      );
+      return {
+        done: false,
+        notes,
+        verify: {
+          source: token !== undefined ? "page and REST" : "page",
+          published: f.pub.length,
+          removed: f.removed.length,
+          run: run.end,
+          runSec: Math.round(run.ms / 1000),
+          notDone: left,
+          unverified: [],
+        },
+      };
+    }
+    notes.push(`Figma ended the publish after ${Math.round(run.ms / 1000)} s.`);
     // Verify from the file: each planned asset has the publish status CURRENT and the planned digest (the
     // published content is the planned content); each removed asset is no longer published (REST).
-    const v = await pollUntil(
-      async () => {
-        const left = notPublished(f.pub, await gateIo.readAssets(tab));
-        if (token !== undefined && f.removed.length > 0) {
-          const still = new Set((await gateIo.restPublished(tab.key, token)).map((p) => p.key));
-          for (const r of f.removed) if (still.has(r.key)) left.push(`${r.kind} "${r.name}": still published`);
-        }
-        return left;
-      },
-      (left) => left.length === 0,
-      gateIo.verifyTiming(),
-      (e) => [readError(e)],
-    );
+    // The deleted published assets (variables also with REST) are proved only by the publish dialog opened again
+    // with nothing left to publish.
+    const verifyIn = async (t: Tab) => {
+      const v = await pollUntil(
+        async () => {
+          const left = notPublished(f.pub, await gateIo.readAssets(t));
+          if (token !== undefined && f.removed.length > 0) {
+            const still = new Set((await gateIo.restPublished(t.key, token)).map((p) => p.key));
+            for (const r of f.removed) if (still.has(r.key)) left.push(`${r.kind} "${r.name}": still published`);
+          }
+          return left;
+        },
+        (left) => left.length === 0,
+        gateIo.verifyTiming(),
+        (e) => [readError(e)],
+      );
+      const state = v.ok ? await gateIo.publishDialogState(t, notes, timeoutSec(input) * 1000) : "unreadable";
+      return { v, state };
+    };
+    let { v, state } = await verifyIn(tab);
+    // Live 2026-12-08: after a publish of 9840 components the publishing tab showed 19 sets CHANGED for the whole
+    // check, and a new tab at once showed all CURRENT. The publish has ended: open the file again and check there.
+    if (!v.ok && ctx !== undefined) {
+      notes.push(
+        `The publishing tab still showed ${v.value.length} assets not done after the check; the file was opened again for the check.`,
+      );
+      try {
+        // A bound for the whole second check: a hung Chrome must not hold the file queue. The new tab is outside
+        // the shared tab cache and closes after the check, also when it opens late.
+        ({ v, state } = await withTimeout(
+          gateIo.recheckTab(tab, url(input), verifyIn),
+          gateIo.publishRecheckMs(),
+          "second check in a new tab",
+        ));
+      } catch (e) {
+        // The click is done: keep the result of the first check.
+        notes.push(
+          `The second check failed: opening the file again failed: ${readError(e)}; the result is from the publishing tab.`,
+        );
+      }
+    }
     {
-      // The deleted published assets (variables also with REST) are proved only by the publish dialog opened again
-      // with nothing left to publish.
-      const state = v.ok ? await gateIo.publishDialogState(tab, notes, timeoutSec(input) * 1000) : "unreadable";
       const unverified =
         v.ok && state === "unreadable" ? ["deleted published assets (the publish dialog is not readable)"] : [];
       const done = v.ok && state === "clean";
@@ -2526,12 +2751,19 @@ async function openUnpublishDialog(page: Page, notes: string[]) {
 
 /** Facts of an unpublish: local assets (Plugin API) and the published components and styles (REST). */
 async function unpublishFacts(tab: Tab, token: string | undefined) {
-  const assets = await gateIo.readAssets(tab);
-  // Without REST: no published list; published assets that are deleted in the file are not seen (unverified).
+  // Without REST: no published list; published assets that are deleted in the file are not seen (unverified). REST
+  // first, the file last (an edit during the REST read changes the bind before the click).
   const published = token !== undefined ? await gateIo.restPublished(tab.key, token) : [];
-  const local = new Set(assets.map((a) => a.key).filter((k): k is string => k !== undefined));
-  // Published components and styles that were deleted from the file are still in the library.
-  return { assets, published, pubd: toUnpublish(assets), restOnly: published.filter((p) => !local.has(p.key)) };
+  const assets = await gateIo.readAssets(tab);
+  const pubd = toUnpublish(assets);
+  // Published components and styles that were deleted from the file are still in the library. A published variant of a
+  // local set is in the file (the set holds it). A key that REST lists for a local asset that is not an item (status
+  // UNPUBLISHED, for example after a partial unpublish), or for a variant of such a set, is an item of its own.
+  const restOnly = notInFile(published, assets);
+  const gone = new Set(restOnly.map((r) => r.key));
+  const covered = new Set(pubd.flatMap((a) => [a.key, ...(a.variantKeys ?? [])]));
+  const stale = published.filter((p) => !gone.has(p.key) && !covered.has(p.key));
+  return { assets, published, pubd, restOnly, stale };
 }
 
 const UNPUBLISH_UNVERIFIED =
@@ -2547,16 +2779,17 @@ const LIBRARY_UNPUBLISH: GateSpec = {
     const f = await unpublishFacts(tab, token);
     notes.push(
       token !== undefined
-        ? `Plugin API: ${f.assets.length} local assets, ${f.pubd.length} published (status CURRENT or CHANGED). REST: ${f.published.length} published components and styles, ${f.restOnly.length} of them not in the file any more.`
+        ? `Plugin API: ${f.assets.length} local assets, ${f.pubd.length} published (status CURRENT or CHANGED). REST: ${f.published.length} published components and styles, ${f.restOnly.length} of them not in the file any more, ${f.stale.length} local but not published by the Plugin API status and still listed.`
         : `Plugin API: ${f.assets.length} local assets, ${f.pubd.length} published (status CURRENT or CHANGED). No REST token: published assets that are deleted in the file are not seen.`,
     );
     // Without a token the page sees no published asset that is deleted in the file: "nothing" is not proved.
-    if (f.pubd.length + f.restOnly.length === 0 && token === undefined)
+    const total = f.pubd.length + f.restOnly.length + f.stale.length;
+    if (total === 0 && token === undefined)
       throw needsToken(
         "library.unpublish",
         `the file has no published local asset, and ${UNPUBLISH_UNVERIFIED} are not seen without a token, so "nothing to unpublish" can not be proved`,
       );
-    if (f.pubd.length + f.restOnly.length === 0)
+    if (total === 0)
       return {
         summary: "Nothing to unpublish: no asset is published.",
         items: [],
@@ -2583,12 +2816,13 @@ const LIBRARY_UNPUBLISH: GateSpec = {
     return {
       // The full set of local assets with status and digest and the REST published list.
       bind: publishBind(f),
-      summary: `Unpublish the library of this file: ${f.pubd.length + f.restOnly.length} published assets.`,
+      summary: `Unpublish the library of this file: ${total} published assets.`,
       items: [
         ...assetItems(f.pubd, () => "unpublish"),
         ...f.restOnly.map((r) => ({ name: r.name, kind: r.kind, change: "unpublish (not in the file)" })),
+        ...f.stale.map((r) => ({ name: r.name, kind: r.kind, change: "unpublish (still listed by REST)" })),
       ],
-      counts: { published: f.pubd.length + f.restOnly.length },
+      counts: { published: total },
       notes,
       fragile: true,
       possible,
@@ -2614,14 +2848,30 @@ const LIBRARY_UNPUBLISH: GateSpec = {
     await safeClick(remove.first(), "Remove", ["Remove"]);
     notes.push('Clicked "Remove" in "Remove from library?".');
     // Verify from the file: every published asset has the status UNPUBLISHED, and REST lists none of the planned keys.
-    const planned = new Set([...f.pubd.map((a) => a.key), ...f.restOnly.map((r) => r.key)]);
+    // The whole library is unpublished: with a token REST must list no key at all (also the variants of a set, which
+    // REST lists by their own keys, and a key that REST lists first after the click). Every local asset must be
+    // UNPUBLISHED, also one that was UNPUBLISHED in the plan (a publish after the click). Each pass reads the Plugin API
+    // statuses (no digests: fast, so a status that Figma sets late is read again in time), then REST once; the keys that
+    // REST lists come from that last read only. The REST read closes a pass that started before the poll deadline: it
+    // runs outside that deadline (a Plugin API read of a large library can end after it), with the REST limit of its own
+    // (fetchJsonWith, 60 s). When REST lists no key but a status still shows a publish (Figma sets the status a moment
+    // after the click, and a slow REST read can end the poll), the pass reads the statuses once more, also outside the
+    // deadline. Known limitation (docs/operations.md): the reads are not atomic, so a publish by another editor during
+    // the check can pass it.
+    const planned = new Set(f.pubd.map((a) => `${a.kind}|${a.id}`));
+    const pending = (now: LibraryAsset[], restKeys: Set<string> | undefined): string[] => {
+      const late = toUnpublish(now).filter((a) => !planned.has(`${a.kind}|${a.id}`));
+      return stillPublished([...f.pubd, ...late], now, restKeys);
+    };
     const v = await pollUntil(
       async () => {
-        const restKeys =
-          token !== undefined ? new Set((await gateIo.restPublished(tab.key, token)).map((p) => p.key)) : undefined;
-        const left = stillPublished(f.pubd, await gateIo.readAssets(tab), restKeys);
-        if (restKeys === undefined) return left;
-        for (const k of planned) if (k !== undefined && restKeys.has(k)) left.push(`key ${k}: still listed by REST`);
+        const now = await gateIo.readStatuses(tab);
+        if (token === undefined) return pending(now, undefined);
+        const restKeys = new Set((await outsidePoll(() => gateIo.restPublished(tab.key, token))).map((p) => p.key));
+        let left = pending(now, restKeys);
+        if (restKeys.size === 0 && left.length > 0)
+          left = pending(await outsidePoll(() => gateIo.readStatuses(tab)), restKeys);
+        for (const k of restKeys) left.push(`key ${k}: still listed by REST`);
         return left;
       },
       (left) => left.length === 0,
@@ -2639,7 +2889,7 @@ const LIBRARY_UNPUBLISH: GateSpec = {
       done: v.ok,
       notes,
       verify: {
-        unpublished: f.pubd.length + f.restOnly.length,
+        unpublished: f.pubd.length + f.restOnly.length + f.stale.length,
         stillPublished: v.value,
         ...(token === undefined ? { source: "page", unverified: [UNPUBLISH_UNVERIFIED] } : {}),
       },

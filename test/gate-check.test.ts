@@ -10,6 +10,7 @@ import {
   notUpdated,
   pollUntil,
   fetchJsonWith,
+  notInFile,
   removedPublished,
   remotePublishTimes,
   restDocDigest,
@@ -217,6 +218,45 @@ test("libraryAssets: variants are inside their set; a name with _ or . is hidden
   );
 });
 
+test("libraryAssets: a component set lists the keys of its variants (variantKeys)", async () => {
+  const on = node({ id: "4:2", type: "COMPONENT", name: "State=On", width: 1, key: "on-key" });
+  const off = node({ id: "4:3", type: "COMPONENT", name: "State=Off", width: 1, key: "off-key" });
+  const set = node({ id: "4:1", type: "COMPONENT_SET", name: "Toggle", key: "set-key", children: [on, off] });
+  const solo = node({ id: "4:4", type: "COMPONENT", name: "Icon", width: 1, key: "icon-key" });
+  const page = node({ id: "0:1", type: "PAGE", name: "P", children: [set, solo] });
+  const r = (await runLib(fakeFigma([page]), "return await libraryAssets();")) as LibraryAsset[];
+  assert.deepEqual(
+    r.map((x) => [x.kind, x.key, x.variantKeys]),
+    [
+      ["component set", "set-key", ["on-key", "off-key"]],
+      ["component", "icon-key", undefined],
+    ],
+  );
+});
+
+// The result check of an unpublish reads only statuses and keys: no digest (the digests of a large library take
+// minutes), the same assets, keys, variant keys and statuses as the full read.
+test("libraryAssets(false): statuses and keys of the same assets, no digest", async () => {
+  const on = node({ id: "4:2", type: "COMPONENT", name: "State=On", width: 1, key: "on-key" });
+  const set = node({
+    id: "4:1",
+    type: "COMPONENT_SET",
+    name: "Toggle",
+    key: "set-key",
+    children: [on],
+    status: "CURRENT",
+  });
+  const solo = node({ id: "4:4", type: "COMPONENT", name: "_Icon", width: 1, key: "icon-key" });
+  const page = node({ id: "0:1", type: "PAGE", name: "P", children: [set, solo] });
+  const full = (await runLib(fakeFigma([page]), "return await libraryAssets();")) as LibraryAsset[];
+  const light = (await runLib(fakeFigma([page]), "return await libraryAssets(false);")) as LibraryAsset[];
+  assert.deepEqual(
+    light,
+    full.map((x) => ({ ...x, digest: "" })),
+  );
+  assert.ok(full.every((x) => x.digest !== ""));
+});
+
 test("remoteAssets: remote main components and remote variables, deduplicated", async () => {
   const main = node({ id: "r:1", type: "COMPONENT", name: "Button", width: 5, key: "ck1", remote: true });
   const i1 = node({ id: "5:1", type: "INSTANCE", name: "i1", main });
@@ -289,6 +329,19 @@ test("stillPublished: every published asset must be UNPUBLISHED after the unpubl
     stillPublished(planned, [asset("component", "1", "UNPUBLISHED"), asset("variable", "9", "CURRENT")]),
     ['variable "variable 9": CURRENT'],
   );
+});
+
+test("assetBind: a variant replaced by a copy with a new key changes the bind (same digest)", () => {
+  const set = { ...asset("component set", "4:1", "CHANGED"), key: "set-key", variantKeys: ["on-key", "off-key"] };
+  const copy = { ...set, variantKeys: ["new-key", "off-key"] };
+  assert.notDeepEqual(assetBind([set]), assetBind([copy]));
+});
+
+// The set digest lists the variants in layer order without their keys. Variants that swap content, names and places
+// give the same digest; the keys in layer order show which variant has which key now.
+test("assetBind: keys swapped between variants (same set digest) change the bind", () => {
+  const set = { ...asset("component set", "4:1", "CHANGED"), key: "set-key", variantKeys: ["on-key", "off-key"] };
+  assert.notDeepEqual(assetBind([set]), assetBind([{ ...set, variantKeys: ["off-key", "on-key"] }]));
 });
 
 test("assetBind: a component added after the plan changes the bind", () => {
@@ -581,6 +634,42 @@ test("removedPublished: a published component renamed to a hidden name is remove
   const local: LibraryAsset[] = [{ ...asset("component", "1", "CHANGED", true), key: "icon-key", name: ".Icon" }];
   assert.deepEqual(removedPublished(published, local), published);
   assert.deepEqual(removedPublished(published, [{ ...local[0]!, hidden: false }]), []);
+});
+
+// Live 2026-12-08 (a library file with 108 sets): REST /components lists each published variant (10662 of 10681
+// components have containing_frame.containingComponentSet), but libraryAssets lists only the sets. A publish plan
+// counted each published variant as removed.
+const setAsset = (id: string, key: string, variantKeys: string[], hidden = false): LibraryAsset => ({
+  ...asset("component set", id, "CURRENT", hidden),
+  key,
+  variantKeys,
+});
+const toggleRest = [
+  { kind: "component set" as const, key: "set-key", name: "Toggle" },
+  { kind: "component" as const, key: "on-key", name: "State=On" },
+  { kind: "component" as const, key: "off-key", name: "State=Off" },
+];
+
+test("removedPublished: a published variant that is still in its set is not removed", () => {
+  assert.deepEqual(removedPublished(toggleRest, [setAsset("4:1", "set-key", ["on-key", "off-key"])]), []);
+});
+
+test("removedPublished: a published variant deleted from its set is removed", () => {
+  assert.deepEqual(removedPublished(toggleRest, [setAsset("4:1", "set-key", ["on-key"])]), [toggleRest[2]]);
+});
+
+test("removedPublished: a deleted set is removed with all its variants; a set with a hidden name too", () => {
+  const other = setAsset("5:1", "other-key", ["other-on"]);
+  assert.deepEqual(removedPublished(toggleRest, [other]), toggleRest);
+  assert.deepEqual(removedPublished(toggleRest, [setAsset("4:1", "set-key", ["on-key", "off-key"], true)]), toggleRest);
+});
+
+test("notInFile: a published variant that is still in its set is in the file; a deleted one is not", () => {
+  assert.deepEqual(notInFile(toggleRest, [setAsset("4:1", "set-key", ["on-key", "off-key"])]), []);
+  assert.deepEqual(notInFile(toggleRest, [setAsset("4:1", "set-key", ["off-key"])]), [toggleRest[1]]);
+  // A hidden set is still in the file (the unpublish lists it as a local asset).
+  assert.deepEqual(notInFile(toggleRest, [setAsset("4:1", "set-key", ["on-key", "off-key"], true)]), []);
+  assert.deepEqual(notInFile(toggleRest, []), toggleRest);
 });
 
 test("stillPublished: an asset gone from the file counts only when REST no longer lists its key", () => {

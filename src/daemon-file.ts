@@ -8,10 +8,11 @@ import { assertTestSandbox, toolHome } from "./paths.ts";
  * ids. 3: BUSY with details.failStop after a fail-stop; the client does not send such a call again.
  * 4: library.publish always needs ownerWord, and the daemon file has mcpApps: a client must
  * not use a daemon of an older build. 5: no version save and no write script after the client left; session status
- * restSource. 6: the config setting unattendedPublish (a library.publish confirm without ownerWord). Increase it with
+ * restSource. 6: the config setting unattendedPublish (a library.publish confirm without ownerWord). 7: a library.publish
+ * confirm waits until Figma ends the publish (an older daemon closed the tab while Figma still assembled it). Increase it with
  * each change of the envelopes or of a gate rule.
  */
-export const DAEMON_PROTOCOL = 6;
+export const DAEMON_PROTOCOL = 7;
 
 export interface DaemonInfo {
   pid: number;

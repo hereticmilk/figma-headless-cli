@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { DAEMON_PROTOCOL, daemonFile, readDaemonFile, type DaemonInfo } from "./daemon-file.ts";
 import { config } from "./config.ts";
 import { CliFailure } from "./errors.ts";
+import { PUBLISH_WAIT_MS } from "./deadline.ts";
 import type { ErrorEnvelope, OkEnvelope } from "./output.ts";
 import { toolHome } from "./paths.ts";
 
@@ -191,6 +192,23 @@ export function assertSameConfig(info: DaemonInfo, route: string, hash = config(
       `The daemon (pid ${info.pid}) runs with another config (${info.configHash ?? "unknown"}, this client ${hash}). Stop it with "figma-headless-cli session stop", then call again.`,
       { daemonConfigHash: info.configHash ?? null, clientConfigHash: hash },
     );
+}
+
+/**
+ * Client time limit of one call: the base limit, plus the publish wait (PUBLISH_WAIT_MS) for a confirm of library.publish.
+ * After the click the daemon waits until Figma ends the publish (more than 4 minutes on the Design Kit, live 2026-12-08);
+ * a client that stops waiting earlier gets DAEMON_UNAVAILABLE while the publish still runs.
+ */
+export function callTimeoutMs(route: string, body: unknown, baseMs: number): number {
+  const confirm =
+    typeof body === "object" && body !== null && typeof (body as Record<string, unknown>)["confirm"] === "string";
+  return route === "/library/publish" && confirm ? baseMs + PUBLISH_WAIT_MS : baseMs;
+}
+
+/** Client time limit of one MCP tool call (MCP name: library_publish = library.publish), as callTimeoutMs. */
+export function toolCallTimeoutMs(tool: string, args: unknown, baseMs: number): number {
+  const op = OP_META.find((o) => o.id.replace(".", "_") === tool);
+  return op !== undefined ? callTimeoutMs(op.route, args, baseMs) : baseMs;
 }
 
 /**

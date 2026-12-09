@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { toolCallTimeoutMs } from "../../src/client.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const plan = JSON.parse(fs.readFileSync(process.argv[2] ?? "", "utf8")) as {
@@ -25,7 +26,10 @@ await client.connect(
 try {
   for (const s of plan) {
     const t0 = Date.now();
-    const r = await client.callTool({ name: s.tool, arguments: s.args ?? {} }, { timeout: 900_000 });
+    const r = await client.callTool(
+      { name: s.tool, arguments: s.args ?? {} },
+      { timeout: toolCallTimeoutMs(s.tool, s.args ?? {}, 900_000) },
+    );
     console.log(
       JSON.stringify({
         tool: s.tool,

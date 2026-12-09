@@ -410,8 +410,12 @@ const info0 = () => ({ pid: process.pid, port: 1, token: "t", startedAt: "", idl
 
 test("a client refuses a daemon of protocol 3 (the build before library.publish needed ownerWord)", () => {
   // A protocol 4 daemon could save a version after the client left. A protocol 5 daemon has no unattendedPublish rule.
-  assert.equal(DAEMON_PROTOCOL, 6);
+  // A protocol 6 daemon closes the tab 120 s after the publish click (the kit publish stopped while Figma assembled it).
+  assert.equal(DAEMON_PROTOCOL, 7);
   assert.throws(() => assertSameConfig({ ...info0(), protocol: 4 }, "/version/save", "aaaa"), {
+    code: "CONFIG_MISMATCH",
+  });
+  assert.throws(() => assertSameConfig({ ...info0(), protocol: 6 }, "/library/publish", "aaaa"), {
     code: "CONFIG_MISMATCH",
   });
   const info = {
