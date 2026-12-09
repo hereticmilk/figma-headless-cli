@@ -24,7 +24,7 @@
   <!-- header -->
   <text x="64" y="84" class="mono" fill="#8f8f8f" font-size="14">figma-headless-cli</text>
   <text x="64" y="148" class="sans" fill="#ededed" font-size="48" font-weight="600" letter-spacing="-1.5">Headless Figma automation</text>
-  <text x="64" y="204" class="sans" fill="#8f8f8f" font-size="48" font-weight="600" letter-spacing="-1.5">for agents and scripts.</text>
+  <text x="64" y="204" class="sans" fill="#8f8f8f" font-size="48" font-weight="600" letter-spacing="-1.5">for CI, scripts, and agents.</text>
   <text x="64" y="250" class="mono" fill="#a1a1a1" font-size="15">No files to open. No plugin to run. Keep working in the file yourself.</text>
 
   <!-- diagram frame corners -->

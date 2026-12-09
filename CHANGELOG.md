@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 (2026-12-09)
+
+Docs only. The source code (`src/`, `compat/src/`) is the same as in 0.1.3.
+
+- The README has a new tagline: "Headless Figma automation for CI, scripts, and agents." The first paragraph puts the design system lifecycle first: publish, merge, diff and restore from scripts, CI and agents.
+- The Features table of the README has a new row "Writes from your own scripts and CI, headless".
+- [docs/comparison.md](docs/comparison.md) has a note on the official Figma MCP server (checked on 2026-12-09): it writes with no Figma Desktop and no plugin on some plans, but only apps from the Figma MCP catalog can connect, it limits read tool calls, and it has no library publish, accept library updates, branch merge, version restore or diff.
+- The cover image has the new second line.
+
 ## 0.1.3 (2026-12-09)
 
 - `library.publish --confirm` waits after the click until Figma ends the publish (the dialog step "Assembling components, styles, and variables", then the toast "Publishing library <n> / <m>"), and only then checks the result and closes the tab. Before, the check ran for 120 s and then the tab closed: on a large library (the Design Kit, 4760 local assets) the dialog still assembled the publish, and nothing was published. A publish that does not end in 4 hours, a counter that does not move for 15 minutes, or a dialog that shows no work 60 s after the click gives `done: false` with `verify.run`. The CLI and the MCP server wait 4 hours longer for a publish confirm. When the publishing tab still shows assets as not published after the 120 s check, the confirm opens the file again and checks there (live: after a publish of 9840 components the publishing tab showed 19 sets as changed, and a new tab showed all as published). The daemon protocol is 7: a new client refuses a daemon of protocol 6, which closes the tab 120 s after the click (run `figma-headless-cli session stop`, then call again).

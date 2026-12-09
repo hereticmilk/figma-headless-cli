@@ -21,10 +21,10 @@ const reviewReferences = [
 ];
 // Images that a person checked: their bytes are compressed image data only, so a text search gives random matches.
 // The content check skips a file only when its SHA-256 is the approved one; any change of the file checks it again.
-// docs/assets/cover.png (2026-12-08): chunks IHDR, IDAT and IEND only; the image stream has exactly the size that
+// docs/assets/cover.png (2026-12-09, tagline "for CI, scripts, and agents."): chunks IHDR, IDAT and IEND only; the image stream has exactly the size that
 // IHDR gives (2560 x 1280, RGB) and no bytes after it.
 export const approvedBinaries = new Map<string, string>([
-  ["docs/assets/cover.png", "495958002662140386ceca61731af2a7a2b37ec614817103a6c806b5d8384a50"],
+  ["docs/assets/cover.png", "87a8ad0835d5482fee99f086b2b188a982acc45407d89753420b7befa7f7ad89"],
 ]);
 
 const fixedRules: [string, RegExp][] = [

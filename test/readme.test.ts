@@ -510,8 +510,9 @@ const pkg = JSON.parse(read("package.json")) as {
 test("README: tagline, independence line, install line and requirements", () => {
   const lines = ownReadme.split("\n");
   assert.equal(lines[0], "# figma-headless-cli");
-  assert.ok(lines.includes("**Headless Figma automation for agents and scripts.**"), "the tagline");
-  assert.ok(lines.includes("No plugin. No desktop app."), "the second tagline line");
+  // The tagline of the owner (2026-12-09): one line; the old second line "No plugin. No desktop app." is gone.
+  assert.ok(lines.includes("**Headless Figma automation for CI, scripts, and agents.**"), "the tagline");
+  assert.ok(!lines.includes("No plugin. No desktop app."), "no old second tagline line");
   assert.match(
     ownReadme,
     /figma-headless-cli is an independent project\. It is not affiliated with or endorsed by Figma\./,
@@ -667,7 +668,14 @@ test("README: each cell of the Features table agrees with docs/comparison.md", (
     "Compact output for agents": "Compact output",
   };
   const features = lines.slice(2).map(cells);
-  assert.ok(features.length >= 10 && features.length <= 12, `${features.length} rows`);
+  // The rows that the owner requires (positioning.md, Features section), each exactly once.
+  for (const required of [
+    "Writes with no Figma Desktop, plugin or window",
+    "Writes from your own scripts and CI, headless",
+  ])
+    assert.equal(features.filter((f) => f[0] === required).length, 1, `row "${required}"`);
+  // About 10-13 rows: positioning.md of the landing page.
+  assert.ok(features.length >= 10 && features.length <= 13, `${features.length} rows`);
   let compared = 0;
   for (const f of features) {
     const name = f[0] ?? "";
@@ -698,8 +706,23 @@ test("README: each cell of the Features table agrees with docs/comparison.md", (
             : /^Yes\b/.test(at("Runs headless"))
               ? "Yes"
               : `Partial: ${at("Writes")}`;
+      else if (name === "Writes from your own scripts and CI, headless")
+        // "Where figma-headless-cli is better", bullet 2: a tool that does not write, or needs Figma Desktop, a plugin
+        // or a window, is No. A tool that accepts only the clients of the Figma MCP catalog is Partial: a script or a
+        // CI job reaches it only through such a client, not directly.
+        fact =
+          /^No\b/.test(at("Writes")) ||
+          /^Yes\b/.test(at("Needs Figma Desktop")) ||
+          /^(Yes|Only)\b/.test(at("Needs a plugin")) ||
+          /^No\b/.test(at("Runs headless"))
+            ? "No"
+            : /\bFigma MCP catalog\b/.test(at("Writes"))
+              ? "Partial: only through a client from the Figma MCP catalog"
+              : /^Yes\b/.test(at("Runs headless"))
+                ? "Yes"
+                : `Partial: ${at("Writes")}`;
       else if (name === "A version before each batch of writes")
-        // "Where figma-headless-cli is better", bullet 3: no other tool states that it saves a version before a write.
+        // "Where figma-headless-cli is better", bullet 4: no other tool states that it saves a version before a write.
         fact = /\bversion before\b/i.test(at("Safety steps")) ? "Yes" : "No";
       assert.ok(fact !== undefined, `${name}: no source in docs/comparison.md`);
       compared++;

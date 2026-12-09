@@ -2,10 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/hereticmilk/figma-headless-cli/main/docs/assets/cover.png" alt="An AI agent, scripts and CI, and a design tokens repo work with a Figma file through figma-headless-cli, while you edit the same file" width="100%">
 
-**Headless Figma automation for agents and scripts.**
-No plugin. No desktop app.
+**Headless Figma automation for CI, scripts, and agents.**
 
-Keep your design system in sync between code and Figma with no person in the loop, in both directions: from your repository to Figma (variables, versions) and from Figma to your code (variables, token export, diff). figma-headless-cli runs the Figma web editor in headless Chrome with your account, and gives you one set of commands through a CLI, a local HTTP API, and an MCP server. It is for design system teams, developers who automate Figma, and people who build AI agents. It reads and changes Figma Design files: variables, components, library publish, branches, and versions.
+Publish, merge, diff and restore your Figma design system from scripts, CI and agents. Keep it in sync between code and Figma with no person in the loop, in both directions: from your repository to Figma (variables, versions) and from Figma to your code (variables, token export, diff). figma-headless-cli runs the Figma web editor in headless Chrome with your account, and gives you one set of commands through a CLI, a local HTTP API, and an MCP server. It is for design system teams, developers who automate Figma, and people who build AI agents. It reads and changes Figma Design files: variables, components, library publish, branches, and versions.
 
 You can use it to:
 
@@ -74,11 +73,12 @@ Sign in once in the Chrome window. The session stays in a local Chrome profile: 
 
 ## Features
 
-We checked the other tools on 2026-12-06 in their public docs and source. "No" means that the sources do not show the feature. The full table and the sources are in [docs/comparison.md](docs/comparison.md).
+We checked the other tools on 2026-12-06 in their public docs and source, and the official Figma MCP server again on 2026-12-09. "No" means that the sources do not show the feature. The full table and the sources are in [docs/comparison.md](docs/comparison.md).
 
 | Feature                                                                  | figma-headless-cli | figma-console-mcp | Figma MCP server | Framelink | Talk to Figma | figma-use | silships/figma-cli |
 | ------------------------------------------------------------------------ | ------------------ | ----------------- | ---------------- | --------- | ------------- | --------- | ------------------ |
 | Writes with no Figma Desktop, plugin or window                           | Yes                | No                | Partial          | No        | No            | No        | No                 |
+| Writes from your own scripts and CI, headless                            | Yes                | No                | Partial          | No        | No            | No        | No                 |
 | Library publish and unpublish                                            | Yes                | No                | No               | No        | No            | No        | No                 |
 | Accept library updates                                                   | Yes                | No                | No               | No        | No            | No        | No                 |
 | Branch merge                                                             | Yes                | No                | No               | No        | No            | No        | No                 |
